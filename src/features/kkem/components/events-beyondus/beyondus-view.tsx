@@ -44,7 +44,7 @@ export function BeyondusView() {
       transition={{ delay: index * 0.1 }}
     >
       <Link href={link} target="_blank" rel="noopener noreferrer">
-        <div className="flex flex-col items-start p-4 gap-4 w-[310px] h-[475px] bg-mulearn-whitish shadow-lg rounded-xl mt-4 mb-4 transition-transform duration-300 ease-in-out cursor-pointer hover:-translate-y-2 hover:shadow-2xl">
+        <div className="flex flex-col items-start p-4 gap-4 w-[310px] h-[475px] bg-background shadow-lg rounded-xl mt-4 mb-4 transition-transform duration-300 ease-in-out cursor-pointer hover:-translate-y-2 hover:shadow-2xl">
           <div className="flex justify-center items-center w-[278px] h-[214px] rounded-xl overflow-hidden">
             <MuImage
               src={image}
@@ -54,10 +54,10 @@ export function BeyondusView() {
               className="object-cover w-full h-full"
             />
           </div>
-          <p className="font-semibold text-2xl md:text-3xl text-mulearn-blackish">{name}</p>
-          <p className="font-light text-base text-mulearn-blackish">{description}</p>
+          <p className="font-semibold text-2xl md:text-3xl text-foreground">{name}</p>
+          <p className="font-light text-base text-foreground">{description}</p>
           {link !== "#" ? (
-            <div className="flex flex-row items-center gap-2 hover:text-mulearn-trusty-blue">
+            <div className="flex flex-row items-center gap-2 hover:text-brand-blue">
               <span className="uppercase font-medium text-[16px] leading-[22px]">Explore More</span>
               <SquareArrowOutUpRight />
             </div>
@@ -80,12 +80,12 @@ export function BeyondusView() {
           variants={slideInLeft}
         >
           <h1 className="mb-4">Beyond Us</h1>
-          <p className="text-lg md:text-xl font-medium text-mulearn-blackish mb-2">
+          <p className="text-lg md:text-xl font-medium text-foreground mb-2">
             A hackathon like never before in association with Kerala Knowledge Economy Mission as a
             part of Kerala Skill Express wherein your skills of technical knowledge and problem
             solving will be put to the test.
           </p>
-          <p className="text-lg md:text-xl font-light text-mulearn-gray-600">
+          <p className="text-lg md:text-xl font-light text-muted-foreground">
             08 August 2023 - 09 August 2023
           </p>
         </MotionDiv>
@@ -107,7 +107,7 @@ export function BeyondusView() {
       </div>
 
       <MotionDiv
-        className="bg-mulearn py-8 flex justify-center rounded-2xl"
+        className="bg-brand-blue py-8 flex justify-center rounded-2xl"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
@@ -115,16 +115,16 @@ export function BeyondusView() {
       >
         <div className="flex flex-wrap justify-between w-full max-w-7xl px-4 md:px-12">
           <div className="text-center mb-6 md:mb-0">
-            <p className="text-4xl md:text-5xl font-semibold text-mulearn-whitish">200+</p>
-            <p className="text-lg font-normal text-mulearn-whitish">Participants</p>
+            <p className="text-4xl md:text-5xl font-semibold text-primary-foreground">200+</p>
+            <p className="text-lg font-normal text-primary-foreground">Participants</p>
           </div>
           <div className="text-center mb-6 md:mb-0">
-            <p className="text-4xl md:text-5xl font-semibold text-mulearn-whitish">375+</p>
-            <p className="text-lg font-normal text-mulearn-whitish">Registrations</p>
+            <p className="text-4xl md:text-5xl font-semibold text-primary-foreground">375+</p>
+            <p className="text-lg font-normal text-primary-foreground">Registrations</p>
           </div>
           <div className="text-center">
-            <p className="text-4xl md:text-5xl font-semibold text-mulearn-whitish">50K</p>
-            <p className="text-lg font-normal text-mulearn-whitish">Worth Prize</p>
+            <p className="text-4xl md:text-5xl font-semibold text-primary-foreground">50K</p>
+            <p className="text-lg font-normal text-primary-foreground">Worth Prize</p>
           </div>
         </div>
       </MotionDiv>

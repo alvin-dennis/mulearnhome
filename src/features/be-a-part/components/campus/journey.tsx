@@ -10,7 +10,7 @@ export function Journey() {
       id="journey"
       title={
         <>
-          Your chapter <span className="text-mulearn">journey</span>
+          Your chapter <span className="text-brand-blue">journey</span>
         </>
       }
       description="Seven steps from interest to impact. The Foundation supports you at every one of them."
@@ -18,7 +18,7 @@ export function Journey() {
       action={
         <Button asChild className="font-semibold">
           <Link href={CAMPUS_APPLY_URL} target="_blank" rel="noopener noreferrer">
-            Fill the Interest Form
+            Apply to Start a Chapter
           </Link>
         </Button>
       }

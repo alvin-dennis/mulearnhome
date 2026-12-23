@@ -19,7 +19,7 @@ export function Newsletter() {
     <div className="px-4 sm:px-8 md:px-16 lg:px-32 xl:px-48 w-full" suppressHydrationWarning>
       <MotionSection
         id="newsletter"
-        className="bg-mulearn-greyish/20 rounded-2xl py-8 my-8 mx-auto max-w-[1000px] shadow-[0_2px_16px_0_rgba(0,0,0,0.02)] flex flex-col items-center gap-4"
+        className="bg-muted rounded-2xl py-8 my-8 mx-auto max-w-[1000px] shadow-[0_2px_16px_0_rgba(0,0,0,0.02)] flex flex-col items-center gap-4"
         variants={fadeInUp}
         initial="hidden"
         whileInView="visible"
@@ -28,7 +28,7 @@ export function Newsletter() {
       >
         <MotionH2
           variants={fadeInUp}
-          className="text-2xl sm:text-[1.7rem] font-bold mb-5 text-mulearn text-center px-4"
+          className="text-2xl sm:text-[1.7rem] font-bold mb-5 text-brand-blue text-center px-4"
         >
           Subscribe to our Newsletter
         </MotionH2>
@@ -48,24 +48,23 @@ export function Newsletter() {
               type="email"
               name="email"
               required
-              placeholder="E-mail"
+              autoComplete="email"
+              aria-label="Email"
+              placeholder="Email"
               className="max-w-[500px] w-full sm:w-[400px]"
             />
             <Input
               type="text"
               name="name"
+              autoComplete="name"
+              aria-label="Name (optional)"
               placeholder="Name (optional)"
               className="max-w-[500px] w-full sm:w-[400px]"
             />
           </MotionDiv>
 
           <MotionDiv variants={fadeInUp} className="flex items-center gap-2 mb-4 text-base px-4">
-            <Checkbox
-              id="a1ef1"
-              name="l"
-              defaultChecked
-              value="a1ef1095-7430-4b91-973f-8826ac7c79d7"
-            />
+            <Checkbox id="a1ef1" name="l" required value="a1ef1095-7430-4b91-973f-8826ac7c79d7" />
             <Label htmlFor="a1ef1" className="font-normal">
               I agree to subscribe to the μPulse Newsletter
             </Label>

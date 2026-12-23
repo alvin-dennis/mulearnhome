@@ -202,70 +202,40 @@ export function DonationForm() {
   };
 
   return (
-    <section
-      id="donate-form"
-      className="w-full scroll-mt-24 px-4 py-20 sm:px-6 md:px-12 lg:px-24 xl:px-40"
-    >
+    <section id="donate-form" className="w-full px-4 py-20 sm:px-6 md:px-12 lg:px-24 xl:px-40">
       <div className="mx-auto max-w-4xl">
         <div className="flex flex-col items-center gap-3">
           <Tabs value={donorType} onValueChange={handleDonorTypeChange}>
-            <TabsList className="rounded-full bg-mulearn-greyish/10 p-1">
-              <div className="relative grid w-full grid-cols-2">
-                <MotionDiv
-                  className="absolute inset-y-0 left-0 w-1/2 rounded-full bg-mulearn"
-                  animate={{ x: isOrganisation ? "100%" : "0%" }}
-                  transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                />
-                <TabsTrigger
-                  value="individual"
-                  className="relative z-10 gap-2 rounded-full px-4 py-2 data-[state=active]:bg-transparent data-[state=active]:text-mulearn-whitish"
-                >
-                  <User className="size-4" /> Individual / Alumni
-                </TabsTrigger>
-                <TabsTrigger
-                  value="org"
-                  className="relative z-10 gap-2 rounded-full px-4 py-2 data-[state=active]:bg-transparent data-[state=active]:text-mulearn-whitish"
-                >
-                  <Building2 className="size-4" /> Organisation / Institution
-                </TabsTrigger>
-              </div>
+            <TabsList>
+              <TabsTrigger
+                value="individual"
+                className="flex-1 whitespace-normal sm:whitespace-nowrap"
+              >
+                <User /> Individual / Alumni
+              </TabsTrigger>
+              <TabsTrigger value="org" className="flex-1 whitespace-normal sm:whitespace-nowrap">
+                <Building2 /> Organisation / Institution
+              </TabsTrigger>
             </TabsList>
           </Tabs>
 
           <Tabs value={mode} onValueChange={handleModeChange}>
-            <TabsList className="w-full max-w-xs rounded-full bg-mulearn-greyish/10 p-1">
-              <div className="relative grid w-full grid-cols-2">
-                <MotionDiv
-                  className="absolute inset-y-0 left-0 w-1/2 rounded-full bg-mulearn"
-                  animate={{ x: mode === "subscription" ? "100%" : "0%" }}
-                  transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                />
-                <TabsTrigger
-                  value="one-time"
-                  className="relative z-10 rounded-full data-[state=active]:bg-transparent data-[state=active]:text-mulearn-whitish"
-                >
-                  One-time
-                </TabsTrigger>
-                <TabsTrigger
-                  value="subscription"
-                  className="relative z-10 rounded-full data-[state=active]:bg-transparent data-[state=active]:text-mulearn-whitish"
-                >
-                  Subscription
-                </TabsTrigger>
-              </div>
+            <TabsList>
+              <TabsTrigger value="one-time">One-time</TabsTrigger>
+              <TabsTrigger value="subscription">Subscription</TabsTrigger>
             </TabsList>
           </Tabs>
         </div>
 
         <div className="mt-10 text-center">
-          <h2 className="text-2xl font-bold text-mulearn-blackish sm:text-3xl">
+          <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
             {mode === "one-time"
               ? "One-time Donation"
               : isOrganisation
                 ? "Annual Subscription"
                 : "Monthly Subscription"}
           </h2>
-          <p className="mt-1 text-mulearn-gray-600">
+          <p className="mt-1 text-muted-foreground">
             {mode === "one-time"
               ? "Choose a pre-defined amount or enter a custom amount."
               : "Sustained support. Lasting impact."}
@@ -300,15 +270,15 @@ export function DonationForm() {
           </AnimatePresence>
         </div>
 
-        <div className="mt-6 flex flex-col items-center gap-3 rounded-xl border border-mulearn-gray-600/20 bg-white p-5 sm:flex-row sm:justify-between">
+        <div className="mt-6 flex flex-col items-center gap-3 rounded-xl border border-muted-foreground/20 bg-card p-5 sm:flex-row sm:justify-between">
           <div>
-            <p className="font-semibold text-mulearn-blackish">Custom Amount</p>
-            <p className="text-sm text-mulearn-gray-600">
+            <p className="font-semibold text-foreground">Custom Amount</p>
+            <p className="text-sm text-muted-foreground">
               Enter any amount you wish to contribute.
             </p>
           </div>
           <div className="relative w-full sm:w-40">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-mulearn-gray-600">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">
               ₹
             </span>
             <Input
@@ -322,8 +292,8 @@ export function DonationForm() {
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="mt-10 space-y-6">
-          <div className="space-y-6 border-t border-mulearn-gray-600/10 pt-8">
-            <h3 className="text-lg font-bold text-mulearn-blackish">Your Details</h3>
+          <div className="space-y-6 border-t border-muted-foreground/10 pt-8">
+            <h3 className="text-lg font-bold text-foreground">Your Details</h3>
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div className="space-y-2">
@@ -337,7 +307,7 @@ export function DonationForm() {
               <div className="space-y-2">
                 <Label htmlFor="donationName">
                   Donation Name{" "}
-                  <span className="font-normal text-mulearn-gray-600/60">(Optional)</span>
+                  <span className="font-normal text-muted-foreground/60">(Optional)</span>
                 </Label>
                 <Input
                   id="donationName"
@@ -420,14 +390,14 @@ export function DonationForm() {
             <div className="flex-1">
               <Label
                 htmlFor="termsAccepted"
-                className="text-xs font-normal leading-relaxed text-mulearn-gray-600"
+                className="text-xs font-normal leading-relaxed text-muted-foreground"
               >
                 I agree to the{" "}
                 <a
                   href="/terms-and-conditions"
                   target="_blank"
                   rel="noopener"
-                  className="text-mulearn hover:underline"
+                  className="text-brand-blue hover:underline"
                 >
                   Terms
                 </a>
@@ -436,7 +406,7 @@ export function DonationForm() {
                   href="/privacy-policy"
                   target="_blank"
                   rel="noopener"
-                  className="text-mulearn hover:underline"
+                  className="text-brand-blue hover:underline"
                 >
                   Privacy Policy
                 </a>{" "}
@@ -445,7 +415,7 @@ export function DonationForm() {
                   href="/refund-policy"
                   target="_blank"
                   rel="noopener"
-                  className="text-mulearn hover:underline"
+                  className="text-brand-blue hover:underline"
                 >
                   Refund Policy
                 </a>
@@ -461,12 +431,12 @@ export function DonationForm() {
             <p className="text-xs text-red-500">{errors.donationAmount.message}</p>
           )}
 
-          <div className="flex flex-col items-center justify-between gap-4 border-t border-mulearn-gray-600/10 pt-6 sm:flex-row">
+          <div className="flex flex-col items-center justify-between gap-4 border-t border-muted-foreground/10 pt-6 sm:flex-row">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-mulearn-gray-600">
+              <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                 Total Contribution
               </p>
-              <p className="text-3xl font-bold tracking-tight text-mulearn-blackish">
+              <p className="text-3xl font-bold tracking-tight text-foreground">
                 ₹{totalAmount.toLocaleString("en-IN")}
               </p>
             </div>

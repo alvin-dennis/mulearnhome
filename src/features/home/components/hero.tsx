@@ -7,7 +7,7 @@ import { MotionDiv, MotionH1, MotionHeader, MotionP, MuImage } from "@/component
 import { Button } from "@/components/ui/button";
 import { clientEnv } from "@/config/env.client";
 import { useRedirectToApp } from "@/lib/utils";
-import { appStores } from "@/shared";
+import { StoreBadges } from "@/shared";
 
 const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 50 },
@@ -33,9 +33,10 @@ export function Hero() {
   return (
     <MotionHeader
       id="home"
-      className="relative flex flex-col items-center justify-between h-[70vh] lg:min-h-screen overflow-hidden"
+      className="relative flex flex-col items-center justify-between min-h-[70vh] lg:min-h-screen overflow-hidden"
       style={{
-        background: "linear-gradient(180deg, #ffffff 0%, #f1f2f7 30%, #dce0f4 100%)",
+        background:
+          "linear-gradient(180deg, var(--background) 0%, var(--muted) 30%, color-mix(in srgb, var(--brand-blue) 14%, var(--background)) 100%)",
       }}
       variants={fadeInUp}
       viewport={{ once: true, amount: 0.3 }}
@@ -48,11 +49,11 @@ export function Hero() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black text-mulearn-blackish leading-snug sm:leading-tight lg:leading-tight max-w-3xl sm:max-w-4xl"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black text-foreground leading-snug sm:leading-tight lg:leading-tight max-w-3xl sm:max-w-4xl"
           >
             Your Ultimate Gateway
             <br />
-            to <span className="text-mulearn">Peer-Led Growth</span>
+            to <span className="text-brand-blue">Peer-Led Growth</span>
           </MotionH1>
 
           <MotionP
@@ -61,7 +62,7 @@ export function Hero() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="text-sm sm:text-lg md:text-xl text-mulearn-gray-600 mb-4 sm:mb-6 max-w-xs sm:max-w-xl md:max-w-2xl font-normal"
+            className="text-sm sm:text-lg md:text-xl text-muted-foreground mb-4 sm:mb-6 max-w-xs sm:max-w-xl md:max-w-2xl font-normal"
           >
             An open community for learners, makers, and innovators
           </MotionP>
@@ -75,15 +76,15 @@ export function Hero() {
             {/* badge linking to the self-determination theory page */}
             <Link
               href="/self-determination-theory"
-              className="group inline-flex mb-4 items-center gap-2 rounded-full border border-mulearn/20 bg-mulearn/5 py-2 pl-2 pr-4 transition-colors hover:bg-mulearn/10"
+              className="group inline-flex mb-4 items-center gap-2 rounded-full border border-brand-blue/20 bg-brand-blue/5 py-2 pl-2 pr-4 transition-colors hover:bg-brand-blue/10"
             >
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-mulearn text-white">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-blue text-primary-foreground">
                 <Info className="h-3.5 w-3.5" />
               </span>
-              <span className="text-sm font-semibold text-mulearn sm:text-base">
+              <span className="text-sm font-semibold text-brand-blue sm:text-base">
                 Backed by Self-Determination Theory — Deci &amp; Ryan
               </span>
-              <ArrowRight className="h-4 w-4 text-mulearn transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight className="h-4 w-4 text-brand-blue transition-transform group-hover:translate-x-0.5" />
             </Link>
           </MotionDiv>
           <div className="flex flex-col md:flex-row gap-4">
@@ -135,33 +136,13 @@ export function Hero() {
             className="mt-5 sm:mt-6 flex w-full max-w-md flex-col items-center gap-3"
           >
             <div className="flex w-full items-center gap-3">
-              <span className="h-px flex-1 bg-linear-to-r from-transparent to-mulearn-gray-600/40" />
-              <span className="text-sm sm:text-base font-semibold text-mulearn-gray-600">
+              <span className="h-px flex-1 bg-linear-to-r from-transparent to-muted-foreground/40" />
+              <span className="text-sm sm:text-base font-semibold text-muted-foreground">
                 Download the App
               </span>
-              <span className="h-px flex-1 bg-linear-to-l from-transparent to-mulearn-gray-600/40" />
+              <span className="h-px flex-1 bg-linear-to-l from-transparent to-muted-foreground/40" />
             </div>
-            <div className="flex items-center gap-4 sm:gap-7">
-              {appStores.map((store) => (
-                <Link
-                  key={store.url}
-                  href={store.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Get the µLearn app on ${store.name}`}
-                  className="rounded-lg transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mulearn"
-                >
-                  <MuImage
-                    src={store.badge}
-                    alt=""
-                    width={135}
-                    height={40}
-                    unoptimized
-                    className="h-10 sm:h-11"
-                  />
-                </Link>
-              ))}
-            </div>
+            <StoreBadges className="sm:gap-7" badgeClassName="h-10 sm:h-11" />
           </MotionDiv>
         </div>
       </div>

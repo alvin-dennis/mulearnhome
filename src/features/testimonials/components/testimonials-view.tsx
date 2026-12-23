@@ -17,7 +17,7 @@ export function TestimonialsView() {
   const { counts, hasError } = useLandingStats();
 
   return (
-    <div className="min-h-screen bg-mulearn-whitish relative overflow-x-hidden">
+    <div className="min-h-screen bg-background relative overflow-x-hidden">
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20">
         <div className="hidden md:block absolute top-10 -left-50 w-200 pointer-events-none select-none">
           <MuImage
@@ -43,14 +43,14 @@ export function TestimonialsView() {
             transition={{ delay: 0.4 }}
           >
             Voices of{" "}
-            <span className="text-mulearn relative inline-block">
+            <span className="text-brand-blue relative inline-block">
               Impact
-              <div className="absolute -bottom-2 left-0 w-full h-2 bg-mulearn/20 rounded-full" />
+              <div className="absolute -bottom-2 left-0 w-full h-2 bg-brand-blue/20 rounded-full" />
             </span>
           </MotionH1>
 
           <MotionP
-            className="text-lg sm:text-xl text-mulearn-gray-600 max-w-3xl mx-auto leading-relaxed mb-16"
+            className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-16"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
@@ -66,27 +66,24 @@ export function TestimonialsView() {
       {/* Video Section */}
       <section id="video-testimonials" className="py-24 sm:py-32 relative z-10">
         <div className="max-w-7xl mx-auto px-6 mb-20 text-center">
-          <h2 className="text-4xl sm:text-6xl font-black text-mulearn-blackish mb-6 tracking-tight">
+          <h2 className="text-4xl sm:text-6xl font-black text-foreground mb-6 tracking-tight">
             Video Stories
           </h2>
-          <div className="w-20 h-1.5 bg-mulearn mx-auto rounded-full" />
+          <div className="w-20 h-1.5 bg-brand-blue mx-auto rounded-full" />
         </div>
         <VideoSection testimonials={videoTestimonialData} />
       </section>
 
       {/* Text Testimonials Section */}
-      <section
-        id="community-feedback"
-        className="py-24 sm:py-32 relative z-10 bg-mulearn-whitish/30"
-      >
+      <section id="community-feedback" className="py-24 sm:py-32 relative z-10 bg-background/30">
         <div className="max-w-7xl mx-auto px-6 mb-20 text-center">
-          <h2 className="text-4xl sm:text-6xl font-black text-mulearn-blackish mb-6 tracking-tight">
+          <h2 className="text-4xl sm:text-6xl font-black text-foreground mb-6 tracking-tight">
             Community Echoes
           </h2>
-          <p className="text-xl text-mulearn-gray-600 mb-8 max-w-2xl mx-auto font-medium">
+          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto font-medium">
             Raw, authentic experiences from our diverse ecosystem
           </p>
-          <div className="w-20 h-1.5 bg-mulearn mx-auto rounded-full" />
+          <div className="w-20 h-1.5 bg-brand-blue mx-auto rounded-full" />
         </div>
         <div className="max-w-7xl mx-auto px-6">
           <TextTestimonialsGrid testimonials={textTestimonialData} />
@@ -97,12 +94,12 @@ export function TestimonialsView() {
       <div className="py-24 sm:py-32 px-4 relative z-10">
         <div className="max-w-6xl mx-auto">
           <MotionDiv
-            className="bg-mulearn rounded-[3.5rem] p-12 sm:p-24 text-center text-mulearn-whitish shadow-2xl relative overflow-hidden group"
+            className="bg-brand-blue rounded-[3.5rem] p-12 sm:p-24 text-center text-primary-foreground shadow-2xl relative overflow-hidden group"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl sm:text-6xl font-black mb-8 relative text-mulearn-whitish z-10">
+            <h2 className="text-4xl sm:text-6xl font-black mb-8 relative text-primary-foreground z-10">
               Ready to write your story?
             </h2>
             <p className="text-xl opacity-90 mb-16 max-w-3xl mx-auto leading-relaxed font-medium relative z-10">

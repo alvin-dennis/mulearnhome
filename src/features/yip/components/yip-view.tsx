@@ -18,7 +18,7 @@ export function YipView() {
             newResult.push(p);
             if (idx < parts.length - 1) {
               newResult.push(
-                <strong key={`${phrase}-${idx}`} className="text-mulearn">
+                <strong key={`${phrase}-${idx}`} className="text-brand-blue">
                   {phrase}
                 </strong>,
               );
@@ -41,7 +41,7 @@ export function YipView() {
         <>
           {parts[0]}
           <Link href={link} target="_blank" rel="noopener noreferrer">
-            <span className="hover:text-chart-5 transition-colors text-mulearn">
+            <span className="hover:text-chart-5 transition-colors text-brand-blue">
               <strong>Click Here</strong>
             </span>
           </Link>
@@ -57,7 +57,7 @@ export function YipView() {
         <>
           {parts[0]}
           <Link href={link} target="_blank" rel="noopener noreferrer">
-            <span className="hover:text-mulearn-duke-purple text-mulearn transition-colors">
+            <span className="hover:text-brand-purple text-brand-blue transition-colors">
               <strong>Click Here to Login</strong>
             </span>
           </Link>
@@ -112,41 +112,41 @@ export function YipView() {
       case "type1":
         return {
           iconBg: "bg-transparent",
-          labelBg: "bg-mulearn",
-          textColor: "text-mulearn-blackish",
+          labelBg: "bg-brand-blue",
+          textColor: "text-foreground",
         };
       case "type2":
         return {
           iconBg: "bg-transparent",
-          labelBg: "bg-mulearn",
-          textColor: "text-mulearn-blackish",
+          labelBg: "bg-brand-blue",
+          textColor: "text-foreground",
         };
       case "type3":
         return {
           iconBg: "bg-transparent",
-          labelBg: "bg-mulearn",
-          textColor: "text-mulearn-blackish",
+          labelBg: "bg-brand-blue",
+          textColor: "text-foreground",
         };
       default:
         return {
           iconBg: "bg-transparent",
-          labelBg: "bg-mulearn",
-          textColor: "text-mulearn-blackish",
+          labelBg: "bg-brand-blue",
+          textColor: "text-foreground",
         };
     }
   };
 
   return (
-    <main className="min-h-screen w-full text-mulearn-blackish">
+    <div className="min-h-screen w-full text-foreground">
       <section className="max-w-[1600px] mx-auto">
         <div className="flex flex-row justify-center items-stretch mt-8 mx-4 flex-wrap relative">
           <Card className="max-w-[855px] shadow-[0px_0px_23px_rgba(130,177,255,0.22)] rounded-[25px] m-4 relative">
             <CardContent className="p-0">
-              <div className="bg-mulearn-whitish flex flex-row z-0 rounded-[25px] relative">
+              <div className="bg-background flex flex-row z-0 rounded-[25px] relative">
                 <div className="p-8">
-                  <h2 className="text-[2.5rem] leading-[47px] max-w-[28rem] tracking-[0.02em] capitalize text-mulearn-blackish">
+                  <h2 className="text-[2.5rem] leading-[47px] max-w-[28rem] tracking-[0.02em] capitalize text-foreground">
                     Kerala&apos;s Biggest{" "}
-                    <strong className="font-bold text-mulearn">
+                    <strong className="font-bold text-brand-blue">
                       Innovation Celebration is here!
                     </strong>
                   </h2>
@@ -158,7 +158,7 @@ export function YipView() {
                     height={30}
                     className="mt-[-3rem] max-w-[15rem] h-auto"
                   />
-                  <p className="mt-[-2rem] mb-8 font-medium text-[1.5rem] max-w-[20rem] leading-[33px] capitalize text-mulearn">
+                  <p className="mt-[-2rem] mb-8 font-medium text-[1.5rem] max-w-[20rem] leading-[33px] capitalize text-brand-blue">
                     Young Innovators Programme 5.0
                   </p>
                 </div>
@@ -173,7 +173,7 @@ export function YipView() {
               <Link href="https://yip.kerala.gov.in/" target="_blank" rel="noopener noreferrer">
                 <Button
                   variant={"default"}
-                  className="absolute mt-[-2rem] mr-12 right-0 z-10 shadow-[0px_17px_31px_rgba(0,0,0,0.12)] rounded-xl font-semibold text-[1.25rem] px-[4.5rem] py-3 leading-[33px] capitalize"
+                  className="absolute mt-[-2rem] mr-12 right-0 z-10 shadow-[0px_17px_31px_rgba(0,0,0,0.12)] font-semibold text-[1.25rem] px-[4.5rem] py-3 leading-[33px] capitalize"
                 >
                   Apply Now
                 </Button>
@@ -181,18 +181,18 @@ export function YipView() {
               <div className="mt-8 p-8 text-[1.35rem] leading-[30px]">
                 <p>
                   YIP 5.0 is here and{" "}
-                  <strong className="font-bold text-mulearn">
+                  <strong className="font-bold text-brand-blue">
                     it&apos;s bigger and more impactful than ever before!
                   </strong>{" "}
                   Backed by the Kerala government.
                   <br />
                   <br />
                   This year&apos;s initiative provides an incredible opportunity for{" "}
-                  <strong className="font-bold text-mulearn">
+                  <strong className="font-bold text-brand-blue">
                     college and university students
                   </strong>{" "}
                   to showcase their innovation skills and create{" "}
-                  <strong className="font-bold text-mulearn">real-world impact</strong>.
+                  <strong className="font-bold text-brand-blue">real-world impact</strong>.
                 </p>
               </div>
             </CardContent>
@@ -224,7 +224,7 @@ export function YipView() {
             </Card>
 
             <div className="max-w-[538px] p-8 shadow-[0px_0px_23px_rgba(130,177,255,0.22)] rounded-[25px] m-4 flex flex-col items-center transition-all duration-300">
-              <h3 className="font-medium text-[2.25rem] leading-[36px] capitalize text-mulearn-blackish max-[768px]:text-[1.75rem]">
+              <h3 className="font-medium text-[2.25rem] leading-[36px] capitalize text-foreground max-[768px]:text-[1.75rem]">
                 Brainstorm, Collaborate, And Create
               </h3>
               <MuImage
@@ -246,8 +246,8 @@ export function YipView() {
             </div>
           </div>
 
-          <div className="flex flex-row justify-between items-center flex-wrap bg-mulearn p-8 m-4 w-full rounded-[25px]">
-            <div className="font-light text-[1.75rem] leading-[36px] max-w-[38rem] text-mulearn-whitish max-[768px]:text-[1.35rem] max-[768px]:leading-[24px]">
+          <div className="flex flex-row justify-between items-center flex-wrap bg-brand-blue p-8 m-4 w-full rounded-[25px]">
+            <div className="font-light text-[1.75rem] leading-[36px] max-w-[38rem] text-primary-foreground max-[768px]:text-[1.35rem] max-[768px]:leading-[24px]">
               Pitch your{" "}
               <strong className="font-bold">ideas and work alongside industry experts</strong> to
               solve real-life problems.
@@ -272,7 +272,7 @@ export function YipView() {
 
       <section className="my-[7vh]">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-center text-mulearn-blackish text-[2.1rem] font-semibold">
+          <h2 className="text-center text-foreground text-[2.1rem] font-semibold">
             YIP Idea Registration Procedure
           </h2>
           <div className="flex flex-col mx-auto my-10 relative z-[5]">
@@ -287,7 +287,7 @@ export function YipView() {
                   }`}
                 >
                   <div className="hidden lg:block w-full">
-                    <div className="bg-mulearn-whitish rounded-lg shadow-md overflow-hidden">
+                    <div className="bg-background rounded-lg shadow-md overflow-hidden">
                       <div
                         className={`flex items-center ${index % 2 === 0 ? "flex-row-reverse" : ""}`}
                       >
@@ -303,7 +303,7 @@ export function YipView() {
                           />
                         </div>
                         <div
-                          className={`flex-shrink-0 px-8 py-6 rounded-full text-mulearn-whitish font-bold text-lg min-w-[200px] flex items-center justify-center ${colors.labelBg}`}
+                          className={`flex-shrink-0 px-8 py-6 rounded-full text-primary-foreground font-bold text-lg min-w-[200px] flex items-center justify-center ${colors.labelBg}`}
                         >
                           <div className="text-center">
                             {event.phaseLabel.split("\n").map((line, i) => (
@@ -319,7 +319,7 @@ export function YipView() {
                           >
                             {event.title}
                           </div>
-                          <div className="text-mulearn-blackish">
+                          <div className="text-foreground">
                             {renderDescription(event.description, event.link, index)}
                           </div>
                         </div>
@@ -338,7 +338,7 @@ export function YipView() {
                       />
                     </div>
                     <div
-                      className={`flex items-center justify-center py-4 text-mulearn-whitish font-bold text-lg rounded-full ${colors.labelBg}`}
+                      className={`flex items-center justify-center py-4 text-primary-foreground font-bold text-lg rounded-full ${colors.labelBg}`}
                     >
                       <div className="text-center">
                         {event.phaseLabel.split("\n").map((line, i) => (
@@ -348,13 +348,13 @@ export function YipView() {
                         ))}
                       </div>
                     </div>
-                    <div className="bg-mulearn-whitish mt-4 p-6 shadow-md rounded-2xl border">
+                    <div className="bg-background mt-4 p-6 shadow-md rounded-2xl border">
                       <div
                         className={`text-[1.2rem] uppercase font-semibold tracking-[1.5px] mb-3 ${colors.textColor}`}
                       >
                         {event.title}
                       </div>
-                      <div className="text-mulearn-blackish">
+                      <div className="text-foreground">
                         {renderDescription(event.description, event.link, index)}
                       </div>
                     </div>
@@ -365,6 +365,6 @@ export function YipView() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

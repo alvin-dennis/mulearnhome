@@ -3,7 +3,8 @@
 import { YouTubeEmbed } from "@next/third-parties/google";
 import type { Variants } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { MotionDiv, MotionSection } from "@/components/layouts";
+import { MotionDiv } from "@/components/layouts";
+import { Section, SectionHeading } from "@/components/sections";
 
 const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 50 },
@@ -36,26 +37,24 @@ export function Story() {
   }, []);
 
   return (
-    <div className="px-4 sm:px-8 md:px-16 lg:px-32 xl:px-48 w-full pt-12">
-      <MotionSection
-        className="grid grid-cols-1 lg:grid-cols-2 mt-5 gap-5 py-12"
+    <Section>
+      <MotionDiv
+        className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20"
         variants={fadeInUp}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
       >
-        <div>
-          <MotionDiv variants={fadeInUp}>
-            <h2 className="text-center max-w-140">
-              Understand μLearn with a <span className="text-mulearn">Story</span>
-            </h2>
-            <p className="font-normal my-4 mb-8 max-w-[800px] text-lg sm:text-xl text-justify text-mulearn-gray-600">
-              Meet Aami, an eager learner hungry for growth! Join her voyage through the captivating
-              µVerse, where she seizes opportunities, builds learning circles, and immerses herself
-              in events, emerging industry-ready with newfound skills and confidence.
-            </p>
-          </MotionDiv>
-        </div>
+        <SectionHeading
+          align="left"
+          title={
+            <>
+              Understand μLearn with a <span className="text-brand-blue">Story</span>
+            </>
+          }
+          description="Meet Aami, an eager learner hungry for growth! Join her voyage through the captivating µVerse, where she seizes opportunities, builds learning circles, and immerses herself in events, emerging industry-ready with newfound skills and confidence."
+          className="mx-auto text-center lg:mx-0 lg:text-left"
+        />
 
         <div ref={embedContainerRef} className="w-full h-full aspect-video">
           <MotionDiv
@@ -73,15 +72,15 @@ export function Story() {
               <YouTubeEmbed
                 videoid="M9serw-CLU0"
                 style="border-none"
-                playlabel="true"
+                playlabel="Play the µLearn story"
                 params="disablekb=1&enablejsapi=1&playsinline=1"
               />
             ) : (
-              <div className="w-full h-full rounded-lg bg-mulearn-gray-100" />
+              <div className="w-full h-full rounded-lg bg-muted" />
             )}
           </MotionDiv>
         </div>
-      </MotionSection>
-    </div>
+      </MotionDiv>
+    </Section>
   );
 }

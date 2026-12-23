@@ -1,5 +1,7 @@
 export { BackToTop } from "./backto-top";
 export { Footer } from "./footer";
+export { Logo } from "./logo";
+export { MotionProvider } from "./motion-provider";
 export {
   MotionA,
   MotionBQ,

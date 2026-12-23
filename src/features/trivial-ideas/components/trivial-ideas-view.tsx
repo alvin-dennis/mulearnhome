@@ -19,11 +19,11 @@ const JOIN_URL = clientEnv.NEXT_PUBLIC_APP_URL;
 
 export function TrivialIdeasView() {
   return (
-    <div className="min-h-screen bg-mulearn-whitish">
+    <div className="min-h-screen bg-background">
       <PageHero
         title={
           <>
-            Small ideas, <span className="text-mulearn">real</span> rewards
+            Small ideas, <span className="text-brand-blue">real</span> rewards
           </>
         }
         description="Trivial Ideas is µLearn's monthly build initiative. Every month, members submit small projects and the best ones win from a ₹1 lakh prize pool. Twelve months. Twelve lakhs. Consistent building, recognised and rewarded."
@@ -67,7 +67,7 @@ export function TrivialIdeasView() {
         <SectionHeading
           title={
             <>
-              Celebrating the <span className="text-mulearn">trivial</span>
+              Celebrating the <span className="text-brand-blue">trivial</span>
             </>
           }
           description="An open challenge for small projects, ideas in action and unconventional builds. Not every idea needs to change the world. Some of the most interesting things get built when the stakes feel small and the freedom feels total."
@@ -89,7 +89,7 @@ export function TrivialIdeasView() {
         id="how-it-works"
         title={
           <>
-            How it <span className="text-mulearn">works</span>
+            How it <span className="text-brand-blue">works</span>
           </>
         }
         description="One cycle every month, year-round. Build, submit and get rewarded."
@@ -109,7 +109,7 @@ export function TrivialIdeasView() {
             align="left"
             title={
               <>
-                Open to <span className="text-mulearn">every</span> member
+                Open to <span className="text-brand-blue">every</span> member
               </>
             }
             description="If you are part of µLearn and have an idea, you're in. Nothing to unlock first."
@@ -126,8 +126,8 @@ export function TrivialIdeasView() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
-          <figure className="mx-auto max-w-4xl border-l-4 border-mulearn pl-6 md:pl-8">
-            <blockquote className="text-2xl md:text-3xl font-medium leading-snug text-mulearn-blackish text-pretty">
+          <figure className="mx-auto max-w-4xl border-l-4 border-brand-blue pl-6 md:pl-8">
+            <blockquote className="text-2xl md:text-3xl font-medium leading-snug text-foreground text-pretty">
               “Most members build for PoW, for Karma, for level progression. Trivial Ideas creates a
               different kind of motivation: the joy of building something small and seeing it
               recognised.”
@@ -139,7 +139,7 @@ export function TrivialIdeasView() {
           className="mt-20"
           title={
             <>
-              Why it <span className="text-mulearn">matters</span>
+              Why it <span className="text-brand-blue">matters</span>
             </>
           }
           description="Small builds, every month, add up to something big."

@@ -6,10 +6,10 @@ export const Judges = () => {
     <div className="px-8 py-8 lg:px-12">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
-          <h2 className="text-4xl lg:text-6xl font-semibold text-mulearn-blackish leading-tight mb-4">
-            The Former <span className="text-mulearn">Judging Panel</span>
+          <h2 className="text-4xl lg:text-6xl font-semibold text-foreground leading-tight mb-4">
+            The Former <span className="text-brand-blue">Judging Panel</span>
           </h2>
-          <p className="text-base lg:text-lg text-mulearn-gray-600 lg:w-2/5">
+          <p className="text-base lg:text-lg text-muted-foreground lg:w-2/5">
             We needed some really creative people with amazing mentoring skills to judge all your
             submissions. Listed below were our judges for the first edition of Art of Teaching.
           </p>

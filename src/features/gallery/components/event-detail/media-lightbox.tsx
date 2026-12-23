@@ -71,20 +71,20 @@ export function MediaLightbox({ images, open, index, onClose, onNavigate }: Medi
           {images.length > 1 && (
             <>
               <Button
-                variant="ghost"
+                variant="plain"
                 size="icon"
                 onClick={goPrevious}
-                className="absolute left-2 top-1/2 -translate-y-1/2 bg-mulearn-whitish/80 hover:bg-mulearn-whitish"
+                className="absolute left-2 top-1/2 -translate-y-1/2 bg-background/80 hover:bg-background"
                 aria-label="Previous image"
               >
                 <ChevronLeft className="w-5 h-5" />
               </Button>
 
               <Button
-                variant="ghost"
+                variant="plain"
                 size="icon"
                 onClick={goNext}
-                className="absolute right-2 top-1/2 -translate-y-1/2 bg-mulearn-whitish/80 hover:bg-mulearn-whitish"
+                className="absolute right-2 top-1/2 -translate-y-1/2 bg-background/80 hover:bg-background"
                 aria-label="Next image"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -94,13 +94,13 @@ export function MediaLightbox({ images, open, index, onClose, onNavigate }: Medi
         </div>
 
         <div className="flex items-center justify-between mt-3">
-          <p className="text-mulearn-gray-600 text-sm">
+          <p className="text-muted-foreground text-sm">
             {index + 1} / {images.length}
           </p>
         </div>
 
         {selected.caption && (
-          <p className="text-sm text-mulearn-gray-600 mt-2">{selected.caption}</p>
+          <p className="text-sm text-muted-foreground mt-2">{selected.caption}</p>
         )}
       </DialogContent>
     </Dialog>

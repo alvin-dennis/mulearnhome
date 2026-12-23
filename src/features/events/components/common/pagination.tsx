@@ -58,7 +58,7 @@ export function Pagination({ page, setPage, total, perPage, scrollToId }: Pagina
           variant="outline"
           onClick={goToPrevious}
           disabled={page === 1}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex items-center gap-2 px-4 py-2 disabled:opacity-50 disabled:cursor-not-allowed"
           aria-label="Previous page"
         >
           <ChevronLeft className="w-5 h-5" />
@@ -69,7 +69,7 @@ export function Pagination({ page, setPage, total, perPage, scrollToId }: Pagina
           {getPageNumbers().map((item) => {
             if (item.type === "ellipsis" || item.number === undefined) {
               return (
-                <span key={item.key} className="px-2 text-mulearn-gray-600">
+                <span key={item.key} className="px-2 text-muted-foreground">
                   ...
                 </span>
               );
@@ -80,11 +80,7 @@ export function Pagination({ page, setPage, total, perPage, scrollToId }: Pagina
                 key={item.key}
                 variant={page === pageNumber ? "default" : "outline"}
                 onClick={() => goToPage(pageNumber)}
-                className={`w-10 h-10 rounded-lg text-sm font-medium transition-colors ${
-                  page === pageNumber
-                    ? "bg-mulearn-trusty-blue text-mulearn-whitish hover:bg-mulearn-duke-purple"
-                    : "border border-mulearn-gray-300 bg-mulearn-whitish hover:bg-mulearn-gray-50"
-                }`}
+                size="icon-lg"
                 aria-label={`Go to page ${pageNumber}`}
                 aria-current={page === pageNumber ? "page" : undefined}
               >
@@ -97,14 +93,14 @@ export function Pagination({ page, setPage, total, perPage, scrollToId }: Pagina
           variant="outline"
           onClick={goToNext}
           disabled={page === totalPages}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex items-center gap-2 px-4 py-2 disabled:opacity-50 disabled:cursor-not-allowed"
           aria-label="Next page"
         >
           <span className="text-sm font-medium">Next</span>
           <ChevronRight className="w-5 h-5" />
         </Button>
       </div>
-      <p className="mt-4 text-center text-sm text-mulearn-gray-600">
+      <p className="mt-4 text-center text-sm text-muted-foreground">
         Showing {startIndex + 1}-{endIndex} of {total} events
       </p>
     </div>

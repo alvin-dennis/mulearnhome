@@ -9,7 +9,7 @@ export function LevelsOverview() {
       <SectionHeading
         title={
           <>
-            Seven levels, one <span className="text-mulearn">odyssey</span>
+            Seven levels, one <span className="text-brand-blue">odyssey</span>
           </>
         }
         description="Each level builds on the last, from owning your story to opportunities in the µVerse."
@@ -29,10 +29,10 @@ export function LevelsOverview() {
                 href={`#level-${level.number}`}
                 className="flex h-full flex-col rounded-2xl bg-card p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
               >
-                <span className="font-(family-name:--font-display) text-2xl font-black text-mulearn">
+                <span className="font-(family-name:--font-display) text-2xl font-black text-brand-blue">
                   {String(level.number).padStart(2, "0")}
                 </span>
-                <span className="mt-2 text-sm font-semibold leading-snug text-mulearn-blackish">
+                <span className="mt-2 text-sm font-semibold leading-snug text-foreground">
                   {level.summary}
                 </span>
               </a>

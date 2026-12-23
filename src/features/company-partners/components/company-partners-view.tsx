@@ -9,7 +9,7 @@ export function CompanyPartnersView() {
     "/src/modules/Public/CompanyPartners/assets/Connecting teams.gif",
   );
   return (
-    <div className="min-h-screen bg-mulearn-whitish">
+    <div className="min-h-screen bg-background">
       <section className="px-4 sm:px-8 py-1 sm:py-1 lg:py-1">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12">
@@ -20,11 +20,11 @@ export function CompanyPartnersView() {
               transition={{ duration: 0.6 }}
             >
               <h1 className="mb-4">
-                <span className="text-mulearn">µLearn Partnered</span>
+                <span className="text-brand-blue">µLearn Partnered</span>
                 <br />
                 Companies
               </h1>
-              <p className="text-base sm:text-lg lg:text-xl text-mulearn-blackish max-w-2xl mx-auto lg:mx-0 lg:w-[90%]">
+              <p className="text-base sm:text-lg lg:text-xl text-foreground max-w-2xl mx-auto lg:mx-0 lg:w-[90%]">
                 There are multiple opportunities around you right now. All you have to do is look
                 out for the best one that suits you as well as your passion and skills.
               </p>
@@ -51,7 +51,7 @@ export function CompanyPartnersView() {
         </div>
       </section>
 
-      <section className="px-4 sm:px-8 py-12 sm:py-16 bg-mulearn-whitish">
+      <section className="px-4 sm:px-8 py-12 sm:py-16 bg-background">
         <div className="max-w-7xl mx-auto">
           <MotionDiv
             className="mb-8 sm:mb-12 lg:mb-16"
@@ -60,10 +60,10 @@ export function CompanyPartnersView() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-mulearn-blackish text-center lg:text-left mb-3 sm:mb-4">
-              Company <span className="text-mulearn">Onboardings</span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground text-center lg:text-left mb-3 sm:mb-4">
+              Company <span className="text-brand-blue">Onboardings</span>
             </h2>
-            <p className="text-sm sm:text-base lg:text-lg text-mulearn-blackish text-center lg:text-left max-w-3xl">
+            <p className="text-sm sm:text-base lg:text-lg text-foreground text-center lg:text-left max-w-3xl">
               µLearn has partnered with multiple Companies to provide the student the best Resources
               and Opportunities possible
             </p>

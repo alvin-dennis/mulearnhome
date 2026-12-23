@@ -44,10 +44,10 @@ export function CommunityPartnersView() {
           className="text-center md:text-left md:w-1/3 mx-4 md:mx-0"
         >
           <h1 className="inline-block xl:inline-block lg:inline-block md:hidden md:w-[50%] mt-10">
-            <span className="font-semibold text-mulearn">µLearn Community</span> Partners
+            <span className="font-semibold text-brand-blue">µLearn Community</span> Partners
           </h1>
 
-          <p className="mt-6 md:mt-8 text-lg md:text-2xl w-full md:mx-0 text-mulearn-gray-600">
+          <p className="mt-6 md:mt-8 text-lg md:text-2xl w-full md:mx-0 text-muted-foreground">
             When a group of like-minded people come together interesting things take place. What if
             multiple Communities join their hands together for a common aim things get much more
             interesting!
@@ -81,10 +81,10 @@ export function CommunityPartnersView() {
           className="lg:w-2/3 flex flex-col text-center md:text-left mx-4 md:mx-0 pt-20 lg:pt-32"
         >
           <h4 className="text-3xl md:text-5xl lg:ml-10 xl:ml-0 font-semibold">
-            <span className="text-mulearn">Community</span> Partners
+            <span className="text-brand-blue">Community</span> Partners
           </h4>
 
-          <p className="mt-6 md:mt-8 lg:ml-10 xl:ml-0 text-lg md:text-2xl md:mx-0 xl:w-176 text-mulearn-gray-600">
+          <p className="mt-6 md:mt-8 lg:ml-10 xl:ml-0 text-lg md:text-2xl md:mx-0 xl:w-176 text-muted-foreground">
             µLearn has partnered with multiple communities to provide the peers the best resources
             and events to learn and up-skill themselves.
           </p>

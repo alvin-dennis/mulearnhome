@@ -54,7 +54,7 @@ export function VideoPlayer({ item }: VideoPlayerProps) {
 
   return (
     <div>
-      <div className="rounded-2xl overflow-hidden aspect-video bg-mulearn-blackish">
+      <div className="rounded-2xl overflow-hidden aspect-video bg-foreground">
         {youtubeId ? (
           <iframe
             title={item.caption || "YouTube video"}
@@ -79,7 +79,7 @@ export function VideoPlayer({ item }: VideoPlayerProps) {
         )}
       </div>
 
-      {item.caption && <p className="text-sm text-mulearn-gray-600 mt-2">{item.caption}</p>}
+      {item.caption && <p className="text-sm text-muted-foreground mt-2">{item.caption}</p>}
     </div>
   );
 }

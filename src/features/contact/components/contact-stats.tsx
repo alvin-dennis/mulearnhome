@@ -21,20 +21,20 @@ export function ContactStats() {
   return (
     <div className="grid grid-cols-3 gap-6 pt-6">
       <div className="text-center">
-        <div className="text-2xl md:text-3xl font-bold text-mulearn">
-          <AnimatedCounter end={learnersCount} duration={2.5} separator="," />+
+        <div className="text-2xl md:text-3xl font-bold text-brand-blue">
+          <AnimatedCounter end={learnersCount} duration={2.5} separator="," />
         </div>
-        <div className="text-sm text-mulearn-gray-600">Learners</div>
+        <div className="text-sm text-muted-foreground">Members</div>
       </div>
       <div className="text-center">
-        <div className="text-2xl md:text-3xl font-bold text-mulearn">
-          <AnimatedCounter end={partnersCount} duration={2.5} separator="," />+
+        <div className="text-2xl md:text-3xl font-bold text-brand-blue">
+          <AnimatedCounter end={partnersCount} duration={2.5} separator="," />
         </div>
-        <div className="text-sm text-mulearn-gray-600">Partners</div>
+        <div className="text-sm text-muted-foreground">Partners</div>
       </div>
       <div className="text-center">
-        <div className="text-2xl md:text-3xl font-bold text-mulearn">48h</div>
-        <div className="text-sm text-mulearn-gray-600">Response</div>
+        <div className="text-2xl md:text-3xl font-bold text-brand-blue">48h</div>
+        <div className="text-sm text-muted-foreground">Response</div>
       </div>
     </div>
   );

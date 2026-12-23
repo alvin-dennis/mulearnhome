@@ -6,6 +6,7 @@ import { useState } from "react";
 import { MotionSection, MuImage } from "@/components/layouts";
 import { Badge } from "@/components/ui/badge";
 import { StateDisplay } from "@/components/ui/state-display";
+import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
 import { useDebounce } from "@/hooks/use-debounce";
 import { useInspirationStation } from "../../hooks/events.hooks";
 import type { WeeklyTwitchEpisode, WeeklyTwitchPagination } from "../../types/events.types";
@@ -131,7 +132,7 @@ export function InspirationStationView() {
               <div className="flex justify-center lg:justify-start">
                 <Badge
                   variant="outline"
-                  className="border-2 border-mulearn-trusty-blue text-mulearn-trusty-blue font-bold text-sm py-1 md:py-2 px-3 md:px-4 hover:bg-mulearn-trusty-blue/10 hover:border-mulearn-duke-purple hover:text-mulearn-duke-purple transition-all duration-300 shadow-sm"
+                  className="border-2 border-brand-blue text-brand-blue font-bold text-sm py-1 md:py-2 px-3 md:px-4 hover:bg-brand-blue/10 hover:border-brand-purple hover:text-brand-purple transition-all duration-300 shadow-sm"
                 >
                   <Radio className="w-3 h-3 md:w-4 md:h-4 mr-2" />
                   Storytelling Platform
@@ -139,10 +140,10 @@ export function InspirationStationView() {
               </div>
 
               <h1>
-                µLearn <span className="block text-mulearn mt-2">Inspiration Station Radio</span>
+                µLearn <span className="block text-brand-blue mt-2">Inspiration Station Radio</span>
               </h1>
 
-              <p className="text-base md:text-lg lg:text-xl text-mulearn-gray-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              <p className="text-base md:text-lg lg:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto lg:mx-0">
                 µLearn&apos;s storytelling-driven radio experience featuring real journeys,
                 insights, and life-changing moments from the community.
               </p>
@@ -168,7 +169,7 @@ export function InspirationStationView() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8 md:mb-12">
             <h2 className="mb-3 md:mb-4">Inspiration Station Episodes</h2>
-            <p className="text-mulearn-gray-600 max-w-2xl mx-auto text-base md:text-lg mb-6 md:mb-8">
+            <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg mb-6 md:mb-8">
               Discover inspiring stories from our community
             </p>
           </div>
@@ -182,66 +183,67 @@ export function InspirationStationView() {
             view={view}
           />
 
-          <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4 md:space-x-8 max-w-md mx-auto mt-6 mb-8">
-            <TabButton
-              icon={Clock}
-              label="Upcoming"
-              isActive={view === "upcoming"}
-              onClick={() => handleViewChange("upcoming")}
-            />
-            <TabButton
-              icon={Calendar}
-              label="Previous"
-              isActive={view === "previous"}
-              onClick={() => handleViewChange("previous")}
-            />
-          </div>
+          <Tabs value={view} onValueChange={(value) => handleViewChange(value as ViewType)}>
+            <div className="mt-6 mb-8 flex justify-center">
+              <TabsList>
+                <TabButton icon={Clock} label="Upcoming" value="upcoming" />
+                <TabButton icon={Calendar} label="Previous" value="previous" />
+              </TabsList>
+            </div>
 
-          <AnimatePresence mode="wait">
-            <MotionSection
-              key={view}
-              variants={motionVariants}
-              initial="initial"
-              animate="animate"
-              exit="exit"
-              transition={{ duration: 0.35 }}
-            >
-              {view === "previous" && (
-                <div className="text-center mb-6 md:mb-8">
-                  <p className="text-mulearn-gray-600 max-w-2xl mx-auto text-sm md:text-base">
-                    Listed below are the speakers who came to the inspiration stations and inspired
-                    our listeners with their stories and experiences.
-                  </p>
-                </div>
-              )}
+            <TabsContent value={view} className="mt-0">
+              <AnimatePresence mode="wait">
+                <MotionSection
+                  key={view}
+                  variants={motionVariants}
+                  initial="initial"
+                  animate="animate"
+                  exit="exit"
+                  transition={{ duration: 0.35 }}
+                >
+                  {view === "previous" && (
+                    <div className="text-center mb-6 md:mb-8">
+                      <p className="text-muted-foreground max-w-2xl mx-auto text-sm md:text-base">
+                        Listed below are the speakers who came to the inspiration stations and
+                        inspired our listeners with their stories and experiences.
+                      </p>
+                    </div>
+                  )}
 
-              {isLoading && events.length === 0 ? (
-                <GenericEventCardSkeletonGrid />
-              ) : events.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-                  {events.map((event) => (
-                    <GenericEventCard key={event.id} event={event} variant="episode" icon={Radio} />
-                  ))}
-                </div>
-              ) : (
-                <StateDisplay
-                  variant="no-results"
-                  title={emptyStateCopy.title}
-                  description={emptyStateCopy.description}
-                  size="md"
-                />
-              )}
+                  {isLoading && events.length === 0 ? (
+                    <GenericEventCardSkeletonGrid />
+                  ) : events.length > 0 ? (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                      {events.map((event) => (
+                        <GenericEventCard
+                          key={event.id}
+                          event={event}
+                          variant="episode"
+                          icon={Radio}
+                        />
+                      ))}
+                    </div>
+                  ) : (
+                    <StateDisplay
+                      variant="no-results"
+                      title={emptyStateCopy.title}
+                      description={emptyStateCopy.description}
+                      size="md"
+                    />
+                  )}
 
-              {selectedTags.length === 0 && (
-                <Pagination
-                  page={page}
-                  setPage={setPage}
-                  total={pagination.count ?? 0}
-                  perPage={6}
-                />
-              )}
-            </MotionSection>
-          </AnimatePresence>
+                  {selectedTags.length === 0 && (
+                    <Pagination
+                      page={page}
+                      setPage={setPage}
+                      total={pagination.count ?? 0}
+                      perPage={6}
+                    />
+                  )}
+                </MotionSection>
+              </AnimatePresence>
+            </TabsContent>
+          </Tabs>
         </div>
       </section>
     </div>

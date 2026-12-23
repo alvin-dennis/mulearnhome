@@ -8,7 +8,7 @@ export function EnablersHero() {
     <PageHero
       title={
         <>
-          Empower your campus with <span className="text-mulearn">µLearn</span>
+          Empower your campus with <span className="text-brand-blue">µLearn</span>
         </>
       }
       description="Become a µLearn Campus Enabler. Guide student chapters, champion learning by doing, and help your institution grow with the community."

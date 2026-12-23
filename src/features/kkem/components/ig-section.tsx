@@ -20,7 +20,7 @@ export const IGSection = () => {
 
   return (
     <MotionDiv
-      className="bg-mulearn rounded-2xl px-6 py-12 md:px-0 md:py-12"
+      className="bg-brand-blue rounded-2xl px-6 py-12 md:px-0 md:py-12"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
@@ -39,10 +39,10 @@ export const IGSection = () => {
         </div>
 
         <div className="w-full md:w-1/2 text-center md:text-left">
-          <h3 className="text-mulearn-whitish font-semibold text-5xl md:text-[5rem] leading-[6rem] mb-8 md:max-w-[40rem]">
+          <h3 className="text-primary-foreground font-semibold text-5xl md:text-[5rem] leading-[6rem] mb-8 md:max-w-[40rem]">
             Introducing Learning Circles
           </h3>
-          <p className="text-mulearn-whitish font-normal text-base md:text-lg leading-7 md:leading-8 mb-4 md:mb-0 md:max-w-[45rem]">
+          <p className="text-primary-foreground font-normal text-base md:text-lg leading-7 md:leading-8 mb-4 md:mb-0 md:max-w-[45rem]">
             An informal mechanism for bringing together learners who are interested in the same
             topic from across different fields and disciplines. A fantastic way to spend a small
             amount of time learning about new things with a group of people with same interests!

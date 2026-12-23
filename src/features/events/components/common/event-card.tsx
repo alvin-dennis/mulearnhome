@@ -59,7 +59,7 @@ export function EventCard({ event }: Props) {
             className="object-cover group-hover:scale-105 transition-transform duration-500"
           />
 
-          <div className="absolute inset-0 bg-gradient-to-t from-mulearn-blackish via-mulearn-blackish/20 to-mulearn-blackish/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-foreground via-foreground/20 to-foreground/10" />
 
           {/* Top-left category sticker */}
           {event.category && (
@@ -79,14 +79,14 @@ export function EventCard({ event }: Props) {
                 variant="destructive"
                 className="inline-flex items-center gap-1 w-fit text-[10px] font-black tracking-wider px-2.5 py-0.5 rounded-full"
               >
-                <span className="w-1 h-1 bg-mulearn-whitish rounded-full animate-pulse" />
+                <span className="w-1 h-1 bg-background rounded-full animate-pulse" />
                 LIVE
               </Badge>
             </div>
           )}
 
           {/* Bottom overlay content */}
-          <div className="absolute inset-x-0 bottom-0 z-10 p-5 text-mulearn-whitish">
+          <div className="absolute inset-x-0 bottom-0 z-10 p-5 text-primary-foreground">
             {event.date && (
               <div className="flex items-center gap-1.5 text-[11px] font-semibold opacity-85">
                 <Calendar className="w-3.5 h-3.5" />
@@ -94,7 +94,7 @@ export function EventCard({ event }: Props) {
               </div>
             )}
 
-            <h3 className="mt-1.5 font-extrabold text-mulearn-whitish text-lg leading-snug line-clamp-2">
+            <h3 className="mt-1.5 font-extrabold text-primary-foreground text-lg leading-snug line-clamp-2">
               {event.title}
             </h3>
 
@@ -118,7 +118,7 @@ export function EventCard({ event }: Props) {
               <span className="text-xs font-bold uppercase tracking-wider opacity-80 group-hover:opacity-100 transition-opacity duration-300">
                 Go to Event
               </span>
-              <div className="w-9 h-9 rounded-full bg-mulearn-whitish/15 group-hover:bg-mulearn text-mulearn-whitish flex items-center justify-center transition-all duration-300 backdrop-blur-sm">
+              <div className="w-9 h-9 rounded-full bg-background/15 group-hover:bg-brand-blue text-primary-foreground flex items-center justify-center transition-all duration-300 backdrop-blur-sm">
                 <ArrowUpRight className="w-4.5 h-4.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
             </div>

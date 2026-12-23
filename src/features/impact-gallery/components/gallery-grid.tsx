@@ -53,7 +53,7 @@ export function GalleryGrid({ activeFilter }: GalleryGridProps) {
 
       {filteredItems.length === 0 && (
         <div className="col-span-full text-center py-24">
-          <p className="text-mulearn-gray-600 text-xl font-medium">
+          <p className="text-muted-foreground text-xl font-medium">
             No stories found for this category yet.
           </p>
         </div>

@@ -21,19 +21,19 @@ export function CareersStats() {
   return (
     <div className="mt-4 sm:mt-6 flex flex-wrap justify-center lg:justify-start gap-6">
       <div className="flex flex-col items-center lg:items-start">
-        <span className="text-[1.6rem] md:text-[2rem] font-semibold text-mulearn">
+        <span className="text-[1.6rem] md:text-[2rem] font-semibold text-brand-blue">
           <AnimatedCounter end={hiredCandidates} duration={2.5} separator="," />+
         </span>
         <span className="text-base">Hired Candidates</span>
       </div>
       <div className="flex flex-col items-center lg:items-start">
-        <span className="text-[1.6rem] md:text-[2rem] font-semibold text-mulearn">
-          <AnimatedCounter end={companyCount} duration={2.5} separator="," />+
+        <span className="text-[1.6rem] md:text-[2rem] font-semibold text-brand-blue">
+          <AnimatedCounter end={companyCount} duration={2.5} separator="," />
         </span>
         <span className="text-base">Companies</span>
       </div>
       <div className="flex flex-col items-center lg:items-start">
-        <span className="text-[1.6rem] md:text-[2rem] font-semibold text-mulearn">
+        <span className="text-[1.6rem] md:text-[2rem] font-semibold text-brand-blue">
           <AnimatedCounter end={hiringCalls} duration={2.5} separator="," />+
         </span>
         <span className="text-base">Hiring Calls</span>

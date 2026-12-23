@@ -36,7 +36,7 @@ export function SearchAndFilter({
     <div className="max-w-7xl mx-auto justify-center items-center px-4 mt-10 mb-6">
       <div className="flex flex-col justify-center md:flex-row gap-4 w-full">
         <div className="relative w-full md:w-1/3">
-          <Search className="absolute top-3 left-3 text-mulearn-gray-600 w-5 h-5" />
+          <Search className="absolute top-3 left-3 text-muted-foreground w-5 h-5" />
           <Input
             placeholder={`Search ${view} events...`}
             className="pl-10 py-6 rounded-xl w-full"
@@ -68,7 +68,7 @@ export function SearchAndFilter({
                       >
                         <span>{tag}</span>
                         {selectedTags.includes(tag) && (
-                          <span className="text-mulearn-duke-purple font-bold">✓</span>
+                          <span className="text-brand-purple font-bold">✓</span>
                         )}
                       </CommandItem>
                     ))}
@@ -85,7 +85,7 @@ export function SearchAndFilter({
           {selectedTags.map((tag) => (
             <Badge
               key={tag}
-              className="bg-mulearn text-mulearn-whitish cursor-pointer px-3 py-1"
+              className="bg-brand-blue text-primary-foreground cursor-pointer px-3 py-1"
               onClick={() => onTagToggle(tag)}
             >
               {tag} ✕

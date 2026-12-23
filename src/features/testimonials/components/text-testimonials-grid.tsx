@@ -106,7 +106,7 @@ export function TextTestimonialsGrid({
             animate={{ opacity: 1 }}
             className="col-span-full text-center py-20"
           >
-            <p className="text-mulearn-gray-600 text-lg">No testimonials found in this category.</p>
+            <p className="text-muted-foreground text-lg">No testimonials found in this category.</p>
           </MotionDiv>
         )}
       </MotionDiv>

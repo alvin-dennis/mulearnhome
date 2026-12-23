@@ -22,7 +22,7 @@ export function MediaCard({ item, index }: MediaCardProps) {
             isEven ? "-right-6" : "-left-6"
           } opacity-40 group-hover:opacity-100 transition-opacity`}
         >
-          <Sparkle size={32} className="text-mulearn fill-mulearn" />
+          <Sparkle size={32} className="text-brand-blue fill-brand-blue" />
         </div>
 
         <MotionDiv
@@ -37,8 +37,8 @@ export function MediaCard({ item, index }: MediaCardProps) {
               sizes="(max-width: 768px) 100vw, 33vw"
             />
           ) : (
-            <div className="w-full h-full bg-mulearn-gray-600 flex items-center justify-center">
-              <span className="text-mulearn font-bold">{item.title}</span>
+            <div className="w-full h-full bg-muted-foreground flex items-center justify-center">
+              <span className="text-brand-blue font-bold">{item.title}</span>
             </div>
           )}
         </MotionDiv>
@@ -48,7 +48,7 @@ export function MediaCard({ item, index }: MediaCardProps) {
             isEven ? "-left-6" : "-right-6"
           } opacity-40 group-hover:opacity-100 transition-opacity`}
         >
-          <Sparkle size={24} className="text-mulearn fill-mulearn" />
+          <Sparkle size={24} className="text-brand-blue fill-brand-blue" />
         </div>
       </div>
 
@@ -58,10 +58,10 @@ export function MediaCard({ item, index }: MediaCardProps) {
         viewport={{ once: true }}
         className="w-full md:w-2/3"
       >
-        <h3 className="text-2xl lg:text-3xl font-bold text-mulearn mb-4 leading-tight">
+        <h3 className="text-2xl lg:text-3xl font-bold text-brand-blue mb-4 leading-tight">
           {item.title}
         </h3>
-        <div className="bg-mulearn/5 p-8 rounded-[2rem] relative z-10">
+        <div className="bg-brand-blue/5 p-8 rounded-[2rem] relative z-10">
           <p className="text-lg leading-relaxed">{item.description}</p>
         </div>
       </MotionDiv>

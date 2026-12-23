@@ -10,7 +10,7 @@ export const LearnersOnboarding = () => {
       id="get-started"
       title={
         <>
-          How to begin your <span className="text-mulearn">journey</span>
+          How to begin your <span className="text-brand-blue">journey</span>
         </>
       }
       description="Three steps from sign-up to your first karma points."

@@ -114,11 +114,11 @@ export function GenericEventCard({
     <MotionDiv
       whileHover={{ y: -8, scale: 1.01 }}
       transition={{ duration: 0.3, ease: [0.25, 0.8, 0.25, 1] }}
-      className="group relative bg-mulearn-whitish rounded-tl-[32px] rounded-br-[32px] rounded-tr-xl rounded-bl-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-mulearn-greyish/30 hover:border-mulearn/40 w-full h-full flex flex-col before:absolute before:rounded-l-full"
+      className="group relative bg-background rounded-tl-[32px] rounded-br-[32px] rounded-tr-xl rounded-bl-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-border hover:border-brand-blue/40 w-full h-full flex flex-col before:absolute before:rounded-l-full"
     >
       {/* Thumbnail Section */}
       <div className="relative w-full h-48 overflow-hidden p-3 flex items-center justify-center shrink-0">
-        <div className="w-full h-full rounded-[20px] overflow-hidden relative flex items-center justify-center bg-linear-to-br from-mulearn-trusty-blue/20 to-mulearn-duke-purple/20">
+        <div className="w-full h-full rounded-[20px] overflow-hidden relative flex items-center justify-center bg-linear-to-br from-brand-blue/20 to-brand-purple/20">
           {event.thumbnail ? (
             <MuImage
               src={event.thumbnail}
@@ -128,14 +128,14 @@ export function GenericEventCard({
               className="object-contain w-full h-full group-hover:scale-104 transition-transform duration-500"
             />
           ) : (
-            <IconComponent className="w-16 h-16 text-mulearn-trusty-blue" />
+            <IconComponent className="w-16 h-16 text-brand-blue" />
           )}
         </div>
 
         {/* Status badge */}
         <div className="absolute top-5 right-5">
           {event.isLive ? (
-            <Badge className="flex items-center bg-mulearn-whitish text-destructive border border-red-500 hover:bg-mulearn-whitish">
+            <Badge className="flex items-center bg-background text-destructive border border-red-500 hover:bg-background">
               <span className="relative flex h-2 w-2 mr-1.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-destructive  opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-destructive" />
@@ -146,8 +146,8 @@ export function GenericEventCard({
             <Badge
               className={`flex items-center ${
                 event.isUpcoming
-                  ? "bg-mulearn-whitish text-mulearn-trusty-blue border border-mulearn-trusty-blue"
-                  : "bg-gray-100 text-mulearn-blackish"
+                  ? "bg-background text-brand-blue border border-brand-blue"
+                  : "bg-muted text-foreground"
               }`}
             >
               <Clock className="w-3 h-3 mr-1" />
@@ -168,41 +168,30 @@ export function GenericEventCard({
           {(event.interestGroups || event.tags || event.zone) && (
             <div className="flex flex-wrap gap-2">
               {event.zone && (
-                <Badge
-                  variant="outline"
-                  className="text-mulearn-trusty-blue bg-mulearn-trusty-blue/10"
-                >
+                <Badge variant="outline" className="text-brand-blue bg-brand-blue/10">
                   {event.zone}
                 </Badge>
               )}
               {event.interestGroups?.map((ig: string) => (
-                <Badge
-                  key={ig}
-                  variant="outline"
-                  className="text-mulearn-trusty-blue bg-mulearn-trusty-blue/10"
-                >
+                <Badge key={ig} variant="outline" className="text-brand-blue bg-brand-blue/10">
                   {igLabels[ig] || ig}
                 </Badge>
               ))}
               {event.tags?.map((tag: string) => (
-                <Badge
-                  key={tag}
-                  variant="outline"
-                  className="text-mulearn-trusty-blue bg-mulearn-trusty-blue/10"
-                >
+                <Badge key={tag} variant="outline" className="text-brand-blue bg-brand-blue/10">
                   {tag}
                 </Badge>
               ))}
             </div>
           )}
 
-          <h3 className="text-mulearn-blackish font-extrabold text-lg leading-snug line-clamp-2 group-hover:text-mulearn transition-colors duration-200">
+          <h3 className="text-foreground font-extrabold text-lg leading-snug line-clamp-2 group-hover:text-brand-blue transition-colors duration-200">
             {title}
           </h3>
 
           {/* Performer/Campus info */}
           {event.performer && (variant === "office-hour" || variant === "superpower") && (
-            <div className="text-sm text-mulearn-gray-600">
+            <div className="text-sm text-muted-foreground">
               <p className="flex items-start gap-1 leading-5">
                 <User className="w-4 h-4 shrink-0 mt-0.5" /> {event.performer}
               </p>
@@ -214,14 +203,14 @@ export function GenericEventCard({
             </div>
           )}
           {event.performer && variant === "open-mic" && (
-            <p className="text-mulearn-gray-700 font-medium flex items-center text-sm">
-              <Users className="w-4 h-4 mr-2 text-mulearn-gray-500" />
+            <p className="text-muted-foreground font-medium flex items-center text-sm">
+              <Users className="w-4 h-4 mr-2 text-muted-foreground" />
               Featuring: {event.performer}
             </p>
           )}
           {event.campus && (variant === "episode" || variant === "superpower") && (
-            <p className="text-mulearn-gray-700 font-medium flex items-start leading-5 text-sm">
-              <MapPin className="w-4 h-4 mr-2 mt-0.5 shrink-0 text-mulearn-gray-500" />
+            <p className="text-muted-foreground font-medium flex items-start leading-5 text-sm">
+              <MapPin className="w-4 h-4 mr-2 mt-0.5 shrink-0 text-muted-foreground" />
               {event.campus}
             </p>
           )}
@@ -229,12 +218,12 @@ export function GenericEventCard({
           {/* Description for open-mic variant */}
           {event.description && variant === "open-mic" && (
             <div>
-              <p className="text-mulearn-gray-600 text-sm leading-relaxed">{displayText}</p>
+              <p className="text-muted-foreground text-sm leading-relaxed">{displayText}</p>
               {shouldTruncate && (
                 <Button
                   variant="link"
                   onClick={toggleExpand}
-                  className="p-0 h-auto text-mulearn-trusty-blue hover:text-mulearn-duke-purple font-medium text-sm mt-2"
+                  className="p-0 h-auto text-brand-blue hover:text-brand-purple font-medium text-sm mt-2"
                 >
                   {isExpanded ? "Show Less" : "Read More"}
                 </Button>
@@ -247,10 +236,10 @@ export function GenericEventCard({
         <div
           className={`flex ${
             eventLink && (event.isUpcoming || event.isLive) ? "justify-between" : "justify-start"
-          } items-center mt-4 pt-4 border-t border-mulearn-greyish/20`}
+          } items-center mt-4 pt-4 border-t border-border`}
         >
-          <span className="text-xs font-bold text-mulearn-gray-600/80 flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 text-mulearn" />
+          <span className="text-xs font-bold text-muted-foreground/80 flex items-center gap-1.5">
+            <Calendar className="w-3.5 h-3.5 text-brand-blue" />
             {event.date} {event.time ? `• ${event.time}` : ""}
           </span>
           {eventLink && (event.isUpcoming || event.isLive) && (

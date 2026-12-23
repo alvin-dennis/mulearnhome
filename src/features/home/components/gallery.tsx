@@ -1,11 +1,12 @@
 "use client";
 
 import type { Variants } from "framer-motion";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { MotionDiv, MotionSection, MuImage } from "@/components/layouts";
+import { MotionDiv, MuImage } from "@/components/layouts";
+import { Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { galleryEvents } from "@/features/gallery";
 
@@ -55,14 +56,17 @@ shuffledImages.forEach((img, i) => {
 const RotatingImage = ({
   images,
   className,
+  paused,
 }: {
   images: { src: string; alt: string }[];
   className: string;
+  paused: boolean;
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (images.length <= 1) return;
+    if (images.length <= 1 || reduceMotion || paused) return;
 
     const initialDelay = Math.random() * 3000;
 
@@ -77,7 +81,7 @@ const RotatingImage = ({
       clearTimeout(timeout);
       clearInterval(interval);
     };
-  }, [images.length]);
+  }, [images.length, reduceMotion, paused]);
 
   if (!images?.length) return null;
 
@@ -112,26 +116,38 @@ const RotatingImage = ({
 };
 
 export function Gallery() {
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+
   return (
-    <div className="max-w-7xl mx-auto px-5 mt-20 mb-10">
-      <MotionSection
+    <Section>
+      <SectionHeading
+        title={
+          <>
+            Our <span className="text-brand-blue">Moments</span>
+          </>
+        }
+        description="Glimpses from our most impactful events, hackathons, and community meetups."
+      />
+      <MotionDiv
+        className="mt-12"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         variants={fadeInUp}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
       >
-        <div className="text-center mb-12">
-          <h2 className="mb-4">
-            Our <span className="text-mulearn">Moments</span>
-          </h2>
-          <p className="font-medium text-lg text-mulearn-gray-600 max-w-3xl mx-auto">
-            Glimpses from our most impactful events, hackathons, and community meetups.
-          </p>
-        </div>
-
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[250px] md:auto-rows-[300px]">
           {bentoLayouts.map((layout, index) => (
-            <RotatingImage key={index} images={boxImages[index] || []} className={layout} />
+            <RotatingImage
+              key={index}
+              images={boxImages[index] || []}
+              className={layout}
+              paused={hovered || focused}
+            />
           ))}
         </div>
 
@@ -142,7 +158,7 @@ export function Gallery() {
             </Button>
           </Link>
         </div>
-      </MotionSection>
-    </div>
+      </MotionDiv>
+    </Section>
   );
 }

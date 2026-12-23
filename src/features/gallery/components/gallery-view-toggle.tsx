@@ -12,13 +12,8 @@ export function GalleryViewToggle({ view, onViewChange }: GalleryViewToggleProps
   return (
     <div className="flex items-center gap-2">
       <Button
-        variant="outline"
+        variant={view === "grid" ? "default" : "outline"}
         onClick={() => onViewChange("grid")}
-        className={
-          view === "grid"
-            ? "bg-mulearn-trusty-blue text-mulearn-whitish hover:bg-mulearn-duke-purple"
-            : "border border-mulearn-gray-300 bg-mulearn-whitish hover:bg-mulearn-gray-50"
-        }
         aria-label="Grid view"
         aria-pressed={view === "grid"}
       >
@@ -26,13 +21,8 @@ export function GalleryViewToggle({ view, onViewChange }: GalleryViewToggleProps
       </Button>
 
       <Button
-        variant="outline"
+        variant={view === "list" ? "default" : "outline"}
         onClick={() => onViewChange("list")}
-        className={
-          view === "list"
-            ? "bg-mulearn-trusty-blue text-mulearn-whitish hover:bg-mulearn-duke-purple"
-            : "border border-mulearn-gray-300 bg-mulearn-whitish hover:bg-mulearn-gray-50"
-        }
         aria-label="List view"
         aria-pressed={view === "list"}
       >

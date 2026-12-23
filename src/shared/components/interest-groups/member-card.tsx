@@ -52,14 +52,14 @@ export function MemberCard({ member, isLead = false }: { member: ApiMember; isLe
       className={cn(
         "group relative flex items-center gap-3 rounded-2xl border p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md",
         isLead
-          ? "border-mulearn/30 bg-mulearn-trusty-blue/5"
-          : "border-mulearn/10 bg-card hover:border-mulearn/25",
+          ? "border-brand-blue/30 bg-brand-blue/5"
+          : "border-brand-blue/10 bg-card hover:border-brand-blue/25",
       )}
     >
       <div
         className={cn(
-          "relative flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full bg-mulearn/10 font-bold text-mulearn",
-          isLead ? "size-11 ring-2 ring-mulearn/40" : "size-10",
+          "relative flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full bg-brand-blue/10 font-bold text-brand-blue",
+          isLead ? "size-11 ring-2 ring-brand-blue/40" : "size-10",
         )}
       >
         {hasValidPic ? (
@@ -78,17 +78,17 @@ export function MemberCard({ member, isLead = false }: { member: ApiMember; isLe
 
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-1.5">
-          <h4 className="truncate text-sm font-bold text-mulearn-blackish transition-colors group-hover:text-mulearn">
+          <h4 className="truncate text-sm font-bold text-foreground transition-colors group-hover:text-brand-blue">
             {member.full_name}
           </h4>
           {isLead && (
-            <span className="shrink-0 rounded-full bg-mulearn px-1.5 py-px text-[10px] font-bold text-mulearn-whitish">
+            <span className="shrink-0 rounded-full bg-brand-blue px-1.5 py-px text-[10px] font-bold text-primary-foreground">
               Lead
             </span>
           )}
         </div>
         {roleOrContext && (
-          <p className="mt-0.5 truncate text-xs font-medium text-mulearn-gray-600">
+          <p className="mt-0.5 truncate text-xs font-medium text-muted-foreground">
             {roleOrContext}
           </p>
         )}
@@ -102,7 +102,7 @@ export function MemberCard({ member, isLead = false }: { member: ApiMember; isLe
               href={toSocialUrl(member.socials?.[key]?.trim() ?? "", profileUrl)}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg p-1.5 text-mulearn-gray-600 transition-colors hover:bg-mulearn/10 hover:text-mulearn"
+              className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-brand-blue/10 hover:text-brand-blue"
               aria-label={`${member.full_name}'s ${label}`}
             >
               <Icon className="size-3.5" />

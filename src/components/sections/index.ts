@@ -1,6 +1,7 @@
 export { CtaBanner } from "./cta-banner";
 export { FeatureCard } from "./feature-card";
 export { IconList, type IconListItem } from "./icon-list";
+export { LegalPage } from "./legal-page";
 export { PageHero } from "./page-hero";
 export { Section, SectionHeading } from "./section";
 export { Sparkles } from "./sparkles";

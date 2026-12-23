@@ -20,19 +20,16 @@ const StripesBackground = ({ className = "" }: { className?: string }) => (
 );
 
 const colorToFilter = (color: string): string => {
-  if (
-    color.startsWith("linear-gradient") ||
-    (color.includes("--mulearn-trusty") && !color.includes("--mulearn-trusty-blue"))
-  ) {
+  if (color.startsWith("linear-gradient")) {
     return "brightness(0) saturate(100%) invert(58%) sepia(96%) saturate(1180%) hue-rotate(200deg) brightness(95%) contrast(101%)"; // Default to blue for gradient
   }
 
-  if (color.includes("--mulearn-whitish")) return "brightness(0) invert(1)";
-  if (color.includes("--mulearn-duke-purple"))
+  if (color.includes("--background")) return "brightness(0) invert(1)";
+  if (color.includes("--brand-purple"))
     return "brightness(0) saturate(100%) invert(45%) sepia(84%) saturate(2274%) hue-rotate(244deg) brightness(97%) contrast(98%)"; // Purple
-  if (color.includes("--mulearn-trusty-blue"))
+  if (color.includes("--chart-2"))
     return "contrast(0) brightness(0) saturate(100%) invert(58%) sepia(96%) saturate(1180%) hue-rotate(200deg) brightness(95%) contrast(101%)"; // Blue
-  if (color.includes("--mulearn-blackish")) return "brightness(0) invert(0)";
+  if (color.includes("--foreground")) return "brightness(0) invert(0)";
   return "brightness(0) saturate(100%) invert(58%) sepia(96%) saturate(1180%) hue-rotate(200deg) brightness(95%) contrast(101%)";
 };
 
@@ -45,9 +42,7 @@ const MuLearnLogo = ({
   width?: number;
   height?: number;
 }) => {
-  const isGradient =
-    color.startsWith("linear-gradient") ||
-    (color.includes("--mulearn-trusty") && !color.includes("--mulearn-trusty-blue"));
+  const isGradient = color.startsWith("linear-gradient");
 
   if (isGradient) {
     return (
@@ -145,8 +140,8 @@ export function CampusLogoGeneratorView() {
     campusCode: "",
     logoType: "MuLearn",
     logoVariant: "Profile Pic",
-    foregroundColor: "var(--mulearn-trusty-blue)",
-    backgroundColor: "var(--mulearn-blackish)",
+    foregroundColor: "var(--chart-2)",
+    backgroundColor: "var(--foreground)",
     fileType: "PNG",
     yipVariant: "red",
     campusCodeColor: "#ffffff",
@@ -170,21 +165,24 @@ export function CampusLogoGeneratorView() {
   }, [showColorPicker]);
 
   const foregroundColors = [
-    { name: "White", value: "var(--mulearn-whitish)" },
-    { name: "Purple", value: "var(--mulearn-duke-purple)" },
-    { name: "Blue", value: "var(--mulearn-trusty-blue)" },
-    { name: "Gradient", value: "var(--mulearn-trusty)" },
-    { name: "Black", value: "var(--mulearn-blackish)" },
+    { name: "White", value: "var(--background)" },
+    { name: "Purple", value: "var(--brand-purple)" },
+    { name: "Blue", value: "var(--chart-2)" },
+    {
+      name: "Gradient",
+      value: "linear-gradient(135deg, var(--chart-2) 0%, var(--brand-purple) 100%)",
+    },
+    { name: "Black", value: "var(--foreground)" },
   ];
 
   const backgroundColors = [
-    { name: "Dark", value: "var(--mulearn-blackish)" },
-    { name: "Purple", value: "var(--mulearn-duke-purple)" },
-    { name: "Blue", value: "var(--mulearn-trusty-blue)" },
+    { name: "Dark", value: "var(--foreground)" },
+    { name: "Purple", value: "var(--brand-purple)" },
+    { name: "Blue", value: "var(--chart-2)" },
   ];
   // const yipVariants = [
   //   { name: "Red", value: "red", bgColor: "#ffffff" },
-  //   { name: "Dark", value: "dark", bgColor: "var(--mulearn-blackish)" },
+  //   { name: "Dark", value: "dark", bgColor: "var(--foreground)" },
   //   { name: "Black", value: "black", bgColor: "#ffffff" },
   // ];
 
@@ -278,9 +276,9 @@ export function CampusLogoGeneratorView() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-gray-50 to-gray-100 flex font-(--font-plus-jakarta)]">
-      <div className="flex-1 flex flex-col lg:flex-row mr-2 overflow-hidden bg-mulearn-whitish">
-        <div className="order-1 lg:order-2 flex-1 bg-mulearn-blackish flex items-center justify-center p-6 lg:p-12 relative min-h-[50vh] lg:min-h-auto">
+    <div className="min-h-screen bg-muted flex font-(--font-plus-jakarta)]">
+      <div className="flex-1 flex flex-col lg:flex-row mr-2 overflow-hidden bg-background">
+        <div className="order-1 lg:order-2 flex-1 bg-foreground flex items-center justify-center p-6 lg:p-12 relative min-h-[50vh] lg:min-h-auto">
           <div
             className="absolute inset-0 opacity-10"
             style={{
@@ -294,7 +292,7 @@ export function CampusLogoGeneratorView() {
                 {/* <div className="relative group">
                   <div
                     ref={squareLogoRef}
-                    className="w-64 h-64 lg:w-72 lg:h-72 flex items-center justify-center text-mulearn-whitish relative transform transition-all duration-300 overflow-hidden shadow-2xl"
+                    className="w-64 h-64 lg:w-72 lg:h-72 flex items-center justify-center text-primary-foreground relative transform transition-all duration-300 overflow-hidden shadow-2xl"
                     style={{
                       backgroundColor:
                         yipVariants.find((v) => v.value === formData.yipVariant)?.bgColor ||
@@ -324,7 +322,7 @@ export function CampusLogoGeneratorView() {
                 </div> */}
 
                 {/* <div
-                  className="hidden lg:block w-64 h-64 rounded-full flex items-center justify-center text-mulearn-whitish relative overflow-hidden shadow-2xl"
+                  className="hidden lg:block w-64 h-64 rounded-full flex items-center justify-center text-primary-foreground relative overflow-hidden shadow-2xl"
                   style={{
                     backgroundColor:
                       yipVariants.find((v) => v.value === formData.yipVariant)?.bgColor ||
@@ -357,7 +355,7 @@ export function CampusLogoGeneratorView() {
                 <div className="relative group">
                   <div
                     ref={squareLogoRef}
-                    className={`w-64 h-64 lg:w-72 lg:h-72 flex items-center justify-center text-mulearn-whitish relative transform transition-all duration-300 overflow-hidden ${
+                    className={`w-64 h-64 lg:w-72 lg:h-72 flex items-center justify-center text-primary-foreground relative transform transition-all duration-300 overflow-hidden ${
                       formData.logoVariant === "Transparent Bg" ? "" : "shadow-2xl"
                     }`}
                     style={{
@@ -388,7 +386,7 @@ export function CampusLogoGeneratorView() {
 
                 {formData.logoVariant !== "Transparent Bg" && (
                   <div
-                    className="hidden lg:block w-64 h-64 rounded-full flex items-center justify-center text-mulearn-whitish relative overflow-hidden shadow-2xl"
+                    className="hidden lg:block w-64 h-64 rounded-full flex items-center justify-center text-primary-foreground relative overflow-hidden shadow-2xl"
                     style={{ backgroundColor: formData.backgroundColor }}
                   >
                     <StripesBackground />
@@ -414,7 +412,7 @@ export function CampusLogoGeneratorView() {
           </div>
         </div>
 
-        <div className="order-2 lg:order-1 w-full lg:w-110 bg-mulearn-whitish p-4 lg:p-10 shadow overflow-y-auto}">
+        <div className="order-2 lg:order-1 w-full lg:w-110 bg-background p-4 lg:p-10 shadow overflow-y-auto}">
           <div className="space-y-6">
             <div>
               <h1 className="font-bold mb-2 text-3xl">Logo Generator</h1>
@@ -425,11 +423,11 @@ export function CampusLogoGeneratorView() {
               <Input
                 type="text"
                 placeholder="Enter Campus Code"
-                className="w-full p-3 border-0 bg-mulearn-whitish/50 focus:bg-mulearn-whitish transition-all duration-200"
+                className="w-full p-3 border-0 bg-background/50 focus:bg-background transition-all duration-200"
                 value={formData.campusCode}
                 onChange={(e) => handleInputChange("campusCode", e.target.value)}
               />
-              <div className="text-right text-xs text-mulearn-gray-600 mt-1">
+              <div className="text-right text-xs text-muted-foreground mt-1">
                 {formData.campusCode.length}/15
               </div>
             </div>
@@ -441,13 +439,13 @@ export function CampusLogoGeneratorView() {
                 <div ref={colorPickerRef} className="relative flex-shrink-0">
                   <button
                     type="button"
-                    className="w-12 h-12 rounded border-2 border-mulearn-greyish shadow-inner transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-mulearn-trusty-blue"
+                    className="w-12 h-12 rounded border-2 border-border shadow-inner transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-brand-blue"
                     style={{ backgroundColor: formData.campusCodeColor || "#ffffff" }}
                     onClick={() => setShowColorPicker((v) => !v)}
                     aria-label="Open color picker"
                   />
                   {showColorPicker && (
-                    <div className="absolute left-0 top-14 z-50 shadow-2xl rounded-xl overflow-hidden border border-mulearn-greyish bg-white p-3">
+                    <div className="absolute left-0 top-14 z-50 shadow-2xl rounded-xl overflow-hidden border border-border bg-popover p-3">
                       <HexColorPicker
                         color={formData.campusCodeColor || "#ffffff"}
                         onChange={(c) => handleInputChange("campusCodeColor", c)}
@@ -459,7 +457,7 @@ export function CampusLogoGeneratorView() {
                 <Input
                   type="text"
                   placeholder="#ffffff"
-                  className="flex-1 p-3 border-0 bg-mulearn-whitish/50 focus:bg-mulearn-whitish transition-all duration-200 font-mono uppercase"
+                  className="flex-1 p-3 border-0 bg-background/50 focus:bg-background transition-all duration-200 font-mono uppercase"
                   value={formData.campusCodeColor || "#ffffff"}
                   onChange={(e) => {
                     let val = e.target.value;
@@ -478,14 +476,14 @@ export function CampusLogoGeneratorView() {
               <div className="flex gap-2">
                 <Button
                   variant={formData.logoType === "MuLearn" ? "default" : "outline"}
-                  className="flex-1 p-3 rounded-lg font-medium"
+                  className="flex-1 p-3 font-medium"
                   onClick={() => handleInputChange("logoType", "MuLearn")}
                 >
                   MuLearn
                 </Button>
                 {/* <Button
                   variant={formData.logoType === "YIP" ? "default" : "outline"}
-                  className="flex-1 rounded-lg p-3 font-medium"
+                  className="flex-1 p-3 font-medium"
                   onClick={() => handleInputChange("logoType", "YIP")}
                 >
                   YIP
@@ -499,7 +497,7 @@ export function CampusLogoGeneratorView() {
                   className="block font-medium mb-2"
                   style={{
                     fontFamily: "var(--font-plus-jakarta)",
-                    color: "var(  --mulearn-blackish-normal)",
+                    color: "var(--foreground)",
                     fontSize: "var(--font-size-body)",
                     fontWeight: 500,
                   }}
@@ -511,7 +509,7 @@ export function CampusLogoGeneratorView() {
                     <Button
                       key={variant.value}
                       variant={formData.yipVariant === variant.value ? "default" : "outline"}
-                      className="flex-1 p-3 rounded-lg font-medium"
+                      className="flex-1 p-3 font-medium"
                       onClick={() => handleInputChange("yipVariant", variant.value)}
                     >
                       {variant.name}
@@ -525,14 +523,14 @@ export function CampusLogoGeneratorView() {
                 <div className="flex gap-2">
                   <Button
                     variant={formData.logoVariant === "Profile Pic" ? "default" : "outline"}
-                    className="flex-1 p-3 rounded-lg font-medium"
+                    className="flex-1 p-3 font-medium"
                     onClick={() => handleInputChange("logoVariant", "Profile Pic")}
                   >
                     Profile Pic
                   </Button>
                   <Button
                     variant={formData.logoVariant === "Transparent Bg" ? "default" : "outline"}
-                    className="flex-1 p-3 rounded-lg font-medium"
+                    className="flex-1 p-3 font-medium"
                     onClick={() => handleInputChange("logoVariant", "Transparent Bg")}
                   >
                     Transparent Bg
@@ -550,9 +548,9 @@ export function CampusLogoGeneratorView() {
                       <button
                         type="button"
                         key={color.value}
-                        className={`w-12 h-12 rounded border border-mulearn-greyish transition-all ${
+                        className={`w-12 h-12 rounded border border-border transition-all ${
                           formData.foregroundColor === color.value
-                            ? "scale-110 ring-2 ring-mulearn-trusty-blue"
+                            ? "scale-110 ring-2 ring-brand-blue"
                             : "hover:opacity-80"
                         }`}
                         style={{
@@ -578,9 +576,9 @@ export function CampusLogoGeneratorView() {
                         type="button"
                         key={color.value}
                         disabled={formData.logoVariant === "Transparent Bg"}
-                        className={`w-12 h-12 rounded border border-mulearn-greyish transition-all ${
+                        className={`w-12 h-12 rounded border border-border transition-all ${
                           formData.backgroundColor === color.value
-                            ? "scale-110 ring-2 ring-mulearn-trusty-blue"
+                            ? "scale-110 ring-2 ring-brand-blue"
                             : "hover:opacity-80"
                         } ${
                           formData.logoVariant === "Transparent Bg"
@@ -603,14 +601,14 @@ export function CampusLogoGeneratorView() {
               <div className="flex gap-2">
                 <Button
                   variant={formData.fileType === "PNG" ? "default" : "outline"}
-                  className="flex-1 p-3 rounded-lg font-medium"
+                  className="flex-1 p-3 font-medium"
                   onClick={() => handleInputChange("fileType", "PNG")}
                 >
                   PNG
                 </Button>
                 <Button
                   variant={formData.fileType === "SVG" ? "default" : "outline"}
-                  className="flex-1 p-3 rounded-lg font-medium"
+                  className="flex-1 p-3 font-medium"
                   onClick={() => handleInputChange("fileType", "SVG")}
                 >
                   SVG
@@ -619,14 +617,14 @@ export function CampusLogoGeneratorView() {
             </div>
 
             <Button
-              className="w-full rounded-lg p-4 font-medium"
+              className="w-full p-4 font-medium"
               variant="default"
               onClick={handleDownload}
               disabled={isDownloading || formData.campusCode.length < 3}
             >
               {isDownloading ? (
                 <div className="flex items-center justify-center gap-2">
-                  <div className="w-4 h-4 border-2 border-mulearn-whitish border-t-transparent rounded-full animate-spin"></div>
+                  <div className="w-4 h-4 border-2 border-background border-t-transparent rounded-full animate-spin"></div>
                   Downloading...
                 </div>
               ) : formData.campusCode.length < 3 ? (

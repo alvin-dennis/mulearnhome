@@ -7,14 +7,14 @@ function format(value: number | undefined, hasError: boolean) {
   return !hasError && typeof value === "number" && value > 0 ? value.toLocaleString("en-US") : null;
 }
 
-/** Live member count like "64,123+ ", or nothing until a valid count arrives. */
+/** Live member count like "64,123 ", or nothing until a valid count arrives. */
 export function MemberCount() {
   const { counts, hasError } = useLandingStats();
   const members = format(counts?.members, hasError);
-  return members && `${members}+ `;
+  return members && `${members} `;
 }
 
-/** "Join a 64,123+ community with 36 partner organizations", counts dropped until valid. */
+/** "Join a 64,123 member community with 36 partner communities", counts dropped until valid. */
 export function JoinCommunity() {
   const { counts, hasError } = useLandingStats();
   const members = format(counts?.members, hasError);
@@ -24,8 +24,8 @@ export function JoinCommunity() {
   );
   return (
     <>
-      Join a {members && `${members}+ `}community with {communities && `${communities} `}partner
-      organizations
+      Join a {members && `${members} member `}community with {communities && `${communities} `}
+      partner communities
     </>
   );
 }

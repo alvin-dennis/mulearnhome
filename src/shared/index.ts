@@ -21,6 +21,7 @@ export {
   InterestGroupDirectory,
   MemberCard,
   StatsLoader,
+  StoreBadges,
   useAnalyticsContext,
 } from "./components";
 export { appStores, contactInfo, footer, interestGroups, navItems, socials } from "./data";

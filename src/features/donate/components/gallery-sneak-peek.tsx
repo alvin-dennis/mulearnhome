@@ -12,10 +12,10 @@ export function GallerySneakPeek() {
   return (
     <section className="w-full px-4 py-20 sm:px-6 md:px-12 lg:px-24 xl:px-40">
       <div className="mx-auto max-w-7xl text-center">
-        <h2 className="text-2xl font-bold text-mulearn-blackish sm:text-3xl">
-          A glimpse into our <span className="text-mulearn">community</span>
+        <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
+          A glimpse into our <span className="text-brand-blue">community</span>
         </h2>
-        <p className="mt-2 text-mulearn-gray-600">See the moments your support makes possible.</p>
+        <p className="mt-2 text-muted-foreground">See the moments your support makes possible.</p>
       </div>
 
       <div className="mx-auto mt-10 grid max-w-7xl grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">

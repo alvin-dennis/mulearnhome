@@ -28,90 +28,29 @@ export const CompanyFeatures = [
 ];
 
 export const CompanyPartners = [
-  {
-    image: "/assets/company/foxlab.webp",
-    title: "foxlab",
-  },
-  {
-    image: "/assets/company/gdsc.webp",
-    title: "gdsc",
-  },
-  {
-    image: "/assets/company/google-android.webp",
-    title: "google_android",
-  },
-  {
-    image: "/assets/company/google.webp",
-    title: "Google",
-  },
-  {
-    image: "/assets/company/ieee.webp",
-    title: "ieee",
-  },
-  {
-    image: "/assets/company/softnotions.webp",
-    title: "softnotions",
-  },
-  {
-    image: "/assets/company/tiltlabs.webp",
-    title: "tiltlabs",
-  },
-  {
-    image: "/assets/company/tp.webp",
-    title: "Technopark",
-  },
-  {
-    image: "/assets/company/kuttycoders.webp",
-    title: "foxlab",
-  },
-  {
-    image: "/assets/company/triassic.webp",
-    title: "foxlab",
-  },
+  { image: "/assets/company/foxlab.webp", title: "Foxlab Makerspace" },
+  { image: "/assets/company/gdsc.webp", title: "Google Developers" },
+  { image: "/assets/company/google-android.webp", title: "Android Educators" },
+  { image: "/assets/company/google.webp", title: "Google" },
+  { image: "/assets/company/ieee.webp", title: "IEEE" },
+  { image: "/assets/company/softnotions.webp", title: "Softnotions" },
+  { image: "/assets/company/tiltlabs.webp", title: "TiltLabs" },
+  { image: "/assets/company/tp.webp", title: "Technopark" },
+  { image: "/assets/company/kuttycoders.webp", title: "KuttyCoders" },
+  { image: "/assets/company/triassic.webp", title: "Triassic" },
 ];
 
 export const CompanyPartners1 = [
-  {
-    image: "/assets/company/icfoss.webp",
-    title: "foxlab",
-  },
-  {
-    image: "/assets/company/kites.webp",
-    title: "gdsc",
-  },
-  {
-    image: "/assets/company/ksum.webp",
-    title: "google_android",
-  },
-  {
-    image: "/assets/company/kdisc.webp",
-    title: "Google",
-  },
-  {
-    image: "/assets/company/blockchain.webp",
-    title: "Google",
-  },
-  {
-    image: "/assets/company/ecesis.webp",
-    title: "Google",
-  },
-  {
-    image: "/assets/company/experion.webp",
-    title: "Google",
-  },
-  {
-    image: "/assets/company/pits.webp",
-    title: "Google",
-  },
-  {
-    image: "/assets/company/suntec.webp",
-    title: "Google",
-  },
-
-  {
-    image: "/assets/company/thinkpalm.webp",
-    title: "Google",
-  },
+  { image: "/assets/company/icfoss.webp", title: "ICFOSS" },
+  { image: "/assets/company/kites.webp", title: "Kites Foundation" },
+  { image: "/assets/company/ksum.webp", title: "Kerala Startup Mission" },
+  { image: "/assets/company/kdisc.webp", title: "K-DISC" },
+  { image: "/assets/company/blockchain.webp", title: "KBA" },
+  { image: "/assets/company/ecesis.webp", title: "Ecesis" },
+  { image: "/assets/company/experion.webp", title: "Experion Technologies" },
+  { image: "/assets/company/pits.webp", title: "PITS" },
+  { image: "/assets/company/suntec.webp", title: "SunTec" },
+  { image: "/assets/company/thinkpalm.webp", title: "ThinkPalm" },
 ];
 
 export const SuccessStories = [
@@ -139,7 +78,7 @@ export const SuccessStories = [
     role: "Vice Chancellor",
     company: "Kerala Digital University",
     profileImage: "/assets/testimonials/kdu.webp",
-    quote: "µLearn provides a revolutionalised way of learning in a very experienced manner.",
+    quote: "µLearn provides a revolutionised way of learning in a very experienced manner.",
   },
   {
     id: "t4",

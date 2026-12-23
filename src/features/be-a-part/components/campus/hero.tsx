@@ -10,7 +10,7 @@ export function CampusHero() {
     <PageHero
       title={
         <>
-          Start a <span className="text-mulearn">µLearn</span> Campus Chapter
+          Start a <span className="text-brand-blue">µLearn</span> Campus Chapter
         </>
       }
       description={

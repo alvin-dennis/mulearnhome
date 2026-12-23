@@ -28,7 +28,7 @@ export function formatAndSanitize(text: string): string {
     .replace(/\*(.*?)\*/g, "<em>$1</em>")
     .replace(
       /([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g,
-      '<a href="mailto:$1" class="font-medium text-mulearn underline underline-offset-4 hover:text-mulearn-duke-purple">$1</a>',
+      '<a href="mailto:$1" class="font-medium text-brand-blue underline underline-offset-4 hover:text-brand-purple">$1</a>',
     );
   return sanitizeHtml(formatted);
 }

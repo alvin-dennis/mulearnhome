@@ -22,8 +22,8 @@ export function MissionAndGrowth() {
       <SectionHeading
         title={
           <>
-            Our <span className="text-mulearn">mission</span> &amp;{" "}
-            <span className="text-mulearn">growth</span>
+            Our <span className="text-brand-blue">mission</span> &amp;{" "}
+            <span className="text-brand-blue">growth</span>
           </>
         }
         description="The institutions and people behind µLearn's campus network."
@@ -69,7 +69,7 @@ export function MissionAndGrowth() {
                   rel="noopener noreferrer"
                   className="group flex flex-col items-center gap-2"
                 >
-                  <span className="relative size-16 overflow-hidden rounded-full bg-card ring-4 ring-mulearn-whitish shadow-sm transition-transform group-hover:-translate-y-0.5">
+                  <span className="relative size-16 overflow-hidden rounded-full bg-card ring-4 ring-background shadow-sm transition-transform group-hover:-translate-y-0.5">
                     <MuImage
                       src={faculty.profile_pic ?? fallbackImage}
                       alt=""
@@ -78,7 +78,7 @@ export function MissionAndGrowth() {
                       className="object-cover"
                     />
                   </span>
-                  <span className="w-full truncate text-center text-sm font-medium text-mulearn-blackish group-hover:text-mulearn">
+                  <span className="w-full truncate text-center text-sm font-medium text-foreground group-hover:text-brand-blue">
                     {faculty.full_name}
                   </span>
                 </Link>

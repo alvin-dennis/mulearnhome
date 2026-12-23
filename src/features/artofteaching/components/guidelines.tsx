@@ -25,7 +25,7 @@ export const Guidelines = () => {
   const circleStyle: React.CSSProperties = {
     width: "20px",
     height: "20px",
-    backgroundColor: "var(--mulearn-gray-600)",
+    backgroundColor: "var(--muted-foreground)",
     borderRadius: "50%",
     position: "relative",
     zIndex: 2,
@@ -37,7 +37,7 @@ export const Guidelines = () => {
   const lineStyle: React.CSSProperties = {
     width: "2px",
     height: "40px",
-    backgroundColor: "var(--mulearn-gray-600)",
+    backgroundColor: "var(--muted-foreground)",
     position: "absolute",
     top: "20px",
     left: "9px",
@@ -54,13 +54,13 @@ export const Guidelines = () => {
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col lg:flex-row items-center justify-between">
           <div className="lg:w-1/2">
-            <p className="text-lg lg:text-2xl text-mulearn-gray-600 font-normal mb-2">
+            <p className="text-lg lg:text-2xl text-muted-foreground font-normal mb-2">
               Theme: Lessons of The Future.
             </p>
-            <h2 className="text-4xl lg:text-7xl font-semibold text-mulearn-blackish leading-tight">
-              What is <span className="text-mulearn">Art of Teaching???</span>
+            <h2 className="text-4xl lg:text-7xl font-semibold text-foreground leading-tight">
+              What is <span className="text-brand-blue">Art of Teaching???</span>
             </h2>
-            <p className="mt-2 text-base lg:text-lg text-mulearn-gray-600 lg:w-4/5">
+            <p className="mt-2 text-base lg:text-lg text-muted-foreground lg:w-4/5">
               The &apos;Art of Teaching&apos; is a contest that celebrates educators who creatively
               simplify complex topics for better student understanding and retention.
               <br />
@@ -75,8 +75,8 @@ export const Guidelines = () => {
           <div className=" lg:block lg:w-1/2">
             <Card className="max-w-2xl border-none shadow-none">
               <CardHeader>
-                <CardTitle className="text-2xl font-semibold text-mulearn-blackish">
-                  <span className="text-mulearn">Guidelines</span>
+                <CardTitle className="text-2xl font-semibold text-foreground">
+                  <span className="text-brand-blue">Guidelines</span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -84,7 +84,7 @@ export const Guidelines = () => {
                   <div className="mb-4">
                     <Badge
                       variant="default"
-                      className="bg-mulearn text-mulearn-whitish text-base px-3 py-1"
+                      className="bg-brand-blue text-primary-foreground text-base px-3 py-1"
                     >
                       Level 1
                     </Badge>
@@ -102,7 +102,7 @@ export const Guidelines = () => {
                   <div className="mb-4 mt-6">
                     <Badge
                       variant="default"
-                      className="bg-mulearn text-mulearn-whitish text-base px-3 py-1"
+                      className="bg-brand-blue text-primary-foreground text-base px-3 py-1"
                     >
                       Level 2
                     </Badge>
@@ -135,7 +135,7 @@ export const Guidelines = () => {
         <div className="mt-24 mb-8 flex items-center justify-center">
           <Card
             variant="hoverable"
-            className="w-full max-w-md lg:max-w-3xl xl:max-w-4xl 2xl:max-w-5xl overflow-hidden border-mulearn/10 shadow-lg"
+            className="w-full max-w-md lg:max-w-3xl xl:max-w-4xl 2xl:max-w-5xl overflow-hidden border-brand-blue/10 shadow-lg"
           >
             <CardContent className="p-0">
               <div className="relative w-full aspect-video">

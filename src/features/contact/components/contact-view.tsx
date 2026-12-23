@@ -20,10 +20,10 @@ export function ContactView() {
             <div className="space-y-6 flex flex-col justify-center">
               <h1 className="whitespace-nowrap">
                 {contactPage.hero.title.line1}{" "}
-                <span className="text-mulearn">{contactPage.hero.title.line2}</span>
+                <span className="text-brand-blue">{contactPage.hero.title.line2}</span>
               </h1>
 
-              <p className="text-lg md:text-xl text-mulearn-gray-600 leading-relaxed">
+              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
                 {contactPage.hero.description}
               </p>
 
@@ -51,7 +51,7 @@ export function ContactView() {
             <div className="space-y-8 flex flex-col justify-center">
               <div className="space-y-6">
                 <h2>{contactPage.getInTouch.title}</h2>
-                <p className="text-lg md:text-xl text-mulearn-gray-600 leading-relaxed">
+                <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
                   {contactPage.getInTouch.description}
                 </p>
               </div>
@@ -59,23 +59,23 @@ export function ContactView() {
               <div className="space-y-6 hidden lg:block">
                 <h3>Other Ways to Connect</h3>
                 <div className="space-y-4">
-                  <div className="flex items-start gap-4 p-4 rounded-lg bg-mulearn-gray-50 hover:bg-mulearn-gray-100 transition-colors">
-                    <div className="w-12 h-12 bg-mulearn rounded-full flex items-center justify-center flex-shrink-0">
-                      <Mail className="w-5 h-5 text-mulearn-whitish" />
+                  <div className="flex items-start gap-4 p-4 rounded-lg bg-muted hover:bg-muted transition-colors">
+                    <div className="w-12 h-12 bg-brand-blue rounded-full flex items-center justify-center flex-shrink-0">
+                      <Mail className="w-5 h-5 text-primary-foreground" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-mulearn-blackish mb-1">Email</h4>
-                      <p className="text-mulearn-gray-600">{contactInfo.email}</p>
+                      <h4 className="font-semibold text-foreground mb-1">Email</h4>
+                      <p className="text-muted-foreground">{contactInfo.email}</p>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-4 p-4 rounded-lg bg-mulearn-gray-50 hover:bg-mulearn-gray-100 transition-colors">
-                    <div className="w-12 h-12 bg-mulearn rounded-full flex items-center justify-center flex-shrink-0">
-                      <MapPin className="w-5 h-5 text-mulearn-whitish" />
+                  <div className="flex items-start gap-4 p-4 rounded-lg bg-muted hover:bg-muted transition-colors">
+                    <div className="w-12 h-12 bg-brand-blue rounded-full flex items-center justify-center flex-shrink-0">
+                      <MapPin className="w-5 h-5 text-primary-foreground" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-mulearn-blackish mb-1">Location</h4>
-                      <p className="text-mulearn-gray-600">{contactInfo.address}</p>
+                      <h4 className="font-semibold text-foreground mb-1">Location</h4>
+                      <p className="text-muted-foreground">{contactInfo.address}</p>
                     </div>
                   </div>
                 </div>
@@ -103,23 +103,23 @@ export function ContactView() {
             <div className="space-y-6 lg:hidden">
               <h3>Other Ways to Connect</h3>
               <div className="space-y-4">
-                <div className="flex items-start gap-4 p-4 rounded-lg bg-mulearn-gray-50 hover:bg-mulearn-gray-100 transition-colors">
-                  <div className="w-12 h-12 bg-mulearn rounded-full flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-5 h-5 text-mulearn-whitish" />
+                <div className="flex items-start gap-4 p-4 rounded-lg bg-muted hover:bg-muted transition-colors">
+                  <div className="w-12 h-12 bg-brand-blue rounded-full flex items-center justify-center flex-shrink-0">
+                    <Mail className="w-5 h-5 text-primary-foreground" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-mulearn-blackish mb-1">Email</h4>
-                    <p className="text-mulearn-gray-600">{contactInfo.email}</p>
+                    <h4 className="font-semibold text-foreground mb-1">Email</h4>
+                    <p className="text-muted-foreground">{contactInfo.email}</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 rounded-lg bg-mulearn-gray-50 hover:bg-mulearn-gray-100 transition-colors">
-                  <div className="w-12 h-12 bg-mulearn rounded-full flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-5 h-5 text-mulearn-whitish" />
+                <div className="flex items-start gap-4 p-4 rounded-lg bg-muted hover:bg-muted transition-colors">
+                  <div className="w-12 h-12 bg-brand-blue rounded-full flex items-center justify-center flex-shrink-0">
+                    <MapPin className="w-5 h-5 text-primary-foreground" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-mulearn-blackish mb-1">Location</h4>
-                    <p className="text-mulearn-gray-600">{contactInfo.address}</p>
+                    <h4 className="font-semibold text-foreground mb-1">Location</h4>
+                    <p className="text-muted-foreground">{contactInfo.address}</p>
                   </div>
                 </div>
               </div>

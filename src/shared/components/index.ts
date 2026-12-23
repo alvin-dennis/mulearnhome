@@ -17,3 +17,4 @@ export {
   MemberCard,
 } from "./interest-groups";
 export { StatsLoader } from "./stats-loader";
+export { StoreBadges } from "./store-badges";

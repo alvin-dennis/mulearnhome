@@ -6,7 +6,7 @@ import type { cardProps } from "../types";
 
 const DEFAULT_TITLE = (
   <>
-    Partnered <span className="text-mulearn">Events</span>
+    Partnered <span className="text-brand-blue">Events</span>
   </>
 );
 
@@ -23,8 +23,8 @@ function EventCard({ name, image, link, description, date, index }: cardProps & 
       transition={{ duration: 0.45, delay: Math.min(index, 7) * 0.04, ease: "easeOut" }}
       className="h-full"
     >
-      <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-mulearn/10 bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-mulearn/25 hover:shadow-md has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-mulearn">
-        <div className="relative aspect-[4/3] overflow-hidden bg-mulearn/5">
+      <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-brand-blue/10 bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/25 hover:shadow-md has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-blue">
+        <div className="relative aspect-[4/3] overflow-hidden bg-brand-blue/5">
           <MuImage
             src={image}
             alt={name}
@@ -36,14 +36,14 @@ function EventCard({ name, image, link, description, date, index }: cardProps & 
 
         <div className="flex flex-1 flex-col p-6">
           {date && (
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-mulearn-gray-600">
-              <CalendarDays className="size-3.5 text-mulearn" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <CalendarDays className="size-3.5 text-brand-blue" aria-hidden="true" />
               {date}
             </span>
           )}
 
           <div className="mt-3 flex-1">
-            <h3 className="text-xl font-bold leading-snug text-mulearn-blackish">
+            <h3 className="text-xl font-bold leading-snug text-foreground">
               {linked ? (
                 // Stretched link: its ::after covers the card, so the whole card is clickable.
                 <a
@@ -59,21 +59,21 @@ function EventCard({ name, image, link, description, date, index }: cardProps & 
               )}
             </h3>
             {description && (
-              <p className="mt-1.5 line-clamp-3 text-sm text-mulearn-gray-600">{description}</p>
+              <p className="mt-1.5 line-clamp-3 text-sm text-muted-foreground">{description}</p>
             )}
           </div>
 
-          <div className="mt-5 flex items-center justify-end border-t border-mulearn/10 pt-4 text-sm">
+          <div className="mt-5 flex items-center justify-end border-t border-brand-blue/10 pt-4 text-sm">
             {linked ? (
               <span
                 aria-hidden="true"
-                className="inline-flex items-center gap-1 whitespace-nowrap font-semibold text-mulearn"
+                className="inline-flex items-center gap-1 whitespace-nowrap font-semibold text-brand-blue"
               >
                 Explore more
                 <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </span>
             ) : (
-              <span className="whitespace-nowrap font-semibold text-mulearn-gray-600">
+              <span className="whitespace-nowrap font-semibold text-muted-foreground">
                 Coming soon
               </span>
             )}

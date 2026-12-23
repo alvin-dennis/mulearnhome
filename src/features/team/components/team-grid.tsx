@@ -24,19 +24,19 @@ export function renderTeamGrid(teams: Teams[]) {
       viewport={{ once: true }}
     >
       <div className="mb-24 w-full">
-        <h2 className="text-5xl font-semibold mb-2 text-mulearn text-center">{team.type}</h2>
+        <h2 className="text-5xl font-semibold mb-2 text-brand-blue text-center">{team.type}</h2>
         {team.description && (
-          <p className="text-lg text-center text-mulearn-gray-600 mb-6">{team.description}</p>
+          <p className="text-lg text-center text-muted-foreground mb-6">{team.description}</p>
         )}
 
         {team.subteams
           ? team.subteams.map((subTeam) => (
               <div key={subTeam.type} className="mb-24">
-                <h3 className="text-3xl font-semibold mb-1 text-center text-mulearn-blackish">
+                <h3 className="text-3xl font-semibold mb-1 text-center text-foreground">
                   {subTeam.type}
                 </h3>
                 {subTeam.description && (
-                  <p className="text-md text-center text-mulearn-gray-600 mb-4">
+                  <p className="text-md text-center text-muted-foreground mb-4">
                     {subTeam.description}
                   </p>
                 )}

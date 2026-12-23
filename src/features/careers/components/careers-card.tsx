@@ -28,12 +28,12 @@ export const CareersCard = ({
   const formattedLastDate = formatDate(lastdate);
 
   return (
-    <Card className="w-80 rounded-2xl border border-mulearn-trusty-blue bg-mulearn-whitish p-6 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col items-start gap-4">
+    <Card className="w-80 rounded-2xl border border-brand-blue bg-background p-6 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col items-start gap-4">
       {organization && <h4 className="text-left text-lg font-semibold">{organization}</h4>}
-      {role && <h2 className="text-left text-2xl font-bold text-mulearn">{role}</h2>}
-      {title && <p className="text-left text-base text-mulearn-blackish">{title}</p>}
+      {role && <h2 className="text-left text-2xl font-bold text-brand-blue">{role}</h2>}
+      {title && <p className="text-left text-base text-foreground">{title}</p>}
 
-      <div className="flex flex-col items-start gap-2 text-sm text-mulearn-blackish">
+      <div className="flex flex-col items-start gap-2 text-sm text-foreground">
         {formattedPostedDate && (
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4 flex-shrink-0" />
@@ -53,17 +53,17 @@ export const CareersCard = ({
           </div>
         )}
         {remuneration && (
-          <p className="text-left text-base text-mulearn-blackish">
+          <p className="text-left text-base text-foreground">
             <span className="font-semibold">Remuneration:</span> {remuneration}
           </p>
         )}
         {Boolean(vacancies) && (
-          <p className="text-left text-base text-mulearn-blackish">
+          <p className="text-left text-base text-foreground">
             <span className="font-semibold">Vacancies:</span> {vacancies}
           </p>
         )}
         {formattedLastDate && (
-          <p className="text-left text-base text-mulearn-blackish">
+          <p className="text-left text-base text-foreground">
             <span className="font-semibold">Last Date:</span> {formattedLastDate}
           </p>
         )}

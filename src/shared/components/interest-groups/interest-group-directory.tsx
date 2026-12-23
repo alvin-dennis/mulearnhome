@@ -5,7 +5,6 @@ import { type ReactNode, useState } from "react";
 import { Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
 import type { InterestGroupDisplayItem } from "../../types";
 import { CATEGORY_META } from "./group-icon";
 import { InterestGroupCard } from "./interest-group-card";
@@ -25,22 +24,16 @@ function FilterChip({
   count: number;
 }) {
   return (
-    <button
+    <Button
       type="button"
+      variant={active ? "default" : "outline"}
+      size="sm"
       onClick={onClick}
       aria-pressed={active}
-      className={cn(
-        "inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors",
-        active
-          ? "border-mulearn bg-mulearn text-mulearn-whitish"
-          : "border-mulearn/15 bg-card text-mulearn-blackish hover:border-mulearn/40",
-      )}
     >
       {label}
-      <span className={cn("text-xs", active ? "text-mulearn-whitish/80" : "text-mulearn-gray-600")}>
-        {count}
-      </span>
-    </button>
+      <span className="text-xs">{count}</span>
+    </Button>
   );
 }
 
@@ -68,7 +61,7 @@ export function InterestGroupDirectory({ groups }: { groups: InterestGroupDispla
       <SectionHeading
         title={
           <>
-            Explore Interest <span className="text-mulearn">Groups</span>
+            Explore Interest <span className="text-brand-blue">Groups</span>
           </>
         }
         description={
@@ -81,7 +74,7 @@ export function InterestGroupDirectory({ groups }: { groups: InterestGroupDispla
       <div className="mx-auto mt-10 max-w-2xl">
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-5 top-1/2 size-5 -translate-y-1/2 text-mulearn-gray-600"
+            className="pointer-events-none absolute left-5 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
             aria-hidden="true"
           />
           <Input
@@ -89,7 +82,7 @@ export function InterestGroupDirectory({ groups }: { groups: InterestGroupDispla
             placeholder="Search by domain, e.g. AI, design, cloud"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="h-12 rounded-full border-mulearn/15 bg-card pl-13 pr-5 text-base shadow-sm focus-visible:border-mulearn focus-visible:ring-mulearn/20"
+            className="h-12 rounded-full border-brand-blue/15 bg-card pl-13 pr-5 text-base shadow-sm focus-visible:border-ring focus-visible:ring-ring/20"
             aria-label="Search interest groups"
           />
         </div>
@@ -116,7 +109,7 @@ export function InterestGroupDirectory({ groups }: { groups: InterestGroupDispla
         )}
 
         {/* Always rendered (empty when unfiltered) so screen readers announce filter results. */}
-        <p className="mt-4 min-h-5 text-center text-sm text-mulearn-gray-600" aria-live="polite">
+        <p className="mt-4 min-h-5 text-center text-sm text-muted-foreground" aria-live="polite">
           {isFiltered && `Showing ${filteredGroups.length} of ${groups.length} groups`}
         </p>
       </div>
@@ -135,10 +128,10 @@ export function InterestGroupDirectory({ groups }: { groups: InterestGroupDispla
           ))}
         </div>
       ) : (
-        <div className="mx-auto mt-10 flex max-w-md flex-col items-center rounded-3xl border border-dashed border-mulearn/20 px-6 py-14 text-center">
-          <SearchX className="size-10 text-mulearn" strokeWidth={1.5} aria-hidden="true" />
-          <p className="mt-4 text-lg font-semibold text-mulearn-blackish">No groups match</p>
-          <p className="mt-1 text-mulearn-gray-600">
+        <div className="mx-auto mt-10 flex max-w-md flex-col items-center rounded-3xl border border-dashed border-brand-blue/20 px-6 py-14 text-center">
+          <SearchX className="size-10 text-brand-blue" strokeWidth={1.5} aria-hidden="true" />
+          <p className="mt-4 text-lg font-semibold text-foreground">No groups match</p>
+          <p className="mt-1 text-muted-foreground">
             Try a broader term like “web” or “data”, or another category.
           </p>
           <Button

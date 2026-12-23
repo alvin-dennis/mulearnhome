@@ -3,13 +3,13 @@ import { artOfTeachingUrls } from "../data/artofteaching.data";
 
 export const Archives = () => {
   return (
-    <div className="px-8 py-8 bg-mulearn-whitish">
+    <div className="px-8 py-8 bg-background">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
-          <h2 className="text-4xl lg:text-6xl font-semibold text-mulearn-blackish leading-tight mb-4">
-            Art of Teaching <span className="text-mulearn">Archives</span>
+          <h2 className="text-4xl lg:text-6xl font-semibold text-foreground leading-tight mb-4">
+            Art of Teaching <span className="text-brand-blue">Archives</span>
           </h2>
-          <p className="text-base lg:text-lg text-mulearn-gray-600 lg:w-2/5">
+          <p className="text-base lg:text-lg text-muted-foreground lg:w-2/5">
             Take a look at the top submissions by the teachers from the first edition of The Art of
             Teaching.
           </p>

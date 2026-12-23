@@ -19,7 +19,7 @@ const fadeInUp: Variants = {
 export function DonateHero() {
   return (
     <MotionHeader
-      className="w-full overflow-hidden bg-linear-to-b from-white via-mulearn/5 to-mulearn/10 px-4 py-16 sm:px-6 md:px-12 lg:px-24 xl:px-40"
+      className="w-full overflow-hidden bg-linear-to-b from-background via-brand-blue/5 to-brand-blue/10 px-4 py-16 sm:px-6 md:px-12 lg:px-24 xl:px-40"
       initial="hidden"
       animate="visible"
     >
@@ -28,17 +28,17 @@ export function DonateHero() {
           <MotionH1
             custom={0}
             variants={fadeInUp}
-            className="text-4xl font-black leading-tight text-mulearn-blackish sm:text-5xl"
+            className="text-4xl font-black leading-tight text-foreground sm:text-5xl"
           >
             Your contribution doesn&apos;t end with a receipt.
             <br />
-            <span className="text-mulearn">It begins with a learner.</span>
+            <span className="text-brand-blue">It begins with a learner.</span>
           </MotionH1>
 
           <MotionP
             custom={1}
             variants={fadeInUp}
-            className="mt-4 max-w-md text-mulearn-gray-600 lg:mx-0"
+            className="mt-4 max-w-md text-muted-foreground lg:mx-0"
           >
             Powering communities, learning spaces, events, technology, and opportunities across the
             µLearn ecosystem.

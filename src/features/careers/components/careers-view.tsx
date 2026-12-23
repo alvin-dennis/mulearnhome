@@ -57,11 +57,11 @@ export function CareersView() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12 items-center">
           <div className="text-center lg:text-left">
-            <h1 className="text-5xl sm:text-5xl lg:text-7xl font-semibold mb-5 sm:mb-12 text-mulearn-blackish">
-              µLearn <span className="text-mulearn">Career Labs</span>
+            <h1 className="text-5xl sm:text-5xl lg:text-7xl font-semibold mb-5 sm:mb-12 text-foreground">
+              µLearn <span className="text-brand-blue">Career Labs</span>
             </h1>
 
-            <p className="text-base sm:text-lg lg:text-xl leading-relaxed text-mulearn-gray-600 mb-6 sm:mb-8">
+            <p className="text-base sm:text-lg lg:text-xl leading-relaxed text-muted-foreground mb-6 sm:mb-8">
               In search of a job opportunity / internship? µLearn Career Labs helps you connect with
               opportunities from the industry.
             </p>
@@ -102,7 +102,7 @@ export function CareersView() {
           pauseOnHover
           scaleOnHover
           fadeOut
-          fadeOutColor="#ffffff"
+          fadeOutColor="var(--background)"
           ariaLabel="Career partners"
         />
       </div>
@@ -125,14 +125,14 @@ export function CareersView() {
           </div>
 
           <div className="hidden md:flex justify-center">
-            <TabsList className="mb-8 inline-flex">
-              <TabsTrigger value="ongoing" className="gap-1 whitespace-nowrap w-auto">
+            <TabsList className="mb-8">
+              <TabsTrigger value="ongoing">
                 Open Positions
-                <span className="ml-1.5 text-xs opacity-80">({ongoingCount})</span>
+                <span className="text-xs">({ongoingCount})</span>
               </TabsTrigger>
-              <TabsTrigger value="previous" className="gap-1 whitespace-nowrap w-auto">
+              <TabsTrigger value="previous">
                 Closed Positions
-                <span className="ml-1.5 text-xs opacity-80">({previousCount})</span>
+                <span className="text-xs">({previousCount})</span>
               </TabsTrigger>
             </TabsList>
           </div>
@@ -164,7 +164,7 @@ export function CareersView() {
             ) : (
               <>
                 {ongoingFailedPage !== null && (
-                  <div className="mb-6 flex flex-wrap items-center justify-center gap-3 rounded-lg bg-mulearn-gray-50 px-4 py-3 text-sm text-mulearn-gray-600">
+                  <div className="mb-6 flex flex-wrap items-center justify-center gap-3 rounded-lg bg-muted px-4 py-3 text-sm text-muted-foreground">
                     <span>
                       Couldn&apos;t load page {ongoingFailedPage}. Still showing page {ongoingPage}.
                     </span>
@@ -234,7 +234,7 @@ export function CareersView() {
             ) : (
               <>
                 {previousFailedPage !== null && (
-                  <div className="mb-6 flex flex-wrap items-center justify-center gap-3 rounded-lg bg-mulearn-gray-50 px-4 py-3 text-sm text-mulearn-gray-600">
+                  <div className="mb-6 flex flex-wrap items-center justify-center gap-3 rounded-lg bg-muted px-4 py-3 text-sm text-muted-foreground">
                     <span>
                       Couldn&apos;t load page {previousFailedPage}. Still showing page{" "}
                       {previousPage}.

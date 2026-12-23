@@ -6,8 +6,8 @@ import { enablerColleges as colleges } from "../../data/enablers.data";
 const toChip = (college: (typeof colleges)[number]) => ({
   title: college.title,
   node: (
-    <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-mulearn/15 bg-card px-5 py-2.5 text-sm font-semibold text-mulearn-blackish shadow-xs">
-      <GraduationCap className="size-4 text-mulearn" aria-hidden="true" />
+    <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-brand-blue/15 bg-card px-5 py-2.5 text-sm font-semibold text-foreground shadow-xs">
+      <GraduationCap className="size-4 text-brand-blue" aria-hidden="true" />
       {college.title}
     </span>
   ),
@@ -21,7 +21,7 @@ export function FiftyPlusColleges() {
       <SectionHeading
         title={
           <>
-            80+ colleges are <span className="text-mulearn">µLearn</span>ified
+            80+ colleges are <span className="text-brand-blue">µLearn</span>ified
           </>
         }
         description="Institutions where enablers and campus chapters are already at work."
@@ -34,7 +34,7 @@ export function FiftyPlusColleges() {
           gap={16}
           pauseOnHover
           fadeOut
-          fadeOutColor="#fefefe"
+          fadeOutColor="var(--background)"
           ariaLabel="µLearnified colleges, row 1"
         />
         <LogoLoop
@@ -44,7 +44,7 @@ export function FiftyPlusColleges() {
           gap={16}
           pauseOnHover
           fadeOut
-          fadeOutColor="#fefefe"
+          fadeOutColor="var(--background)"
           ariaLabel="µLearnified colleges, row 2"
         />
       </div>

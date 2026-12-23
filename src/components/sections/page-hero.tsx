@@ -35,9 +35,7 @@ export function PageHero({
           >
             <Sparkles className="-top-14 right-4" />
             <h1 className="lg:text-5xl xl:text-6xl text-balance">{title}</h1>
-            <div className="mt-5 text-lg md:text-xl font-medium text-mulearn-blackish">
-              {description}
-            </div>
+            <div className="mt-5 text-lg md:text-xl font-medium text-foreground">{description}</div>
             <div className="mt-8 flex flex-wrap gap-3 justify-center lg:justify-start">
               {actions}
             </div>
@@ -54,7 +52,7 @@ export function PageHero({
           >
             {/* Radial gradient rather than a blurred blob, so the glow fades out inside the
                 section instead of being clipped into a visible edge by overflow-hidden. */}
-            <div className="absolute -inset-8 bg-radial from-mulearn/35 to-transparent to-70% hidden sm:block" />
+            <div className="absolute -inset-8 bg-radial from-brand-blue/35 to-transparent to-70% hidden sm:block" />
             <Sparkles className="-top-6 -left-2" />
             <MuImage
               src={image.src}

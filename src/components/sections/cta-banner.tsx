@@ -22,14 +22,14 @@ export function CtaBanner({ title, description, action, image }: CtaBannerProps)
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="relative overflow-hidden rounded-3xl bg-mulearn-trusty-blue"
+        className="relative overflow-hidden rounded-3xl bg-brand-blue"
       >
         {image ? (
-          <Sparkles className="top-8 right-10 text-mulearn-whitish" />
+          <Sparkles className="top-8 right-10 text-primary-foreground" />
         ) : (
           <>
-            <Sparkles className="top-10 left-10 text-mulearn-whitish" />
-            <Sparkles className="bottom-12 right-14 text-mulearn-whitish" />
+            <Sparkles className="top-10 left-10 text-primary-foreground" />
+            <Sparkles className="bottom-12 right-14 text-primary-foreground" />
           </>
         )}
 
@@ -40,10 +40,10 @@ export function CtaBanner({ title, description, action, image }: CtaBannerProps)
               image ? "lg:pl-20 lg:pr-0 lg:py-20 lg:text-left" : "mx-auto max-w-3xl",
             )}
           >
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-black leading-tight text-balance text-mulearn-whitish">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-black leading-tight text-balance text-primary-foreground">
               {title}
             </h2>
-            <p className="mt-4 text-lg md:text-xl text-mulearn-whitish/90 text-pretty">
+            <p className="mt-4 text-lg md:text-xl text-primary-foreground text-pretty">
               {description}
             </p>
             <Button asChild variant="inverted" className="mt-8 h-11 px-7 text-base">

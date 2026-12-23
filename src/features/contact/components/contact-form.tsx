@@ -297,8 +297,8 @@ export function ContactForm() {
     switch (formData.intent) {
       case "student":
         return (
-          <div className="space-y-4 p-4 bg-mulearn-gray-50 rounded-lg">
-            <h4 className="font-semibold text-mulearn-blackish flex items-center gap-2">
+          <div className="space-y-4 p-4 bg-muted rounded-lg">
+            <h4 className="font-semibold text-foreground flex items-center gap-2">
               <School className="w-4 h-4" />
               Student Information
             </h4>
@@ -356,8 +356,8 @@ export function ContactForm() {
 
       case "partner":
         return (
-          <div className="space-y-4 p-4 bg-mulearn-gray-50 rounded-lg">
-            <h4 className="font-semibold text-mulearn-blackish flex items-center gap-2">
+          <div className="space-y-4 p-4 bg-muted rounded-lg">
+            <h4 className="font-semibold text-foreground flex items-center gap-2">
               <Building className="w-4 h-4" />
               Organization Details
             </h4>
@@ -434,8 +434,8 @@ export function ContactForm() {
 
       case "program":
         return (
-          <div className="space-y-4 p-4 bg-mulearn-gray-50 rounded-lg">
-            <h4 className="font-semibold text-mulearn-blackish flex items-center gap-2">
+          <div className="space-y-4 p-4 bg-muted rounded-lg">
+            <h4 className="font-semibold text-foreground flex items-center gap-2">
               <Users className="w-4 h-4" />
               Program Details
             </h4>
@@ -499,8 +499,8 @@ export function ContactForm() {
 
       case "hiring":
         return (
-          <div className="space-y-4 p-4 bg-mulearn-gray-50 rounded-lg">
-            <h4 className="font-semibold text-mulearn-blackish flex items-center gap-2">
+          <div className="space-y-4 p-4 bg-muted rounded-lg">
+            <h4 className="font-semibold text-foreground flex items-center gap-2">
               <Users className="w-4 h-4" />
               Hiring Requirements
             </h4>
@@ -551,8 +551,8 @@ export function ContactForm() {
 
       case "events":
         return (
-          <div className="space-y-4 p-4 bg-mulearn-gray-50 rounded-lg">
-            <h4 className="font-semibold text-mulearn-blackish flex items-center gap-2">
+          <div className="space-y-4 p-4 bg-muted rounded-lg">
+            <h4 className="font-semibold text-foreground flex items-center gap-2">
               <Calendar className="w-4 h-4" />
               Event Details
             </h4>
@@ -583,8 +583,8 @@ export function ContactForm() {
 
       case "media":
         return (
-          <div className="space-y-4 p-4 bg-mulearn-gray-50 rounded-lg">
-            <h4 className="font-semibold text-mulearn-blackish flex items-center gap-2">
+          <div className="space-y-4 p-4 bg-muted rounded-lg">
+            <h4 className="font-semibold text-foreground flex items-center gap-2">
               <FileText className="w-4 h-4" />
               Media Information
             </h4>
@@ -615,8 +615,8 @@ export function ContactForm() {
 
       case "support":
         return (
-          <div className="space-y-4 p-4 bg-mulearn-gray-50 rounded-lg">
-            <h4 className="font-semibold text-mulearn-blackish flex items-center gap-2">
+          <div className="space-y-4 p-4 bg-muted rounded-lg">
+            <h4 className="font-semibold text-foreground flex items-center gap-2">
               <HelpCircle className="w-4 h-4" />
               Support Details
             </h4>
@@ -652,7 +652,7 @@ export function ContactForm() {
   };
 
   return (
-    <div className="bg-mulearn-whitish rounded-xl shadow-lg p-6">
+    <div className="bg-background rounded-xl shadow-lg p-6">
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="space-y-2">
           <Label htmlFor="intent" className="text-base font-semibold">
@@ -770,13 +770,13 @@ export function ContactForm() {
               onChange={handleChange}
               className="mt-1"
             />
-            <Label htmlFor="consent" className="text-sm text-mulearn-gray-700 font-normal">
+            <Label htmlFor="consent" className="text-sm text-muted-foreground font-normal">
               I agree to the{" "}
               <a
                 href="/privacy-policy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-500 hover:underline"
+                className="text-brand-blue hover:underline"
               >
                 privacy policy
               </a>{" "}
@@ -789,11 +789,11 @@ export function ContactForm() {
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="w-full bg-mulearn text-mulearn-whitish py-3 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full py-3 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isSubmitting ? (
             <>
-              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-mulearn-whitish mr-2" />
+              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-background mr-2" />
               Sending...
             </>
           ) : (

@@ -38,14 +38,14 @@ export function VideoSection({ testimonials }: VideoSectionProps) {
       {/* Main Player Container */}
       <div className="relative">
         <MotionDiv
-          className="relative aspect-square md:aspect-video w-full rounded-[2rem] overflow-hidden shadow-2xl border-4 border-mulearn-whitish/10"
+          className="relative aspect-square md:aspect-video w-full rounded-[2rem] overflow-hidden shadow-2xl border-4 border-background/10"
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
           {/* Force full expansion of the embed */}
-          <div className="absolute inset-0 w-full h-full bg-mulearn-blackish">
+          <div className="absolute inset-0 w-full h-full bg-foreground">
             <YouTubeEmbed
               key={activeVideo.videoUrl}
               videoid={activeVideo.videoUrl}
@@ -55,12 +55,12 @@ export function VideoSection({ testimonials }: VideoSectionProps) {
           </div>
 
           {/* Overlay Info - Adjusted for better visibility and design matching */}
-          <div className="hidden md:block absolute bottom-0 left-0 w-full p-8 sm:p-12 bg-gradient-to-t from-mulearn-blackish/90 via-mulearn-blackish/40 to-transparent pointer-events-none">
+          <div className="hidden md:block absolute bottom-0 left-0 w-full p-8 sm:p-12 bg-gradient-to-t from-foreground/90 via-foreground/40 to-transparent pointer-events-none">
             <div className="max-w-3xl">
               <div className="flex items-center gap-4">
                 <div>
-                  <p className="text-mulearn-whitish font-bold text-base">{activeVideo.name}</p>
-                  <p className="text-mulearn-whitish text-sm">
+                  <p className="text-primary-foreground font-bold text-base">{activeVideo.name}</p>
+                  <p className="text-primary-foreground text-sm">
                     {activeVideo.role} {activeVideo.company && `• ${activeVideo.company}`}
                   </p>
                 </div>
@@ -106,7 +106,7 @@ export function VideoSection({ testimonials }: VideoSectionProps) {
                 onClick={() => goToIndex(index)}
                 className={cn(
                   "relative w-full rounded-3xl overflow-hidden aspect-video group transition-all duration-500 border-4",
-                  activeIndex === index ? "border-mulearn scale-105 z-10" : "hover:scale-105",
+                  activeIndex === index ? "border-brand-blue scale-105 z-10" : "hover:scale-105",
                 )}
               >
                 <MuImage
@@ -116,13 +116,13 @@ export function VideoSection({ testimonials }: VideoSectionProps) {
                   fill
                   sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 25vw"
                 />
-                <div className="absolute inset-0 bg-mulearn-blackish/50 group-hover:bg-mulearn-blackish/30 transition-all flex items-center justify-center">
+                <div className="absolute inset-0 bg-foreground/50 group-hover:bg-foreground/30 transition-all flex items-center justify-center">
                   <div
                     className={cn(
                       "w-12 h-12 rounded-full flex items-center justify-center transition-all duration-500",
                       activeIndex === index
-                        ? "bg-mulearn text-mulearn-whitish scale-110"
-                        : "bg-mulearn-whitish/30 text-mulearn-whitish group-hover:bg-mulearn group-hover:scale-120",
+                        ? "bg-brand-blue text-primary-foreground scale-110"
+                        : "bg-background/30 text-primary-foreground group-hover:bg-brand-blue group-hover:scale-120",
                     )}
                   >
                     <Play className="w-5 h-5 fill-current" />
@@ -133,12 +133,12 @@ export function VideoSection({ testimonials }: VideoSectionProps) {
                 <p
                   className={cn(
                     "text-sm font-bold transition-colors duration-500",
-                    activeIndex === index ? "text-mulearn" : "text-mulearn-gray-600",
+                    activeIndex === index ? "text-brand-blue" : "text-muted-foreground",
                   )}
                 >
                   {video.name}
                 </p>
-                <p className="text-xs text-mulearn-gray-600/60 font-medium">{video.role}</p>
+                <p className="text-xs text-muted-foreground/60 font-medium">{video.role}</p>
               </div>
             </CarouselSlide>
           ))}

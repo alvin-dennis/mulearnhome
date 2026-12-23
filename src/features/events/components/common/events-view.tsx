@@ -34,10 +34,10 @@ export function EventsView() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="flex-1 w-full text-center px-2 sm:px-0"
         >
-          <h1 className="text-[2.5rem] sm:text-[3rem] md:text-[3.75rem] lg:text-[4.5rem] text-mulearn-blackish font-bold leading-tight mb-6">
-            <span className="text-mulearn">µLearn</span> Events
+          <h1 className="text-[2.5rem] sm:text-[3rem] md:text-[3.75rem] lg:text-[4.5rem] text-foreground font-bold leading-tight mb-6">
+            <span className="text-brand-blue">µLearn</span> Events
           </h1>
-          <p className="text-base md:text-lg lg:text-xl text-mulearn-gray-600 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-base md:text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
             Several recurring activities are conducted at µLearn each week. There will be events
             filled with stories, learning experiences, inspirations, and much more. Join in and
             let&apos;s learn something new.

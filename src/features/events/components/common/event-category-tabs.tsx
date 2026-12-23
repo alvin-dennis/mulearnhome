@@ -46,13 +46,9 @@ export function EventCategoryTabs({ categories }: { categories: EventCategory[] 
       </div>
 
       <div className="mb-10 hidden justify-center md:flex">
-        <TabsList className="inline-flex h-auto flex-wrap gap-1 p-1.5">
+        <TabsList className="flex-wrap">
           {categories.map((category) => (
-            <TabsTrigger
-              key={category.id}
-              value={category.id}
-              className="flex items-center gap-2 px-4 py-2 text-sm"
-            >
+            <TabsTrigger key={category.id} value={category.id}>
               {category.icon}
               {category.navLabel}
             </TabsTrigger>
@@ -68,7 +64,7 @@ export function EventCategoryTabs({ categories }: { categories: EventCategory[] 
           <TabsContent key={category.id} value={category.id} className="mt-0">
             <div className="mb-6 text-center md:text-left">
               <h2 className="mb-1">{category.title}</h2>
-              <div className="mx-auto h-1 w-20 rounded-full bg-mulearn md:mx-0" />
+              <div className="mx-auto h-1 w-20 rounded-full bg-brand-blue md:mx-0" />
             </div>
 
             {hasEvents ? (

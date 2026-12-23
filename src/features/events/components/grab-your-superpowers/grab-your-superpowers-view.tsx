@@ -6,6 +6,7 @@ import { useState } from "react";
 import { MotionSection } from "@/components/layouts";
 import { Badge } from "@/components/ui/badge";
 import { StateDisplay } from "@/components/ui/state-display";
+import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
 import { useDebounce } from "@/hooks/use-debounce";
 import { useGrabYourSuperpowers } from "../../hooks/events.hooks";
 import type { GrabYourSuperpowersSession, WeeklyTwitchPagination } from "../../types/events.types";
@@ -113,17 +114,17 @@ export function GrabYourSuperpowersView() {
           <div className="text-center max-w-4xl mx-auto">
             <Badge
               variant="outline"
-              className="mb-6 border-2 border-mulearn-trusty-blue text-mulearn-trusty-blue font-bold text-sm py-2 px-4"
+              className="mb-6 border-2 border-brand-blue text-brand-blue font-bold text-sm py-2 px-4"
             >
               <Sparkles className="w-4 h-4 mr-2" />
               Community Platform
             </Badge>
 
             <h1 className="mb-6">
-              µLearn <span className="text-mulearn">Grab Your Superpowers</span>
+              µLearn <span className="text-brand-blue">Grab Your Superpowers</span>
             </h1>
 
-            <p className="text-lg md:text-xl text-mulearn-gray-600 leading-relaxed mb-8">
+            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8">
               Weekly sessions to help you unlock new skills and superpowers, guided by mentors and
               practitioners from across campuses.
             </p>
@@ -140,58 +141,59 @@ export function GrabYourSuperpowersView() {
         view={view}
       />
 
-      <div className="flex justify-center gap-3 py-4">
-        <TabButton
-          icon={Clock}
-          label="Upcoming"
-          isActive={view === "upcoming"}
-          onClick={() => handleViewChange("upcoming")}
-        />
-        <TabButton
-          icon={Calendar}
-          label="Previous"
-          isActive={view === "previous"}
-          onClick={() => handleViewChange("previous")}
-        />
-      </div>
+      <Tabs value={view} onValueChange={(value) => handleViewChange(value as ViewType)}>
+        <div className="flex justify-center py-4">
+          <TabsList>
+            <TabButton icon={Clock} label="Upcoming" value="upcoming" />
+            <TabButton icon={Calendar} label="Previous" value="previous" />
+          </TabsList>
+        </div>
 
-      <AnimatePresence mode="wait">
-        <MotionSection
-          key={view}
-          variants={motionVariants}
-          initial="initial"
-          animate="animate"
-          exit="exit"
-          transition={{ duration: 0.35 }}
-          className="py-12 pb-20"
-        >
-          <div className="max-w-7xl mx-auto px-4">
-            {isLoading && events.length === 0 ? (
-              <GenericEventCardSkeletonGrid />
-            ) : events.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {events.map((event) => (
-                  <GenericEventCard
-                    key={event.id}
-                    event={event}
-                    variant="superpower"
-                    icon={Sparkles}
+        <TabsContent value={view} className="mt-0">
+          <AnimatePresence mode="wait">
+            <MotionSection
+              key={view}
+              variants={motionVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              transition={{ duration: 0.35 }}
+              className="py-12 pb-20"
+            >
+              <div className="max-w-7xl mx-auto px-4">
+                {isLoading && events.length === 0 ? (
+                  <GenericEventCardSkeletonGrid />
+                ) : events.length > 0 ? (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {events.map((event) => (
+                      <GenericEventCard
+                        key={event.id}
+                        event={event}
+                        variant="superpower"
+                        icon={Sparkles}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <StateDisplay
+                    variant="no-results"
+                    title={emptyStateCopy.title}
+                    description={emptyStateCopy.description}
+                    size="md"
                   />
-                ))}
-              </div>
-            ) : (
-              <StateDisplay
-                variant="no-results"
-                title={emptyStateCopy.title}
-                description={emptyStateCopy.description}
-                size="md"
-              />
-            )}
+                )}
 
-            <Pagination page={page} setPage={setPage} total={pagination.count ?? 0} perPage={6} />
-          </div>
-        </MotionSection>
-      </AnimatePresence>
+                <Pagination
+                  page={page}
+                  setPage={setPage}
+                  total={pagination.count ?? 0}
+                  perPage={6}
+                />
+              </div>
+            </MotionSection>
+          </AnimatePresence>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

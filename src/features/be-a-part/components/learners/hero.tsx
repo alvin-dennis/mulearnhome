@@ -8,7 +8,7 @@ export const LearnersHero = () => {
     <PageHero
       title={
         <>
-          Unlock your potential with <span className="text-mulearn">µLearn</span>
+          Unlock your potential with <span className="text-brand-blue">µLearn</span>
         </>
       }
       description={
@@ -17,7 +17,7 @@ export const LearnersHero = () => {
             Try new skills, learn at your own pace and build confidence through real, hands-on work.
             µLearn connects your curiosity with the right resources, action and proof-of-work.
           </p>
-          <p className="mt-3 text-lg font-semibold text-mulearn">
+          <p className="mt-3 text-lg font-semibold text-brand-blue">
             Stay curious. Stay active. Grow every day.
           </p>
         </>

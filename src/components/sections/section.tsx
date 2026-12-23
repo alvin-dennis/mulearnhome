@@ -45,7 +45,7 @@ export function SectionHeading({
       {description && (
         <p
           className={cn(
-            "mt-4 text-lg md:text-xl text-mulearn-gray-600 text-pretty",
+            "mt-4 text-lg md:text-xl text-muted-foreground text-pretty",
             centered && "mx-auto max-w-3xl",
           )}
         >

@@ -26,11 +26,11 @@ export function IGAbout() {
         viewport={{ once: true }}
       >
         <h1 className="mb-12">
-          <span className="text-mulearn">μLearn </span>
+          <span className="text-brand-blue">μLearn </span>
           Interest Groups
         </h1>
         <MotionP
-          className="text-mulearn-blackish text-lg lg:text-xl leading-[127.5%] max-w-200 mt-8"
+          className="text-foreground text-lg lg:text-xl leading-[127.5%] max-w-200 mt-8"
           variants={slideInLeft}
           initial="hidden"
           whileInView="visible"
@@ -40,7 +40,7 @@ export function IGAbout() {
           transformative learning journey.
         </MotionP>
         <MotionP
-          className="text-mulearn-blackish text-lg lg:text-xl leading-[127.5%] max-w-200 mt-4"
+          className="text-foreground text-lg lg:text-xl leading-[127.5%] max-w-200 mt-4"
           variants={slideInLeft}
           initial="hidden"
           whileInView="visible"

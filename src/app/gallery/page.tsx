@@ -31,9 +31,9 @@ export default async function GalleryPage() {
           className="flex-1 w-full text-center px-2 sm:px-0"
         >
           <h1 className="mb-6">
-            <span className="text-mulearn">µLearn</span> Gallery
+            <span className="text-brand-blue">µLearn</span> Gallery
           </h1>
-          <p className="text-base md:text-lg lg:text-xl text-mulearn-gray-600 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-base md:text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
             Explore moments from µLearn events across campuses and communities, from hackathons to
             showcases and learning circles.
           </p>

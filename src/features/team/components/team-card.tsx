@@ -50,9 +50,9 @@ export function TeamCard({
         <div className="flex flex-col justify-center gap-1.5 w-full min-w-0 h-full py-3 pr-4 text-left overflow-hidden">
           {name && <h3 className="text-2xl font-semibold">{name}</h3>}
           {(lead || designation) && (
-            <p className="text-sm text-mulearn-gray-600">{lead ? `${lead} Lead` : designation}</p>
+            <p className="text-sm text-muted-foreground">{lead ? `${lead} Lead` : designation}</p>
           )}
-          {muid && <p className="text-[10px] text-mulearn-gray-600">{muid}</p>}
+          {muid && <p className="text-[10px] text-muted-foreground">{muid}</p>}
           {teamRoles.length > 0 && (
             <ul
               className={cn(
@@ -63,7 +63,7 @@ export function TeamCard({
               {displayedRoles.map((role) => (
                 <li
                   key={role}
-                  className="bg-mulearn-greyish/20 text-mulearn-gray-600 text-xs px-2.5 py-1 rounded-xl whitespace-normal"
+                  className="bg-muted text-muted-foreground text-xs px-2.5 py-1 rounded-xl whitespace-normal"
                 >
                   {role}
                 </li>
@@ -72,7 +72,7 @@ export function TeamCard({
                 <li>
                   <button
                     type="button"
-                    className="bg-mulearn-greyish/20 text-mulearn-gray-600 px-2.5 py-1 rounded-xl text-xs font-medium cursor-pointer hover:bg-mulearn-greyish/40  transition-colors"
+                    className="bg-muted text-muted-foreground px-2.5 py-1 rounded-xl text-xs font-medium cursor-pointer hover:bg-border  transition-colors"
                     onClick={(e) => {
                       e.stopPropagation();
                       setShowAllRoles(true);
@@ -92,7 +92,7 @@ export function TeamCard({
                   href={linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-mulearn-blackish hover:text-mulearn-trusty-blue transition-colors"
+                  className="text-foreground hover:text-brand-blue transition-colors"
                 >
                   <FaLinkedin size={24} />
                 </Link>
@@ -102,7 +102,7 @@ export function TeamCard({
                   href={github}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-mulearn-blackish hover:text-mulearn-trusty-blue transition-colors"
+                  className="text-foreground hover:text-brand-blue transition-colors"
                 >
                   <FaGithub size={24} />
                 </Link>
@@ -112,7 +112,7 @@ export function TeamCard({
                   href={x}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-mulearn-blackish hover:text-mulearn-trusty-blue transition-colors"
+                  className="text-foreground hover:text-brand-blue transition-colors"
                 >
                   <FaTwitter size={24} />
                 </Link>

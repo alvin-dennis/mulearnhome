@@ -50,9 +50,6 @@ export const navItems = [
           label: "Gallery",
           href: "/gallery",
         },
-        // { label: "ANNUAL REPORTS",
-        //   href: "/reports"
-        // },
       ],
     },
   },
@@ -138,14 +135,14 @@ export const footer = [
   {
     title: "Be Part of Us",
     links: [
-      { title: "Campus", url: "be-a-part/campus" },
-      { title: "Companies", url: "be-a-part/company" },
+      { title: "Campus", url: "/be-a-part/campus" },
+      { title: "Company", url: "/be-a-part/company" },
       {
-        title: "Students",
+        title: "Learners",
         url: "/be-a-part/learners",
       },
       {
-        title: "Mentors",
+        title: "Mentorship",
         url: `${clientEnv.NEXT_PUBLIC_APP_URL}dashboard/search/mentors`,
       },
     ],
@@ -179,7 +176,7 @@ export const socials = [
   },
   {
     icon: FaFacebook,
-    url: "http://facebook.com/gtechmulearn",
+    url: "https://facebook.com/gtechmulearn",
     label: "Facebook",
   },
 ];
@@ -202,5 +199,5 @@ export const contactInfo = {
   copyright: `μLearn Foundation | Copyright © ${new Date().getFullYear()} All rights reserved.`,
   address: "Technopark Phase 1, Thiruvananthapuram, Kerala - 695581",
   email: "info@mulearn.org",
-  website: "www.mulearn.org",
+  website: "mulearn.org",
 };

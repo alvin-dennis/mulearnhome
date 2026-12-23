@@ -10,7 +10,7 @@ export function Onboarding() {
       id="get-started"
       title={
         <>
-          How to begin as an <span className="text-mulearn">Enabler</span>
+          How to begin as an <span className="text-brand-blue">Enabler</span>
         </>
       }
       description="Five steps to start guiding a chapter on your campus."

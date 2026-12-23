@@ -30,8 +30,8 @@ export function TextTestimonialCard({ testimonial }: TextTestimonialCardProps) {
     switch (type) {
       case "academia":
         return {
-          bg: "bg-mulearn-trusty-blue/10",
-          dot: "bg-mulearn-trusty-blue",
+          bg: "bg-brand-blue/10",
+          dot: "bg-brand-blue",
         };
       case "industry":
         return {
@@ -41,13 +41,13 @@ export function TextTestimonialCard({ testimonial }: TextTestimonialCardProps) {
       case "government":
       case "civic-society":
         return {
-          bg: "bg-mulearn-duke-purple/10",
-          dot: "bg-mulearn-duke-purple",
+          bg: "bg-brand-purple/10",
+          dot: "bg-brand-purple",
         };
       default:
         return {
-          bg: "bg-mulearn-gray-600/5",
-          dot: "bg-mulearn-gray-600",
+          bg: "bg-muted-foreground/5",
+          dot: "bg-muted-foreground",
         };
     }
   };
@@ -81,14 +81,14 @@ export function TextTestimonialCard({ testimonial }: TextTestimonialCardProps) {
   const getTypeColor = (type: TextTestimonial["type"]) => {
     switch (type) {
       case "academia":
-        return "bg-mulearn-trusty-blue text-mulearn-whitish";
+        return "bg-brand-blue text-primary-foreground";
       case "industry":
-        return "bg-chart-2 text-mulearn-whitish";
+        return "bg-chart-2 text-background";
       case "government":
       case "civic-society":
-        return "bg-mulearn-duke-purple text-mulearn-whitish";
+        return "bg-brand-purple text-primary-foreground";
       default:
-        return "bg-mulearn-gray-600 text-mulearn-whitish";
+        return "bg-muted text-foreground";
     }
   };
 
@@ -101,7 +101,7 @@ export function TextTestimonialCard({ testimonial }: TextTestimonialCardProps) {
             "w-3.5 h-3.5",
             i < rating
               ? "fill-chart-5 text-chart-5"
-              : "fill-mulearn-gray-600 text-mulearn-gray-600",
+              : "fill-muted-foreground text-muted-foreground",
           )}
         />
       ))}
@@ -125,7 +125,7 @@ export function TextTestimonialCard({ testimonial }: TextTestimonialCardProps) {
           >
             {getTypeLabel(testimonial.type)}
           </div>
-          <div className="text-mulearn-gray-600">{getSocialIcon(testimonial.socialProof)}</div>
+          <div className="text-muted-foreground">{getSocialIcon(testimonial.socialProof)}</div>
         </div>
         <StarRating rating={testimonial.rating} />
       </div>
@@ -133,7 +133,7 @@ export function TextTestimonialCard({ testimonial }: TextTestimonialCardProps) {
       <div className="flex-grow">
         <p
           className={cn(
-            "text-mulearn-blackish/80 leading-relaxed font-medium italic transition-all duration-300",
+            "text-foreground/80 leading-relaxed font-medium italic transition-all duration-300",
             !isExpanded && "line-clamp-3",
           )}
         >
@@ -143,7 +143,7 @@ export function TextTestimonialCard({ testimonial }: TextTestimonialCardProps) {
           <Button
             variant={"link"}
             onClick={() => setIsExpanded(!isExpanded)}
-            className="text-mulearn font-bold text-xs mt-2 p-0 h-auto"
+            className="text-brand-blue font-bold text-xs mt-2 p-0 h-auto"
           >
             {isExpanded ? "View less" : "View more"}
           </Button>
@@ -151,7 +151,7 @@ export function TextTestimonialCard({ testimonial }: TextTestimonialCardProps) {
       </div>
 
       <div className="flex-none mt-8 flex items-center gap-4">
-        <div className="w-12 h-12 rounded-full overflow-hidden bg-mulearn/10 flex items-center justify-center">
+        <div className="w-12 h-12 rounded-full overflow-hidden bg-brand-blue/10 flex items-center justify-center">
           {profileImage || testimonial.profileImage ? (
             <MuImage
               src={profileImage ?? testimonial.profileImage ?? fallbackImage}
@@ -162,7 +162,7 @@ export function TextTestimonialCard({ testimonial }: TextTestimonialCardProps) {
               unoptimized
             />
           ) : (
-            <div className="text-mulearn font-bold text-lg">
+            <div className="text-brand-blue font-bold text-lg">
               {testimonial.name
                 .split(" ")
                 .map((n) => n[0])
@@ -171,8 +171,8 @@ export function TextTestimonialCard({ testimonial }: TextTestimonialCardProps) {
           )}
         </div>
         <div>
-          <h4 className="font-bold text-mulearn-blackish text-sm">{testimonial.name}</h4>
-          <p className="text-xs text-mulearn-gray-600 font-medium">
+          <h4 className="font-bold text-foreground text-sm">{testimonial.name}</h4>
+          <p className="text-xs text-muted-foreground font-medium">
             {testimonial.role}
             {testimonial.company && ` • ${testimonial.company}`}
           </p>

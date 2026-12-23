@@ -10,7 +10,7 @@ export const LearnerIntro = () => {
             align="left"
             title={
               <>
-                Who is a <span className="text-mulearn">Learner</span>?
+                Who is a <span className="text-brand-blue">Learner</span>?
               </>
             }
             className="mx-auto lg:mx-0"
@@ -20,15 +20,15 @@ export const LearnerIntro = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-            className="mt-6 space-y-5 text-mulearn-gray-600"
+            className="mt-6 space-y-5 text-muted-foreground"
           >
             <p className="text-lg md:text-xl">
               A Learner is anyone who chooses to grow. Students, professionals, beginners and career
               changers from any background are welcome.
             </p>
-            <p className="font-(family-name:--font-display) text-2xl md:text-3xl font-bold leading-snug text-mulearn-blackish">
+            <p className="font-(family-name:--font-display) text-2xl md:text-3xl font-bold leading-snug text-foreground">
               Your degree does not define your potential.{" "}
-              <span className="text-mulearn">Your curiosity does.</span>
+              <span className="text-brand-blue">Your curiosity does.</span>
             </p>
             <p className="text-lg md:text-xl">
               µLearn supports learners in building strong portfolios through real tasks,
@@ -44,7 +44,7 @@ export const LearnerIntro = () => {
           transition={{ duration: 0.7, ease: "easeOut" }}
           className="relative mx-auto w-full max-w-52 sm:max-w-60"
         >
-          <div className="absolute -inset-x-16 sm:-inset-x-24 -inset-y-10 bg-radial from-mulearn/25 to-transparent to-70%" />
+          <div className="absolute -inset-x-16 sm:-inset-x-24 -inset-y-10 bg-radial from-brand-blue/25 to-transparent to-70%" />
           <Sparkles className="top-6 -right-20" />
           <MuImage
             src="/assets/learners/learner-curious.webp"

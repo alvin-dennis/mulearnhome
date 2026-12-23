@@ -15,7 +15,7 @@ export function TestimonialStats({ counts, hasError }: TestimonialStatsProps) {
         {
           icon: Users,
           value: counts.members,
-          label: "Active Learners",
+          label: "Members",
         },
         {
           icon: Star,
@@ -56,14 +56,13 @@ export function TestimonialStats({ counts, hasError }: TestimonialStatsProps) {
         return (
           <Card key={stat.label} className="p-8 group">
             <div className="flex flex-col items-center">
-              <div className="w-12 h-12 rounded-2xl bg-mulearn/5 flex items-center justify-center mb-4 text-mulearn">
+              <div className="w-12 h-12 rounded-2xl bg-brand-blue/5 flex items-center justify-center mb-4 text-brand-blue">
                 <Icon className="w-6 h-6" />
               </div>
-              <div className="text-3xl sm:text-4xl font-black text-mulearn mb-2">
+              <div className="text-3xl sm:text-4xl font-black text-brand-blue mb-2">
                 <AnimatedCounter end={stat.value} duration={2.5} separator="," />
-                <span className="text-2xl ml-0.5">+</span>
               </div>
-              <div className="text-sm font-bold text-mulearn-gray-600 uppercase tracking-widest">
+              <div className="text-sm font-bold text-muted-foreground uppercase tracking-widest">
                 {stat.label}
               </div>
             </div>
