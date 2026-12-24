@@ -150,7 +150,7 @@ export function Hero() {
           preload
           width={3000}
           height={1000}
-          sizes="(min-width: 1280px) 70vw, (min-width: 1024px) 80vw, (min-width: 768px) 90vw, 100vw"
+          sizes="(min-width: 1280px) 70vw, (min-width: 1024px) 80vw, (min-width: 768px) 90vw, 70vw"
         />
       </div>
     </MotionHeader>

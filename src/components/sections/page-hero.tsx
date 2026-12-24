@@ -85,8 +85,8 @@ export function PageHero({
 
           {image && (
             <MotionDiv
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
+              initial={{ x: -30 }}
+              animate={{ x: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
               className={cn(
                 "relative w-full mx-auto lg:order-1",
@@ -108,7 +108,7 @@ export function PageHero({
                 width={image.width}
                 height={image.height}
                 preload
-                sizes="(min-width: 1280px) 584px, (min-width: 1024px) 50vw, 100vw"
+                sizes="(min-width: 1280px) 584px, (min-width: 1024px) 50vw, (min-width: 640px) 576px, 70vw"
               />
             </MotionDiv>
           )}
