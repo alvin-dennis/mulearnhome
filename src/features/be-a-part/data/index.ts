@@ -7,8 +7,6 @@ export {
 } from "./company.data";
 export {
   enablerBenefits,
-  enablerColleges,
-  enablerFaculties,
   enablerFeatures,
   enablerOnboardingSteps,
   enablerSuccessStories,

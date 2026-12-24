@@ -64,7 +64,7 @@ export const navItems = [
       "Join Us": [
         { label: "Company", href: "/be-a-part/company" },
         { label: "Campus", href: "/be-a-part/campus" },
-        { label: "Enabler", href: "/be-a-part/enablers" },
+        { label: "Enablers", href: "/be-a-part/enablers" },
         { label: "Learners", href: "/be-a-part/learners" },
         { label: "Campus Logo Generator", href: "/campus-logo-generator" },
         {

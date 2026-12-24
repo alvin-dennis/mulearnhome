@@ -19,14 +19,8 @@ export function EnablersHero() {
               Join as Enabler
             </Link>
           </Button>
-          <Button asChild variant="outline" className="rounded-full">
-            <Link
-              href={`${clientEnv.NEXT_PUBLIC_APP_URL}dashboard/search/students`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Explore Learners
-            </Link>
+          <Button asChild variant="outline">
+            <Link href="#get-started">How to begin</Link>
           </Button>
         </>
       }

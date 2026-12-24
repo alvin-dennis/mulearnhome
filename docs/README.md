@@ -2,7 +2,7 @@
 
 One file per page, with issues grouped as High, Medium and Low and a fix for each. Checked on 23 December 2026 against the `dev` branch (`e93cc92`), using a production build on localhost. Pages were reviewed from full-length desktop (1440px) and phone (390px) screenshots and in the source code. The exceptions are under "Not tested".
 
-**Total: 80 issues** (13 High, 37 Medium, 30 Low). 45 come from the original audit and 35 are new. Finished issues are removed from these files.
+**Total: 72 issues** (13 High, 33 Medium, 26 Low). 39 come from the original audit and 33 are new. Finished issues are removed from these files.
 
 ## Fix these first
 
@@ -17,7 +17,7 @@ One file per page, with issues grouped as High, Medium and Low and a fix for eac
 | [Be a Part: Learners](02-be-a-part-learners.md) | `/be-a-part/learners` | 0 | 0 | 0 |
 | [Be a Part: Campus](03-be-a-part-campus.md) | `/be-a-part/campus` | 0 | 0 | 1 |
 | [Be a Part: Company](04-be-a-part-company.md) | `/be-a-part/company` | 0 | 0 | 0 |
-| [Be a Part: Enablers](05-be-a-part-enablers.md) | `/be-a-part/enablers` | 0 | 4 | 4 |
+| [Be a Part: Enablers](05-be-a-part-enablers.md) | `/be-a-part/enablers` | 0 | 0 | 0 |
 | [Events](06-events.md) | `/events` | 0 | 0 | 0 |
 | [Events: Office Hour](07-events-office-hour.md) | `/events/office-hour` | 0 | 0 | 0 |
 | [Events: Salt Mango Tree](08-events-salt-mango-tree.md) | `/events/salt-mango-tree` | 0 | 0 | 0 |

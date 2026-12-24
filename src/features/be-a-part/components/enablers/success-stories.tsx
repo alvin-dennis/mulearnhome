@@ -32,6 +32,11 @@ const getEmbedUrl = (url: string) => {
   }
 };
 
+const getStartTime = (url: string) => {
+  const seconds = Number.parseInt(new URL(url).searchParams.get("t") ?? "0", 10) || 0;
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+};
+
 function VideoCard({ story }: { story: (typeof stories)[0] }) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
@@ -59,6 +64,9 @@ function VideoCard({ story }: { story: (typeof stories)[0] }) {
         <span className="flex flex-col gap-1 p-5">
           <span className="text-lg font-bold leading-snug text-foreground">{story.name}</span>
           <span className="text-sm text-muted-foreground">{story.role}</span>
+          <span className="mt-2 text-sm font-semibold text-brand-blue">
+            Watch from {getStartTime(story.url)}
+          </span>
         </span>
         <span className="sr-only">Play {story.name}&apos;s success story</span>
       </button>
