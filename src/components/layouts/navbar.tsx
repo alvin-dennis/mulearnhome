@@ -3,7 +3,7 @@
 import { ExternalLink, Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
@@ -33,6 +33,7 @@ type NavItem = (typeof navItems)[number];
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [activeMobileSubmenu, setActiveMobileSubmenu] = useState<number | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
 
   return (
@@ -73,6 +74,7 @@ export function Navbar() {
             <div className="flex items-center gap-3">
               <SheetTrigger asChild>
                 <button
+                  ref={menuButtonRef}
                   type="button"
                   aria-label="Open menu"
                   className="z-2001 flex h-8 w-8 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-foreground"
@@ -81,7 +83,13 @@ export function Navbar() {
                 </button>
               </SheetTrigger>
             </div>
-            <SheetContent className="flex h-full flex-col p-8">
+            <SheetContent
+              className="flex h-full flex-col p-8"
+              onCloseAutoFocus={(event) => {
+                event.preventDefault();
+                menuButtonRef.current?.focus({ preventScroll: true });
+              }}
+            >
               <SheetHeader className="sr-only">
                 <SheetTitle>Menu</SheetTitle>
               </SheetHeader>

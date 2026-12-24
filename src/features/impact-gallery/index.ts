@@ -5,5 +5,5 @@ export {
   ImpactStats,
   MediaCard,
 } from "./components";
-export { galleryCategories, galleryData, impactStatsFromCounts } from "./data";
-export type { GalleryItem, ImpactStat } from "./types";
+export { galleryCategories, galleryData } from "./data";
+export type { GalleryItem } from "./types";

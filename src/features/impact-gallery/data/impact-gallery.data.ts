@@ -1,5 +1,4 @@
-import type { Counts } from "@/shared";
-import type { GalleryItem, ImpactStat } from "../types/impact-gallery.types";
+import type { GalleryItem } from "../types/impact-gallery.types";
 
 export const galleryData: GalleryItem[] = [
   {
@@ -86,35 +85,3 @@ export const galleryCategories = [
     count: galleryData.filter((item) => item.category === "impact-stories").length,
   },
 ];
-
-export function impactStatsFromCounts(counts: Counts): ImpactStat[] {
-  const learners = counts.members ?? 0;
-  const institutions = counts.org_type_counts
-    ? counts.org_type_counts.reduce((s, o) => s + (o.org_count || 0), 0)
-    : 0;
-  const companyObj = counts.org_type_counts
-    ? counts.org_type_counts.find((o) => String(o.org_type).toLowerCase().includes("company"))
-    : undefined;
-  const companyPartners = companyObj ? companyObj.org_count : 0;
-
-  const mentorsObj = counts.enablers_mentors_count
-    ? counts.enablers_mentors_count.find((r) =>
-        String(r.role__title).toLowerCase().includes("mentor"),
-      )
-    : undefined;
-  const mentors = mentorsObj ? mentorsObj.role_count : 0;
-
-  const eventsHosted = 500;
-  const successStories = "100+";
-
-  const fmt = (n: number) => (typeof n === "number" ? n.toLocaleString() : String(n));
-
-  return [
-    { number: fmt(learners), label: "Learners", icon: "Users" },
-    { number: fmt(institutions), label: "Institutions", icon: "School" },
-    { number: `${eventsHosted}+`, label: "Events Hosted", icon: "Calendar" },
-    { number: fmt(companyPartners), label: "Company Partners", icon: "Handshake" },
-    { number: fmt(mentors), label: "Mentors", icon: "GraduationCap" },
-    { number: successStories, label: "Success Stories", icon: "TrendingUp" },
-  ];
-}

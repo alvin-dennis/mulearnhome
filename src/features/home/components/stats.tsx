@@ -4,7 +4,7 @@ import { useInView, type Variants } from "framer-motion";
 import { useRef } from "react";
 import { MotionDiv } from "@/components/layouts";
 import { Section, SectionHeading } from "@/components/sections";
-import { AnimatedCounter, StatsLoader, useLandingStats } from "@/shared";
+import { AnimatedCounter, manualStats, StatsLoader, useLandingStats } from "@/shared";
 
 const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 50 },
@@ -76,7 +76,7 @@ export function Stats({ interestGroupCount }: { interestGroupCount: number }) {
                 }
               />
             ))}
-            <StatCard start={inView} value={378} label="Events" />
+            <StatCard start={inView} value={manualStats.events.value} label="Events" />
             <StatCard start={inView} value={interestGroupCount} label="Interest Groups" />
             <StatCard
               start={inView}
@@ -88,10 +88,15 @@ export function Stats({ interestGroupCount }: { interestGroupCount: number }) {
               value={counts.karma_pow_count.pow_count}
               label="Proofs of Work"
             />
-            <StatCard start={inView} value={2270} label="Internships" />
-            <StatCard start={inView} value={1320} label="Jobs" />
-            <StatCard start={inView} value={120} label="Products" />
-            <StatCard start={inView} value="1.3Cr" label="Worth of Gig Works" isString />
+            <StatCard start={inView} value={manualStats.internships.value} label="Internships" />
+            <StatCard start={inView} value={manualStats.jobs.value} label="Jobs" />
+            <StatCard start={inView} value={manualStats.products.value} label="Products" />
+            <StatCard
+              start={inView}
+              value={manualStats.gigWorkValue.value}
+              label="Worth of Gig Works"
+              isString
+            />
             {counts.enablers_mentors_count.map((role) => (
               <StatCard
                 start={inView}

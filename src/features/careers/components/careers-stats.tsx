@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatedCounter, StatsLoader, useLandingStats } from "@/shared";
+import { AnimatedCounter, manualStats, StatsLoader, useLandingStats } from "@/shared";
 
 /** `hiringCalls`: open + closed Career Lab postings; null while loading, "error" if either request failed. */
 export function CareersStats({ hiringCalls }: { hiringCalls: number | "error" | null }) {
@@ -17,13 +17,12 @@ export function CareersStats({ hiringCalls }: { hiringCalls: number | "error" | 
 
   const companyCount =
     counts.org_type_counts?.find((o) => o.org_type === "Company")?.org_count ?? 0;
-  const hiredCandidates = 1222; // Static: no API provides a hired-candidates count yet.
 
   return (
     <div className="mt-4 sm:mt-6 flex flex-wrap justify-center lg:justify-start gap-6">
       <div className="flex flex-col items-center lg:items-start">
         <span className="text-[1.6rem] md:text-[2rem] font-semibold text-brand-blue">
-          <AnimatedCounter end={hiredCandidates} duration={2.5} separator="," />+
+          <AnimatedCounter end={manualStats.hiredCandidates.value} duration={2.5} separator="," />+
         </span>
         <span className="text-base">Hired Candidates</span>
       </div>

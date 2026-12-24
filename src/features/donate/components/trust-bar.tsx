@@ -12,7 +12,6 @@ export function TrustBar({ interestGroupCount }: { interestGroupCount: number })
   const learningCircleCount = counts?.learning_circle_count ?? 0;
   const companyCount =
     counts?.org_type_counts?.find((o) => o.org_type === "Company")?.org_count ?? 0;
-  const eventsCount = 378;
 
   const stats = [
     { value: learnersCount, label: "Members" },

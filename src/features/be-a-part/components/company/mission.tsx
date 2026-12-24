@@ -1,7 +1,7 @@
 "use client";
 
 import { Section, SectionHeading, StatPanel, StatTile } from "@/components/sections";
-import { StatsLoader, useLandingStats } from "@/shared";
+import { manualStats, StatsLoader, useLandingStats } from "@/shared";
 
 export function Mission() {
   const { counts, hasError } = useLandingStats();
@@ -25,12 +25,12 @@ export function Mission() {
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatTile value={counts.members} label="Members" />
             <StatTile value={counts.learning_circle_count} label="Learning Circles" />
-            <StatTile value={378} label="Events" />
+            <StatTile value={manualStats.events.value} label="Events" />
             <StatTile value={counts.karma_pow_count.karma_count} label="Total Karma Mined" />
             <StatTile value={counts.karma_pow_count.pow_count} label="Proofs of Work" />
-            <StatTile value={2270} label="Internships" />
-            <StatTile value={1320} label="Jobs" />
-            <StatTile value={120} label="Products" />
+            <StatTile value={manualStats.internships.value} label="Internships" />
+            <StatTile value={manualStats.jobs.value} label="Jobs" />
+            <StatTile value={manualStats.products.value} label="Products" />
           </div>
         ) : (
           <StatsLoader count={8} className="grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" />

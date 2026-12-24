@@ -11,9 +11,3 @@ export interface GalleryItem {
     companies?: number;
   };
 }
-
-export interface ImpactStat {
-  number: string;
-  label: string;
-  icon: string;
-}

@@ -21,7 +21,7 @@ export function FiftyPlusColleges() {
       <SectionHeading
         title={
           <>
-            80+ colleges are <span className="text-brand-blue">µLearn</span>ified
+            {colleges.length} colleges are <span className="text-brand-blue">µLearn</span>ified
           </>
         }
         description="Institutions where enablers and campus chapters are already at work."
