@@ -9,12 +9,11 @@ interface Props {
 
 export function Grid({ events }: Props) {
   return (
-    <div className="flex flex-wrap justify-center gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {events.map((event, i) => {
         return (
           <MotionDiv
             key={`${event.title}-${event.date || i}`}
-            className="w-full sm:w-auto"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}

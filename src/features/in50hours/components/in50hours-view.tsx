@@ -8,6 +8,24 @@ import { in50hrs } from "../data/in50hours.data";
 
 const featureIcons = [Lightbulb, Hammer, Banknote];
 
+function LinkedText({ text, label, href }: { text: string; label: string; href: string }) {
+  const [before, after] = text.split(label);
+  return (
+    <>
+      {before}
+      <Link
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-brand-blue underline underline-offset-4"
+      >
+        {label}
+      </Link>
+      {after}
+    </>
+  );
+}
+
 export function In50HoursView() {
   return (
     <div className="min-h-screen">
@@ -17,16 +35,10 @@ export function In50HoursView() {
             IN<span className="text-brand-blue">50</span>HOURS
           </>
         }
-        description="Get ready to hack your way to success in just 50 hours at In50Hr! Dive into a whirlwind of innovation, collaboration, and caffeine-fueled brilliance!"
+        description="In50Hours was a 50-hour hackathon: a whirlwind of innovation, collaboration, and caffeine-fueled brilliance!"
         actions={
           <Button asChild size="lg">
-            <Link
-              href="https://www.makemypass.com/in50hours"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Register Now
-            </Link>
+            <Link href="/gallery/in50hr">See the Highlights</Link>
           </Button>
         }
         image={{
@@ -51,6 +63,7 @@ export function In50HoursView() {
           {in50hrs.features.map(({ title, description }, index) => (
             <FeatureCard
               key={title}
+              as="h2"
               icon={featureIcons[index]}
               title={title}
               description={description}
@@ -63,11 +76,14 @@ export function In50HoursView() {
       <StepsSection
         title={
           <>
-            HOW <span className="text-brand-blue">TO</span> JOIN
+            HOW <span className="text-brand-blue">IT</span> WORKED
           </>
         }
-        description="If you are already into level 5, you can participate in the event completely free of cost. If you are not, you can still participate by paying a nominal fee of INR 1000."
-        steps={in50hrs.steps.map(({ step, description }) => ({ title: step, description }))}
+        description="Learners in level 5 participated completely free of cost. Everyone else could participate by paying a nominal fee of INR 1000."
+        steps={in50hrs.steps.map(({ step, description, link }) => ({
+          title: step,
+          description: link ? <LinkedText text={description} {...link} /> : description,
+        }))}
         action={
           <div className="flex flex-col items-center lg:items-start">
             <p className="mb-2 font-semibold">Ticketing Partner</p>

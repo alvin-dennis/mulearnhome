@@ -4,49 +4,34 @@ import { cdnUrl } from "@/shared";
 import type { CommunityCardProps } from "../types";
 
 export const CommunityCard: React.FC<CommunityCardProps> = ({ name, image, link, customlink }) => {
+  const content = (
+    <div className="flex justify-between items-center">
+      <MuImage
+        src={image.startsWith("/") ? image : cdnUrl(image)}
+        alt=""
+        className="w-16 rounded-md object-contain mr-8"
+        width={200}
+        height={100}
+        sizes="64px"
+        unoptimized
+      />
+      <span className="text-muted-foreground text-[0.9rem] text-right font-semibold w-[150px]">
+        {name}
+      </span>
+    </div>
+  );
+
   return (
     <div className="my-4 max-w-xs shadow-[1px_1px_45px_-5px_rgba(0,0,0,0.08)] p-4 rounded-xl h-24 flex items-center justify-evenly bg-background">
-      <div>
-        {link && link.length > 0 && (
-          <a href={link} target="_blank" rel="noopener noreferrer">
-            <div className="flex justify-between items-center">
-              <MuImage
-                src={cdnUrl(image)}
-                alt={name}
-                className="w-16 rounded-md object-contain mr-8"
-                width={200}
-                height={100}
-                sizes="64px"
-                unoptimized
-              />
-              {name && (
-                <span className="text-muted-foreground text-[0.9rem] text-right font-semibold w-[150px]">
-                  {name}
-                </span>
-              )}
-            </div>
-          </a>
-        )}
-        {customlink && customlink.length > 0 && (
-          <Link href={customlink}>
-            <div className="flex justify-between items-center">
-              <MuImage
-                src={cdnUrl(image)}
-                alt={name}
-                className="w-16 rounded-md object-contain mr-8"
-                width={200}
-                height={100}
-              />
-
-              {name && (
-                <span className="text-muted-foreground text-sm text-right font-semibold w-[150px]">
-                  {name}
-                </span>
-              )}
-            </div>
-          </Link>
-        )}
-      </div>
+      {link ? (
+        <a href={link} target="_blank" rel="noopener noreferrer">
+          {content}
+        </a>
+      ) : customlink ? (
+        <Link href={customlink}>{content}</Link>
+      ) : (
+        content
+      )}
     </div>
   );
 };

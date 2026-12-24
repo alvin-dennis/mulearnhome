@@ -4,10 +4,11 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect } from "react";
 import { MuImage } from "@/components/layouts";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import type { GalleryMediaItem } from "../../types/gallery.types";
 
 interface MediaLightboxProps {
+  title: string;
   images: GalleryMediaItem[];
   open: boolean;
   index: number;
@@ -15,7 +16,14 @@ interface MediaLightboxProps {
   onNavigate: (i: number) => void;
 }
 
-export function MediaLightbox({ images, open, index, onClose, onNavigate }: MediaLightboxProps) {
+export function MediaLightbox({
+  title,
+  images,
+  open,
+  index,
+  onClose,
+  onNavigate,
+}: MediaLightboxProps) {
   const selected = images[index];
 
   const goPrevious = () => {
@@ -58,7 +66,12 @@ export function MediaLightbox({ images, open, index, onClose, onNavigate }: Medi
 
   return (
     <Dialog open={open} onOpenChange={(nextOpen) => !nextOpen && onClose()}>
-      <DialogContent className="max-w-5xl w-[calc(100%-2rem)] p-4 md:p-6" showCloseButton>
+      <DialogContent
+        className="max-w-5xl w-[calc(100%-2rem)] p-4 md:p-6"
+        showCloseButton
+        aria-describedby={undefined}
+      >
+        <DialogTitle className="sr-only">{title} photos</DialogTitle>
         <div className="relative">
           <MuImage
             src={selected.src}
@@ -94,8 +107,9 @@ export function MediaLightbox({ images, open, index, onClose, onNavigate }: Medi
         </div>
 
         <div className="flex items-center justify-between mt-3">
-          <p className="text-muted-foreground text-sm">
+          <p className="text-muted-foreground text-sm" aria-live="polite" aria-atomic="true">
             {index + 1} / {images.length}
+            <span className="sr-only">: {selected.alt}</span>
           </p>
         </div>
 

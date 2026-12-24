@@ -7,11 +7,12 @@ import { MotionDiv, MuImage } from "@/components/layouts";
 import { Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { useLandingStats } from "@/shared";
+import { getMemberCount, useLandingStats } from "@/shared";
 import { features } from "../data/home.data";
 
 export function Features() {
   const { counts } = useLandingStats();
+  const memberCount = getMemberCount(counts);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [windowWidth, setWindowWidth] = useState<number>(0);
 
@@ -91,8 +92,8 @@ export function Features() {
                     className="transition-all duration-300 text-foreground leading-tight text-center"
                     style={{ fontSize: "0.9rem" }}
                   >
-                    {feature.title === "Community" && counts?.members
-                      ? `Join ${counts.members.toLocaleString("en-US")} learners & innovators.`
+                    {feature.title === "Community" && memberCount > 0
+                      ? `Join ${memberCount.toLocaleString("en-US")} learners & innovators.`
                       : feature.description}
                   </p>
                 </CardHeader>

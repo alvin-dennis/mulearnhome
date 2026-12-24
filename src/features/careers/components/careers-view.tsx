@@ -1,9 +1,11 @@
 "use client";
 
+import { Search } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { PageHero, Section } from "@/components/sections";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import LogoLoop from "@/components/ui/logo-loop";
 import {
   Select,
@@ -14,8 +16,8 @@ import {
 } from "@/components/ui/select";
 import { StateDisplay } from "@/components/ui/state-display";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Pagination } from "@/features/events";
-import { cdnUrl } from "@/shared";
+import { useDebounce } from "@/hooks/use-debounce";
+import { cdnUrl, PaginationControls } from "@/shared";
 import { companies } from "../data/careers.data";
 import { useOngoingHiring, usePreviousHiring } from "../hooks/careers.hooks";
 import type { Company } from "../types/careers.types";
@@ -30,11 +32,14 @@ const ITEMS_PER_PAGE = 12;
 
 export function CareersView() {
   const [activeTab, setActiveTab] = useState<TabValue>("ongoing");
+  const [searchTerm, setSearchTerm] = useState("");
+  const search = useDebounce(searchTerm.trim(), 400);
   const companyData: Company[] = companies;
 
   const {
     data: ongoingData,
     count: ongoingCount,
+    total: ongoingTotal,
     page: ongoingPage,
     isLoading: ongoingLoading,
     error: ongoingError,
@@ -45,22 +50,20 @@ export function CareersView() {
   const {
     data: previousData,
     count: previousCount,
+    total: previousTotal,
     page: previousPage,
     isLoading: previousLoading,
     error: previousError,
     failedPage: previousFailedPage,
     goToPage: goToPreviousPage,
-  } = usePreviousHiring(ITEMS_PER_PAGE);
+  } = usePreviousHiring(ITEMS_PER_PAGE, search);
 
-  // Totals come from the first page's pagination.count; later page loads keep the count.
-  // `error` is only set when a list has no data at all, so a partial total is never shown.
   const hiringCalls =
-    ongoingError || previousError
-      ? "error"
-      : (ongoingLoading && ongoingData.length === 0) ||
-          (previousLoading && previousData.length === 0)
-        ? null
-        : ongoingCount + previousCount;
+    ongoingTotal !== null && previousTotal !== null
+      ? ongoingTotal + previousTotal
+      : ongoingError || previousError
+        ? "error"
+        : null;
 
   return (
     <div className="min-h-screen">
@@ -91,7 +94,7 @@ export function CareersView() {
         <LogoLoop
           logos={companyData.map((company) => ({
             ...company,
-            src: company.src?.startsWith("http") ? company.src : cdnUrl(company.src),
+            src: company.src.startsWith("/public/") ? cdnUrl(company.src) : company.src,
           }))}
           speed={30}
           direction="left"
@@ -113,8 +116,12 @@ export function CareersView() {
                 <SelectValue placeholder="Select tab" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="ongoing">Open Positions ({ongoingCount})</SelectItem>
-                <SelectItem value="previous">Closed Positions ({previousCount})</SelectItem>
+                <SelectItem value="ongoing">
+                  Open Positions{ongoingTotal !== null && ` (${ongoingTotal})`}
+                </SelectItem>
+                <SelectItem value="previous">
+                  Closed Positions{previousTotal !== null && ` (${previousTotal})`}
+                </SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -123,11 +130,11 @@ export function CareersView() {
             <TabsList className="mb-8">
               <TabsTrigger value="ongoing">
                 Open Positions
-                <span className="text-xs">({ongoingCount})</span>
+                {ongoingTotal !== null && <span className="text-xs">({ongoingTotal})</span>}
               </TabsTrigger>
               <TabsTrigger value="previous">
                 Closed Positions
-                <span className="text-xs">({previousCount})</span>
+                {previousTotal !== null && <span className="text-xs">({previousTotal})</span>}
               </TabsTrigger>
             </TabsList>
           </div>
@@ -154,6 +161,16 @@ export function CareersView() {
                   title="No open positions right now."
                   description="Check back soon — new opportunities are posted regularly."
                   size="md"
+                  action={
+                    <>
+                      <Button asChild>
+                        <Link href="/interest-groups">Explore interest groups</Link>
+                      </Button>
+                      <Button variant="outline" onClick={() => setActiveTab("previous")}>
+                        View closed positions
+                      </Button>
+                    </>
+                  }
                 />
               )
             ) : (
@@ -191,7 +208,8 @@ export function CareersView() {
                     />
                   ))}
                 </div>
-                <Pagination
+                <PaginationControls
+                  itemLabel="positions"
                   page={ongoingPage}
                   setPage={goToOngoingPage}
                   total={ongoingCount}
@@ -203,6 +221,32 @@ export function CareersView() {
           </TabsContent>
 
           <TabsContent value="previous">
+            <div className="mx-auto mb-8 max-w-2xl">
+              <div className="relative">
+                <Search
+                  className="pointer-events-none absolute left-5 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
+                  aria-hidden="true"
+                />
+                <Input
+                  type="search"
+                  placeholder="Search closed positions"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="h-12 rounded-full border-brand-blue/15 bg-card pl-13 pr-5 text-base shadow-sm focus-visible:border-ring focus-visible:ring-ring/20"
+                  aria-label="Search closed positions"
+                />
+              </div>
+              <p
+                className="mt-4 min-h-5 text-center text-sm text-muted-foreground"
+                aria-live="polite"
+              >
+                {search &&
+                  !previousLoading &&
+                  !previousError &&
+                  previousFailedPage === null &&
+                  `${previousCount} ${previousCount === 1 ? "result" : "results"} for “${search}”`}
+              </p>
+            </div>
             {previousLoading && previousData.length === 0 ? (
               <CareersCardSkeletonGrid />
             ) : previousData.length === 0 ? (
@@ -215,6 +259,18 @@ export function CareersView() {
                   action={
                     <Button onClick={() => goToPreviousPage(previousFailedPage ?? 1)}>
                       Try again
+                    </Button>
+                  }
+                />
+              ) : search ? (
+                <StateDisplay
+                  variant="no-results"
+                  title="No matching positions"
+                  description="Try a shorter or different search."
+                  size="md"
+                  action={
+                    <Button variant="outline" onClick={() => setSearchTerm("")}>
+                      Clear search
                     </Button>
                   }
                 />
@@ -260,7 +316,8 @@ export function CareersView() {
                     />
                   ))}
                 </div>
-                <Pagination
+                <PaginationControls
+                  itemLabel="positions"
                   page={previousPage}
                   setPage={goToPreviousPage}
                   total={previousCount}

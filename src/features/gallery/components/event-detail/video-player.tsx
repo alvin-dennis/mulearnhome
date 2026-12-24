@@ -7,8 +7,6 @@ interface VideoPlayerProps {
   item: GalleryMediaItem;
 }
 
-const EMPTY_CAPTION_TRACK = "data:text/vtt;charset=utf-8,WEBVTT%0A%0A";
-
 function extractYouTubeId(src: string): string | null {
   try {
     const url = new URL(src);
@@ -61,6 +59,7 @@ export function VideoPlayer({ item }: VideoPlayerProps) {
         <div className="rounded-2xl overflow-hidden aspect-video bg-foreground">
           {vimeoId ? (
             <iframe
+              loading="lazy"
               title={item.caption || "Vimeo video"}
               src={`https://player.vimeo.com/video/${vimeoId}`}
               className="w-full h-full"
@@ -68,9 +67,12 @@ export function VideoPlayer({ item }: VideoPlayerProps) {
               allowFullScreen
             />
           ) : (
+            // biome-ignore lint/a11y/useMediaCaption: track is added when the item has captions
             <video controls poster={item.thumbnail} className="w-full h-full object-cover">
               <source src={item.src} />
-              <track kind="captions" src={EMPTY_CAPTION_TRACK} srcLang="en" label="English" />
+              {item.captions && (
+                <track kind="captions" src={item.captions} srcLang="en" label="English" />
+              )}
             </video>
           )}
         </div>

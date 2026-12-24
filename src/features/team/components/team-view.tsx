@@ -2,16 +2,10 @@ import { PageHero } from "@/components/sections";
 import { cdnUrl } from "@/shared";
 import { team } from "../data/team.data";
 import type { YearData } from "../types";
-import { renderTeamGrid } from "./team-grid";
 import { TeamYearSwitcher } from "./team-year-switcher";
 
 export function TeamView() {
-  const years = team.map((item) => item.year).sort((a, b) => Number(b) - Number(a));
-
-  const yearSections = years.map((year) => {
-    const yearData = team.find((item) => item.year === year) as YearData | undefined;
-    return { year, content: renderTeamGrid(yearData?.teams ?? []) };
-  });
+  const years = [...(team as YearData[])].sort((a, b) => Number(b.year) - Number(a.year));
 
   return (
     <div>
@@ -30,7 +24,7 @@ export function TeamView() {
         }}
       />
 
-      <TeamYearSwitcher sections={yearSections} />
+      <TeamYearSwitcher years={years} />
     </div>
   );
 }

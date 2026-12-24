@@ -3,12 +3,10 @@
 import { useMemo, useState } from "react";
 import { Section } from "@/components/sections";
 import { StateDisplay } from "@/components/ui/state-display";
-import { Pagination } from "@/features/events";
+import { PaginationControls } from "@/shared";
 import type { GalleryEvent } from "../types/gallery.types";
 import { GalleryGrid } from "./gallery-grid";
-import { GalleryListView } from "./gallery-list-view";
 import { GallerySearch } from "./gallery-search";
-import { GalleryViewToggle } from "./gallery-view-toggle";
 
 interface GalleryClientProps {
   events: GalleryEvent[];
@@ -16,16 +14,17 @@ interface GalleryClientProps {
 
 export function GalleryClient({ events }: GalleryClientProps) {
   const [search, setSearch] = useState("");
-  const [view, setView] = useState<"grid" | "list">("grid");
   const [page, setPage] = useState(1);
 
-  const perPage = 12;
+  const perPage = 15;
 
   const filteredEvents = useMemo(() => {
-    const term = search.trim().toLowerCase();
-    if (!term) return events;
+    const words = search.toLowerCase().split(/\s+/).filter(Boolean);
 
-    return events.filter((event) => event.name.toLowerCase().includes(term));
+    return events.filter(({ name, location, date, month }) => {
+      const text = [name, location, date, month].join(" ").toLowerCase();
+      return words.every((word) => text.includes(word));
+    });
   }, [events, search]);
 
   const paginatedEvents = useMemo(() => {
@@ -51,10 +50,11 @@ export function GalleryClient({ events }: GalleryClientProps) {
 
   return (
     <Section className="pt-0 md:pt-0">
-      <div className="flex flex-col md:flex-row gap-4 md:items-center md:justify-between mb-8">
-        <GallerySearch search={search} onSearchChange={handleSearchChange} />
-        <GalleryViewToggle view={view} onViewChange={setView} />
-      </div>
+      <GallerySearch search={search} onSearchChange={handleSearchChange} />
+
+      <p className="mt-2 mb-3 min-h-5 text-sm text-muted-foreground" aria-live="polite">
+        {search.trim() && `Found ${filteredEvents.length} of ${events.length} events`}
+      </p>
 
       {filteredEvents.length === 0 ? (
         <StateDisplay
@@ -63,14 +63,12 @@ export function GalleryClient({ events }: GalleryClientProps) {
           description={emptyStateCopy.description}
           size="md"
         />
-      ) : view === "grid" ? (
-        <GalleryGrid events={paginatedEvents} />
       ) : (
-        <GalleryListView events={paginatedEvents} />
+        <GalleryGrid events={paginatedEvents} />
       )}
 
       {filteredEvents.length > 0 && (
-        <Pagination
+        <PaginationControls
           page={page}
           setPage={setPage}
           total={filteredEvents.length}

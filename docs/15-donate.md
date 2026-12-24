@@ -1,7 +1,8 @@
+
 # Donate
 
 **Route:** `/donate`  
-**Issues:** 6 High, 8 Medium, 7 Low
+**Issues:** 6 High, 8 Medium, 6 Low
 
 ## High
 
@@ -33,7 +34,6 @@
 | --- | --- | --- | --- | --- |
 | L1 | The address bar updates on every keystroke in the amount field (`donation-form.tsx:118`). | Wait about 400ms after typing stops. | New | Code |
 | L2 | Content shifted while loading on desktop (layout shift 0.21 in one test; the target is under 0.1). | Reserve space for the tier cards while they load. | New | Browser |
-| L3 | If the stats connection fails, the trust bar shows 0 for everything. | Hide the bar on error. | New | Code |
 | L4 | "Donation Name" is unclear. | "Dedicate this donation to (optional)". | New | Code |
 | L5 | The five trust stats leave "Companies" alone on a second row, on phones and desktop (`trust-bar.tsx:48`). | Show four stats. **Small visible change.** | New | Browser |
 | L6 | The Beam card's icon has a larger background, so its name and price sit about 12px lower than on the other three cards. | Export its icon at the same size as the others. | New | Browser |

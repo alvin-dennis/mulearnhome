@@ -1,7 +1,7 @@
 "use client";
 
 import { StatsSection } from "@/components/sections";
-import { useLandingStats } from "@/shared";
+import { getCompanyCount, getMemberCount, getMentorCount, useLandingStats } from "@/shared";
 
 export function TestimonialStats() {
   const { counts, hasError } = useLandingStats();
@@ -11,16 +11,9 @@ export function TestimonialStats() {
   }
 
   const stats = counts && [
-    { value: counts.members ?? 0, label: "Members" },
-    {
-      value:
-        counts.enablers_mentors_count?.find((r) => r.role__title === "Mentor")?.role_count ?? 0,
-      label: "Expert Mentors",
-    },
-    {
-      value: counts.org_type_counts?.find((o) => o.org_type === "Company")?.org_count ?? 0,
-      label: "Partner Companies",
-    },
+    { value: getMemberCount(counts), label: "Members" },
+    { value: getMentorCount(counts), label: "Expert Mentors" },
+    { value: getCompanyCount(counts), label: "Partner Companies" },
   ];
 
   return <StatsSection count={3} stats={stats} />;

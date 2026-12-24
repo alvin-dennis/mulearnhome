@@ -1,20 +1,23 @@
 "use client";
 
 import { Section, SectionHeading, StatsSection } from "@/components/sections";
-import { useLandingStats } from "@/shared";
+import {
+  getCollegeCount,
+  getCompanyCount,
+  getLearningCircleCount,
+  getMemberCount,
+  useLandingStats,
+} from "@/shared";
 
 export function TrustBar({ interestGroupCount }: { interestGroupCount: number }) {
   const { counts, hasError } = useLandingStats();
 
-  const organisations = (type: string) =>
-    counts?.org_type_counts?.find((o) => o.org_type === type)?.org_count ?? 0;
-
   const stats = [
-    { value: counts?.members ?? 0, label: "Members" },
-    { value: organisations("College"), label: "Colleges" },
-    { value: counts?.learning_circle_count ?? 0, label: "Learning circles" },
+    { value: getMemberCount(counts), label: "Members" },
+    { value: getCollegeCount(counts), label: "Colleges" },
+    { value: getLearningCircleCount(counts), label: "Learning circles" },
     { value: interestGroupCount, label: "Interest groups" },
-    { value: organisations("Company"), label: "Companies" },
+    { value: getCompanyCount(counts), label: "Companies" },
   ];
 
   return (
@@ -25,11 +28,7 @@ export function TrustBar({ interestGroupCount }: { interestGroupCount: number })
           description="We share our updates, finances, and impact openly with our community. Because trust builds everything we do."
         />
       </Section>
-      <StatsSection
-        count={5}
-        stats={!counts && !hasError ? null : stats}
-        className="pb-16 md:pb-20"
-      />
+      {!hasError && <StatsSection count={5} stats={counts && stats} className="pb-16 md:pb-20" />}
     </>
   );
 }

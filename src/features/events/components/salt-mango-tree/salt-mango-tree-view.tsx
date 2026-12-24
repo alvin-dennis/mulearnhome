@@ -5,16 +5,26 @@ import { Calendar, Clock, Radio } from "lucide-react";
 import { useState } from "react";
 import { MotionDiv } from "@/components/layouts";
 import { PageHero, Section, SectionHeading } from "@/components/sections";
+import { Button } from "@/components/ui/button";
 import { StateDisplay } from "@/components/ui/state-display";
 import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
 import { useDebounce } from "@/hooks/use-debounce";
+import { cn } from "@/lib/utils";
+import { PaginationControls } from "@/shared";
 import { useSaltMangoTree } from "../../hooks/events.hooks";
 import type { WeeklyTwitchEpisode, WeeklyTwitchPagination } from "../../types/events.types";
-import { formatDate, formatTime } from "../../utils/events.utils";
 import {
+  formatDate,
+  formatTime,
+  ZONE_LABELS,
+  ZONE_OPTIONS,
+  zoneFromLabel,
+} from "../../utils/events.utils";
+import {
+  BackToEvents,
   GenericEventCard,
   GenericEventCardSkeletonGrid,
-  Pagination,
+  RetryButton,
   SearchAndFilter,
   TabButton,
 } from "../common";
@@ -29,7 +39,8 @@ const EMPTY_PAGINATION: WeeklyTwitchPagination = {
   nextPage: null,
 };
 
-const ZONES = ["Central", "North", "South"];
+const PER_PAGE = 6;
+const LIST_ID = "salt-mango-tree-sessions";
 
 export function SaltMangoTreeView() {
   const [view, setView] = useState<ViewType>("upcoming");
@@ -44,11 +55,14 @@ export function SaltMangoTreeView() {
     pagination: fetchedPagination,
     error,
     isLoading,
+    retry,
   } = useSaltMangoTree({
     status: view === "previous" ? "completed" : ["ongoing", "upcoming"],
+    sortBy: view === "previous" ? "-date" : "date",
     search: debouncedSearch || undefined,
+    zone: zoneFromLabel(selectedTags[0]),
     pageIndex: page,
-    perPage: 6,
+    perPage: PER_PAGE,
   });
 
   const pagination = fetchedPagination ?? EMPTY_PAGINATION;
@@ -64,23 +78,16 @@ export function SaltMangoTreeView() {
     setPage(1);
   };
 
-  const toggleTag = (tag: string) =>
-    setSelectedTags((prev) =>
-      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag],
-    );
-
-  const filterByZone = (list: WeeklyTwitchEpisode[]) =>
-    selectedTags.length === 0
-      ? list
-      : list.filter(
-          (e) => e.zone && selectedTags.includes(e.zone.charAt(0).toUpperCase() + e.zone.slice(1)),
-        );
+  const toggleTag = (tag: string) => {
+    setSelectedTags((prev) => (prev.includes(tag) ? [] : [tag]));
+    setPage(1);
+  };
 
   const toEvent = (episode: WeeklyTwitchEpisode, index: number) => ({
     id: index + 1,
     topic: episode.topic,
     campus: episode.campus,
-    zone: episode.zone ? episode.zone.charAt(0).toUpperCase() + episode.zone.slice(1) : undefined,
+    zone: episode.zone ? ZONE_LABELS[episode.zone] : undefined,
     date: formatDate(episode.date),
     time: formatTime(episode.time),
     description: episode.description || "",
@@ -89,9 +96,16 @@ export function SaltMangoTreeView() {
     link: episode.link || undefined,
   });
 
-  const filteredEpisodes = filterByZone(episodes);
-  const events = filteredEpisodes.map((e, i) => toEvent(e, i));
+  const events = episodes.map((e, i) => toEvent(e, i));
   const hasActiveFilters = Boolean(debouncedSearch) || selectedTags.length > 0;
+
+  const emptyStateAction = error ? (
+    <RetryButton onRetry={retry} />
+  ) : view === "upcoming" && !hasActiveFilters ? (
+    <Button variant="outline" onClick={() => handleViewChange("previous")}>
+      See previous sessions
+    </Button>
+  ) : undefined;
 
   const emptyStateCopy = error
     ? {
@@ -109,7 +123,7 @@ export function SaltMangoTreeView() {
         ? {
             title: "No Upcoming Sessions",
             description:
-              "There are no upcoming Salt Mango Tree sessions scheduled right now. New sessions are added regularly, so check back soon.",
+              "Sessions are hosted by µLearn campuses. When one is scheduled, its card here shows the campus, date and time, with a Join button if there's a link.",
           }
         : {
             title: "No Previous Sessions",
@@ -125,6 +139,7 @@ export function SaltMangoTreeView() {
 
   return (
     <div className="min-h-screen">
+      <BackToEvents />
       <PageHero
         title={
           <>
@@ -151,11 +166,16 @@ export function SaltMangoTreeView() {
           onSearchChange={handleSearchChange}
           selectedTags={selectedTags}
           onTagToggle={toggleTag}
-          allTags={ZONES}
+          allTags={ZONE_OPTIONS}
           view={view}
         />
 
-        <Tabs value={view} onValueChange={(value) => handleViewChange(value as ViewType)}>
+        <Tabs
+          id={LIST_ID}
+          value={view}
+          onValueChange={(value) => handleViewChange(value as ViewType)}
+          className="scroll-mt-24"
+        >
           <div className="mt-6 mb-8 flex justify-center">
             <TabsList>
               <TabButton icon={Clock} label="Upcoming" value="upcoming" />
@@ -175,15 +195,20 @@ export function SaltMangoTreeView() {
               >
                 {view === "previous" && (
                   <p className="mb-6 text-center text-muted-foreground md:mb-8">
-                    Listed below are the speakers who came to the Salt Mango Tree and inspired our
-                    listeners with their stories and experiences.
+                    Past sessions where campuses got together to practise speaking English.
                   </p>
                 )}
 
                 {isLoading && events.length === 0 ? (
                   <GenericEventCardSkeletonGrid />
                 ) : events.length > 0 ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                  <div
+                    aria-busy={isLoading}
+                    className={cn(
+                      "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 transition-opacity",
+                      isLoading && "opacity-50",
+                    )}
+                  >
                     {events.map((event) => (
                       <GenericEventCard
                         key={event.id}
@@ -199,17 +224,18 @@ export function SaltMangoTreeView() {
                     title={emptyStateCopy.title}
                     description={emptyStateCopy.description}
                     size="md"
+                    action={emptyStateAction}
                   />
                 )}
 
-                {selectedTags.length === 0 && (
-                  <Pagination
-                    page={page}
-                    setPage={setPage}
-                    total={pagination.count ?? 0}
-                    perPage={6}
-                  />
-                )}
+                <PaginationControls
+                  page={page}
+                  setPage={setPage}
+                  total={pagination.count ?? 0}
+                  perPage={PER_PAGE}
+                  scrollToId={LIST_ID}
+                  itemLabel="sessions"
+                />
               </MotionDiv>
             </AnimatePresence>
           </TabsContent>

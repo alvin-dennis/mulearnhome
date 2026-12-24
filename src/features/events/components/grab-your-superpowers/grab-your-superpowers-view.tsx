@@ -5,21 +5,28 @@ import { Calendar, Clock, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { MotionDiv } from "@/components/layouts";
 import { PageHero, Section } from "@/components/sections";
+import { Button } from "@/components/ui/button";
 import { StateDisplay } from "@/components/ui/state-display";
 import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
 import { useDebounce } from "@/hooks/use-debounce";
+import { cn } from "@/lib/utils";
+import { PaginationControls } from "@/shared";
 import { useGrabYourSuperpowers } from "../../hooks/events.hooks";
 import type { GrabYourSuperpowersSession, WeeklyTwitchPagination } from "../../types/events.types";
 import { formatDate, formatTime } from "../../utils/events.utils";
 import {
+  BackToEvents,
   GenericEventCard,
   GenericEventCardSkeletonGrid,
-  Pagination,
+  RetryButton,
   SearchAndFilter,
   TabButton,
 } from "../common";
 
 type ViewType = "upcoming" | "previous";
+
+const PER_PAGE = 6;
+const LIST_ID = "grab-your-superpowers-sessions";
 
 const EMPTY_PAGINATION: WeeklyTwitchPagination = {
   count: 0,
@@ -41,11 +48,13 @@ export function GrabYourSuperpowersView() {
     pagination: fetchedPagination,
     error,
     isLoading,
+    retry,
   } = useGrabYourSuperpowers({
     status: view === "previous" ? "completed" : ["ongoing", "upcoming"],
+    sortBy: view === "previous" ? "-date" : "date",
     search: debouncedSearch || undefined,
     pageIndex: page,
-    perPage: 6,
+    perPage: PER_PAGE,
   });
 
   const pagination = fetchedPagination ?? EMPTY_PAGINATION;
@@ -76,6 +85,14 @@ export function GrabYourSuperpowersView() {
 
   const events = sessions.map((s, i) => toEvent(s, i));
   const hasActiveFilters = Boolean(debouncedSearch);
+
+  const emptyStateAction = error ? (
+    <RetryButton onRetry={retry} />
+  ) : view === "upcoming" && !hasActiveFilters ? (
+    <Button variant="outline" onClick={() => handleViewChange("previous")}>
+      See previous sessions
+    </Button>
+  ) : undefined;
 
   const emptyStateCopy = error
     ? {
@@ -109,6 +126,7 @@ export function GrabYourSuperpowersView() {
 
   return (
     <div className="min-h-screen">
+      <BackToEvents />
       <PageHero
         title={
           <>
@@ -119,6 +137,7 @@ export function GrabYourSuperpowersView() {
       />
 
       <Section className="pt-0 md:pt-0">
+        <h2 className="sr-only">Grab Your Superpowers sessions</h2>
         <SearchAndFilter
           search={searchInput}
           onSearchChange={handleSearchChange}
@@ -128,7 +147,12 @@ export function GrabYourSuperpowersView() {
           view={view}
         />
 
-        <Tabs value={view} onValueChange={(value) => handleViewChange(value as ViewType)}>
+        <Tabs
+          id={LIST_ID}
+          value={view}
+          onValueChange={(value) => handleViewChange(value as ViewType)}
+          className="scroll-mt-24"
+        >
           <div className="flex justify-center py-4">
             <TabsList>
               <TabButton icon={Clock} label="Upcoming" value="upcoming" />
@@ -150,7 +174,13 @@ export function GrabYourSuperpowersView() {
                 {isLoading && events.length === 0 ? (
                   <GenericEventCardSkeletonGrid />
                 ) : events.length > 0 ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  <div
+                    aria-busy={isLoading}
+                    className={cn(
+                      "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 transition-opacity",
+                      isLoading && "opacity-50",
+                    )}
+                  >
                     {events.map((event) => (
                       <GenericEventCard
                         key={event.id}
@@ -166,14 +196,17 @@ export function GrabYourSuperpowersView() {
                     title={emptyStateCopy.title}
                     description={emptyStateCopy.description}
                     size="md"
+                    action={emptyStateAction}
                   />
                 )}
 
-                <Pagination
+                <PaginationControls
                   page={page}
                   setPage={setPage}
                   total={pagination.count ?? 0}
-                  perPage={6}
+                  perPage={PER_PAGE}
+                  scrollToId={LIST_ID}
+                  itemLabel="sessions"
                 />
               </MotionDiv>
             </AnimatePresence>

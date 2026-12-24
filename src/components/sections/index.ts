@@ -1,5 +1,6 @@
 export { CtaBanner } from "./cta-banner";
 export { FeatureCard } from "./feature-card";
+export { type FilterOption, FilterPills } from "./filter-pills";
 export { IconList, type IconListItem } from "./icon-list";
 export { type ImageCard, ImageCardGrid } from "./image-card-grid";
 export { LegalPage } from "./legal-page";

@@ -4,7 +4,19 @@ import { useInView, type Variants } from "framer-motion";
 import { useRef } from "react";
 import { MotionDiv } from "@/components/layouts";
 import { Section, SectionHeading } from "@/components/sections";
-import { AnimatedCounter, manualStats, StatsLoader, useLandingStats } from "@/shared";
+import {
+  AnimatedCounter,
+  getEnablerCount,
+  getKarmaCount,
+  getLearningCircleCount,
+  getMemberCount,
+  getMentorCount,
+  getOrgStats,
+  getProofOfWorkCount,
+  manualStats,
+  StatsLoader,
+  useLandingStats,
+} from "@/shared";
 
 const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 50 },
@@ -58,36 +70,19 @@ export function Stats({ interestGroupCount }: { interestGroupCount: number }) {
           className="mt-12"
         >
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-            <StatCard start={inView} value={counts.members} label="Members" />
+            <StatCard start={inView} value={getMemberCount(counts)} label="Members" />
             <StatCard
               start={inView}
-              value={counts.learning_circle_count}
+              value={getLearningCircleCount(counts)}
               label="Learning Circles"
             />
-            {counts.org_type_counts.map((org) => (
-              <StatCard
-                start={inView}
-                key={org.org_type}
-                value={org.org_count}
-                label={
-                  org.org_type.endsWith("y")
-                    ? `${org.org_type.slice(0, -1)}ies`
-                    : `${org.org_type}s`
-                }
-              />
+            {getOrgStats(counts).map(({ value, label }) => (
+              <StatCard key={label} start={inView} value={value} label={label} />
             ))}
             <StatCard start={inView} value={manualStats.events.value} label="Events" />
             <StatCard start={inView} value={interestGroupCount} label="Interest Groups" />
-            <StatCard
-              start={inView}
-              value={counts.karma_pow_count.karma_count}
-              label="Total Karma Mined"
-            />
-            <StatCard
-              start={inView}
-              value={counts.karma_pow_count.pow_count}
-              label="Proofs of Work"
-            />
+            <StatCard start={inView} value={getKarmaCount(counts)} label="Total Karma Mined" />
+            <StatCard start={inView} value={getProofOfWorkCount(counts)} label="Proofs of Work" />
             <StatCard start={inView} value={manualStats.internships.value} label="Internships" />
             <StatCard start={inView} value={manualStats.jobs.value} label="Jobs" />
             <StatCard start={inView} value={manualStats.products.value} label="Products" />
@@ -97,14 +92,8 @@ export function Stats({ interestGroupCount }: { interestGroupCount: number }) {
               label="Worth of Gig Works"
               isString
             />
-            {counts.enablers_mentors_count.map((role) => (
-              <StatCard
-                start={inView}
-                key={role.role__title}
-                value={role.role_count}
-                label={`${role.role__title}s`}
-              />
-            ))}
+            <StatCard start={inView} value={getEnablerCount(counts)} label="Enablers" />
+            <StatCard start={inView} value={getMentorCount(counts)} label="Mentors" />
           </div>
         </MotionDiv>
       </Section>

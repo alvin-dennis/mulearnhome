@@ -20,7 +20,11 @@ export function TestimonialsView() {
       <TestimonialStats />
 
       <Section id="video-testimonials">
-        <SectionHeading title="Video Stories" className="mb-12" />
+        <SectionHeading
+          title="Video Stories"
+          description="Leaders from industry, government and academia on what µLearn means to them"
+          className="mb-12"
+        />
         <VideoSection testimonials={testimonials.video} />
       </Section>
 

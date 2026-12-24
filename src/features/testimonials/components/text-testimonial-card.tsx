@@ -1,12 +1,14 @@
 "use client";
 
-import { MessageCircle, Star, Users } from "lucide-react";
-import { useEffect, useState } from "react";
+import { MessageCircle, Users } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { FaInstagram, FaLinkedin, FaTwitter } from "react-icons/fa";
-import { MuImage } from "@/components/layouts";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { cdnUrl, fetchPublicProfileImage } from "@/shared";
+import { fetchPublicProfileImage } from "@/shared";
 import type { TextTestimonial } from "../types";
 
 interface TextTestimonialCardProps {
@@ -16,7 +18,19 @@ interface TextTestimonialCardProps {
 export function TextTestimonialCard({ testimonial }: TextTestimonialCardProps) {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const [profileImage, setProfileImage] = useState<string | null>(null);
-  const fallbackImage = cdnUrl("public/assets/team/default.webp");
+  const [isTruncated, setIsTruncated] = useState(false);
+  const quoteRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const quote = quoteRef.current;
+    if (!quote || isExpanded) return;
+
+    const observer = new ResizeObserver(() =>
+      setIsTruncated(quote.scrollHeight > quote.clientHeight + 1),
+    );
+    observer.observe(quote);
+    return () => observer.disconnect();
+  }, [isExpanded]);
 
   useEffect(() => {
     if (testimonial.muid) {
@@ -57,7 +71,7 @@ export function TextTestimonialCard({ testimonial }: TextTestimonialCardProps) {
   const getSocialIcon = (socialProof?: string) => {
     if (!socialProof) return <MessageCircle className="w-4 h-4" />;
     if (socialProof.includes("LinkedIn")) return <FaLinkedin className="w-4 h-4" />;
-    if (socialProof.includes("Instgram")) return <FaInstagram className="w-4 h-4" />;
+    if (socialProof.includes("Instagram")) return <FaInstagram className="w-4 h-4" />;
     if (socialProof.includes("Twitter")) return <FaTwitter className="w-4 h-4" />;
     if (socialProof.includes("Community")) return <Users className="w-4 h-4" />;
     return <MessageCircle className="w-4 h-4" />;
@@ -92,46 +106,23 @@ export function TextTestimonialCard({ testimonial }: TextTestimonialCardProps) {
     }
   };
 
-  const StarRating = ({ rating }: { rating: number }) => (
-    <div className="flex items-center gap-0.5">
-      {[...Array(5)].map((_, i) => (
-        <Star
-          key={i}
-          className={cn(
-            "w-3.5 h-3.5",
-            i < rating
-              ? "fill-chart-5 text-chart-5"
-              : "fill-muted-foreground text-muted-foreground",
-          )}
-        />
-      ))}
-    </div>
-  );
-
   return (
-    <div
-      className={cn(
-        "flex flex-col rounded-[2rem] p-8 transition-all duration-300 h-full",
-        styles.bg,
-      )}
-    >
+    <Card className={cn("flex h-full flex-col rounded-[2rem] border-0 p-8 shadow-none", styles.bg)}>
       <div className="flex-none mb-6">
-        <div className="flex items-center justify-between mb-4">
-          <div
-            className={cn(
-              "text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest",
-              getTypeColor(testimonial.type),
-            )}
+        <div className="flex items-center justify-between">
+          <Badge
+            variant="secondary"
+            className={cn("rounded-full px-3 py-1 font-bold", getTypeColor(testimonial.type))}
           >
             {getTypeLabel(testimonial.type)}
-          </div>
+          </Badge>
           <div className="text-muted-foreground">{getSocialIcon(testimonial.socialProof)}</div>
         </div>
-        <StarRating rating={testimonial.rating} />
       </div>
 
       <div className="flex-grow">
         <p
+          ref={quoteRef}
           className={cn(
             "text-foreground/80 leading-relaxed font-medium italic transition-all duration-300",
             !isExpanded && "line-clamp-3",
@@ -139,9 +130,10 @@ export function TextTestimonialCard({ testimonial }: TextTestimonialCardProps) {
         >
           &quot;{testimonial.quote}&quot;
         </p>
-        {testimonial.quote.length > 100 && (
+        {(isTruncated || isExpanded) && (
           <Button
             variant={"link"}
+            aria-expanded={isExpanded}
             onClick={() => setIsExpanded(!isExpanded)}
             className="text-brand-blue font-bold text-xs mt-2 p-0 h-auto"
           >
@@ -151,25 +143,22 @@ export function TextTestimonialCard({ testimonial }: TextTestimonialCardProps) {
       </div>
 
       <div className="flex-none mt-8 flex items-center gap-4">
-        <div className="w-12 h-12 rounded-full overflow-hidden bg-brand-blue/10 flex items-center justify-center">
-          {profileImage || testimonial.profileImage ? (
-            <MuImage
-              src={profileImage ?? testimonial.profileImage ?? fallbackImage}
-              alt={testimonial.name}
-              width={48}
-              height={48}
-              className="w-full h-full object-cover"
-              unoptimized
-            />
-          ) : (
-            <div className="text-brand-blue font-bold text-lg">
-              {testimonial.name
-                .split(" ")
-                .map((n) => n[0])
-                .join("")}
-            </div>
-          )}
-        </div>
+        <Avatar className="size-12">
+          <AvatarImage
+            src={profileImage || testimonial.profileImage || undefined}
+            alt=""
+            className="object-cover"
+          />
+          <AvatarFallback
+            aria-hidden="true"
+            className="bg-brand-blue/10 text-lg font-bold text-brand-blue"
+          >
+            {testimonial.name
+              .split(" ")
+              .map((n) => n[0])
+              .join("")}
+          </AvatarFallback>
+        </Avatar>
         <div>
           <h4 className="font-bold text-foreground text-sm">{testimonial.name}</h4>
           <p className="text-xs text-muted-foreground font-medium">
@@ -178,6 +167,6 @@ export function TextTestimonialCard({ testimonial }: TextTestimonialCardProps) {
           </p>
         </div>
       </div>
-    </div>
+    </Card>
   );
 }

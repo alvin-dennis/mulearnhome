@@ -1,4 +1,5 @@
 import { ArrowUpRight, Calendar, Globe, MapPin, Radio, School } from "lucide-react";
+import Link from "next/link";
 import { MotionDiv, MuImage } from "@/components/layouts";
 import { Badge } from "@/components/ui/badge";
 import type { Event } from "@/features/events";
@@ -37,25 +38,26 @@ function categorySlug(label: string) {
 }
 
 export function EventCard({ event }: Props) {
+  const href = event.link ?? "/events";
+  const isInternal = href.startsWith("/");
+
   return (
     <MotionDiv
       whileHover={{ y: -8 }}
       transition={{ duration: 0.3, ease: [0.25, 0.8, 0.25, 1] }}
-      className="w-full sm:w-[380px] h-[460px]"
+      className="w-full h-[460px]"
     >
-      <a
-        href={event.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={event.title}
+      <Link
+        href={href}
+        {...(isInternal ? {} : { target: "_blank", rel: "noopener noreferrer", prefetch: false })}
         className="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 w-full h-full flex flex-col cursor-pointer select-none"
       >
         <div className="relative w-full h-full overflow-hidden">
           <MuImage
             src={event.image || "/assets/events/fallback.webp"}
-            alt={event.title}
+            alt=""
             fill
-            sizes="(min-width: 640px) 380px, 100vw"
+            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
             className="object-cover group-hover:scale-105 transition-transform duration-500"
           />
 
@@ -124,7 +126,7 @@ export function EventCard({ event }: Props) {
             </div>
           </div>
         </div>
-      </a>
+      </Link>
     </MotionDiv>
   );
 }

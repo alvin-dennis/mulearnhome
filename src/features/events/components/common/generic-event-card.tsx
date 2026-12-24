@@ -18,7 +18,7 @@ import { Button } from "@/components/ui/button";
 
 interface GenericEventCardProps {
   event: {
-    id: number;
+    id: number | string;
     title?: string;
     topic?: string;
     performer?: string;
@@ -37,7 +37,6 @@ interface GenericEventCardProps {
   };
   variant?: "episode" | "office-hour" | "open-mic" | "superpower";
   icon?: LucideIcon;
-  igLabels?: Record<string, string>;
   actionButton?: {
     label: string;
     onClick?: () => void;
@@ -77,6 +76,13 @@ export const IG_LABELS: Record<string, string> = {
   cloud: "Cloud",
 };
 
+export function getIgLabel(ig: string): string {
+  return IG_LABELS[ig.trim().toLowerCase().replace(/\s+/g, "-")] || ig;
+}
+
+const RECORDING_HOSTS =
+  /^https?:\/\/([\w-]+\.)*(youtube\.com|youtu\.be|vimeo\.com|drive\.google\.com|spotify\.com)\//i;
+
 function useReadMore(initialText: string, maxLength: number = 100) {
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -96,7 +102,6 @@ export function GenericEventCard({
   event,
   variant = "episode",
   icon: IconComponent = Radio,
-  igLabels = IG_LABELS,
 }: GenericEventCardProps) {
   const { displayText, isExpanded, shouldTruncate, toggleExpand } = useReadMore(
     event.description || "",
@@ -109,6 +114,9 @@ export function GenericEventCard({
       ? event.link
       : `https://${event.link}`
     : undefined;
+
+  const isPast = !event.isUpcoming && !event.isLive;
+  const showAction = !!eventLink && (!isPast || RECORDING_HOSTS.test(eventLink));
 
   return (
     <MotionDiv
@@ -174,7 +182,7 @@ export function GenericEventCard({
               )}
               {event.interestGroups?.map((ig: string) => (
                 <Badge key={ig} variant="outline" className="text-brand-blue bg-brand-blue/10">
-                  {igLabels[ig] || ig}
+                  {getIgLabel(ig)}
                 </Badge>
               ))}
               {event.tags?.map((tag: string) => (
@@ -215,8 +223,7 @@ export function GenericEventCard({
             </p>
           )}
 
-          {/* Description for open-mic variant */}
-          {event.description && variant === "open-mic" && (
+          {event.description && (variant === "open-mic" || variant === "office-hour") && (
             <div>
               <p className="text-muted-foreground text-sm leading-relaxed">{displayText}</p>
               {shouldTruncate && (
@@ -235,17 +242,17 @@ export function GenericEventCard({
         {/* Footer */}
         <div
           className={`flex ${
-            eventLink && (event.isUpcoming || event.isLive) ? "justify-between" : "justify-start"
-          } items-center mt-4 pt-4 border-t border-border`}
+            showAction ? "justify-between" : "justify-start"
+          } items-center gap-2 mt-4 pt-4 border-t border-border`}
         >
           <span className="text-xs font-bold text-muted-foreground/80 flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5 text-brand-blue" />
             {event.date} {event.time ? `• ${event.time}` : ""}
           </span>
-          {eventLink && (event.isUpcoming || event.isLive) && (
+          {showAction && (
             <Button variant="default" className="gap-1 px-4 py-2 text-sm rounded-full" asChild>
               <a href={eventLink} target="_blank" rel="noopener noreferrer">
-                Join <ExternalLink className="w-3.5 h-3.5" />
+                {isPast ? "Watch recording" : "Join"} <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </Button>
           )}

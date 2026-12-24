@@ -1,6 +1,5 @@
 import { MotionA, MuImage } from "@/components/layouts";
 import { Card, CardContent } from "@/components/ui/card";
-import { cdnUrl } from "@/shared";
 import type { CompanyPartnerCard } from "../types";
 
 interface CompanyCardProps {
@@ -21,12 +20,12 @@ export function CompanyCard({ company, index }: CompanyCardProps) {
       whileHover={{ scale: 1.05 }}
       className="group rounded-lg transition-shadow duration-300 hover:shadow-xl hover:shadow-brand-blue/20"
     >
-      <Card className="flex items-center justify-between hover:border-brand-blue rounded-lg p-3 sm:p-4 bg-background">
+      <Card className="h-full hover:border-brand-blue rounded-lg p-3 sm:p-4 bg-background">
         <CardContent className="p-0">
           <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
             <div className="relative w-12 h-12 sm:w-16 sm:h-16 flex-shrink-0 rounded-md overflow-hidden">
               <MuImage
-                src={cdnUrl(company.logo)}
+                src={company.logo}
                 alt={`${company.name} logo`}
                 fill
                 className="object-contain p-2"
@@ -37,6 +36,9 @@ export function CompanyCard({ company, index }: CompanyCardProps) {
               {company.name}
             </p>
           </div>
+          {company.description && (
+            <p className="mt-3 text-sm text-muted-foreground">{company.description}</p>
+          )}
         </CardContent>
       </Card>
     </MotionA>

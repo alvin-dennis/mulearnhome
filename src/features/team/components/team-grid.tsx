@@ -2,12 +2,16 @@ import { SectionHeading } from "@/components/sections";
 import type { TeamMember, Teams } from "../types";
 import { TeamCard } from "./team-card";
 
-function MemberGrid({ group, members }: { group: string; members: TeamMember[] }) {
+export function groupId(type: string) {
+  return type.toLowerCase().replace(/\s+/g, "-");
+}
+
+export function MemberGrid({ group, members }: { group: string; members: TeamMember[] }) {
   return (
     <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center">
-      {members.map((member, index) => (
+      {members.map((member) => (
         <TeamCard
-          key={member.muid || `${group}-${member.name}-${index}`}
+          key={[group, member.name, member.muid, member.team, member.lead, member.image].join("|")}
           name={member.name}
           muid={member.muid}
           image={member.image}
@@ -22,11 +26,9 @@ function MemberGrid({ group, members }: { group: string; members: TeamMember[] }
   );
 }
 
-/** Pure server-side render helper — never imported into a "use client" file, so
- * team.data.ts's array never crosses the client boundary. */
-export function renderTeamGrid(teams: Teams[]) {
+export function TeamGrid({ teams }: { teams: Teams[] }) {
   return teams.map((team) => (
-    <div key={team.type} className="mb-24 w-full">
+    <div key={team.type} id={groupId(team.type)} className="mb-24 w-full">
       <SectionHeading
         title={<span className="text-brand-blue">{team.type}</span>}
         description={team.description}

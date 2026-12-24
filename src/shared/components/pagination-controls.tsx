@@ -1,15 +1,23 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-interface PaginationProps {
+interface PaginationControlsProps {
   page: number;
   setPage: (n: number) => void;
   total: number;
   perPage: number;
   scrollToId?: string;
+  itemLabel?: string;
 }
 
-export function Pagination({ page, setPage, total, perPage, scrollToId }: PaginationProps) {
+export function PaginationControls({
+  page,
+  setPage,
+  total,
+  perPage,
+  scrollToId,
+  itemLabel = "events",
+}: PaginationControlsProps) {
   const totalPages = Math.ceil(total / perPage);
   const startIndex = (page - 1) * perPage;
   const endIndex = Math.min(startIndex + perPage, total);
@@ -100,8 +108,8 @@ export function Pagination({ page, setPage, total, perPage, scrollToId }: Pagina
           <ChevronRight className="w-5 h-5" />
         </Button>
       </div>
-      <p className="mt-4 text-center text-sm text-muted-foreground">
-        Showing {startIndex + 1}-{endIndex} of {total} events
+      <p className="mt-4 text-center text-sm text-muted-foreground" aria-live="polite">
+        Showing {startIndex + 1}-{endIndex} of {total} {itemLabel}
       </p>
     </div>
   );

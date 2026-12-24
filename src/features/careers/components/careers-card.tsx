@@ -29,7 +29,11 @@ export const CareersCard = ({
 
   return (
     <Card className="w-80 rounded-2xl border border-brand-blue bg-background p-6 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col items-start gap-4">
-      {organization && <h4 className="text-left text-lg font-semibold">{organization}</h4>}
+      {organization && (
+        <p className="text-left text-lg font-semibold font-(family-name:--font-display)">
+          {organization}
+        </p>
+      )}
       {role && <h2 className="text-left text-2xl font-bold text-brand-blue">{role}</h2>}
       {title && <p className="text-left text-base text-foreground">{title}</p>}
 

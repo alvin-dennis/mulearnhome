@@ -5,22 +5,29 @@ import { Calendar, Clock, Mic } from "lucide-react";
 import { useState } from "react";
 import { MotionDiv } from "@/components/layouts";
 import { PageHero, Section } from "@/components/sections";
+import { Button } from "@/components/ui/button";
 import { StateDisplay } from "@/components/ui/state-display";
 import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
 import { useDebounce } from "@/hooks/use-debounce";
+import { cn } from "@/lib/utils";
+import { PaginationControls } from "@/shared";
 import { useOfficeHours } from "../../hooks/events.hooks";
 import type { OfficeHoursSession, WeeklyTwitchPagination } from "../../types/events.types";
 import { formatDate, formatTime } from "../../utils/events.utils";
 import {
+  BackToEvents,
   GenericEventCard,
   GenericEventCardSkeletonGrid,
-  IG_LABELS,
-  Pagination,
+  getIgLabel,
+  RetryButton,
   SearchAndFilter,
   TabButton,
 } from "../common";
 
 type ViewType = "upcoming" | "previous";
+
+const PER_PAGE = 6;
+const LIST_ID = "office-hour-sessions";
 
 const EMPTY_PAGINATION: WeeklyTwitchPagination = {
   count: 0,
@@ -43,11 +50,13 @@ export function OfficeHoursView() {
     pagination: fetchedPagination,
     error,
     isLoading,
+    retry,
   } = useOfficeHours({
     status: view === "previous" ? "completed" : ["ongoing", "upcoming"],
+    sortBy: view === "previous" ? "-date" : "date",
     search: debouncedSearch || undefined,
     pageIndex: page,
-    perPage: 6,
+    perPage: PER_PAGE,
   });
 
   const pagination = fetchedPagination ?? EMPTY_PAGINATION;
@@ -69,39 +78,41 @@ export function OfficeHoursView() {
     );
 
   const allTags = Array.from(
-    new Set(
-      sessions.flatMap((s) =>
-        (s.interest_groups ?? []).map((ig) => IG_LABELS[ig.toLowerCase()] || ig),
-      ),
-    ),
+    new Set(sessions.flatMap((s) => (s.interest_groups ?? []).map(getIgLabel))),
   ).sort();
 
   const filteredSessions =
     selectedTags.length === 0
       ? sessions
       : sessions.filter((s) =>
-          (s.interest_groups ?? []).some((ig) =>
-            selectedTags.includes(IG_LABELS[ig.toLowerCase()] || ig),
-          ),
+          (s.interest_groups ?? []).some((ig) => selectedTags.includes(getIgLabel(ig))),
         );
 
-  const toEvent = (session: OfficeHoursSession, index: number) => ({
-    id: index + 1,
+  const toEvent = (session: OfficeHoursSession) => ({
+    id: session.id,
     title: session.title,
     performer: session.performer || "",
     designation: session.designation || "",
     description: session.description || "",
     date: formatDate(session.date),
     time: formatTime(session.time),
-    interestGroups: (session.interest_groups ?? []).map((ig) => ig.toLowerCase()),
+    interestGroups: session.interest_groups ?? [],
     isUpcoming: session.status === "upcoming",
     isLive: session.status === "ongoing",
     link: session.link || undefined,
     thumbnail: session.poster_thumbnail || undefined,
   });
 
-  const events = filteredSessions.map((s, i) => toEvent(s, i));
+  const events = filteredSessions.map(toEvent);
   const hasActiveFilters = Boolean(debouncedSearch) || selectedTags.length > 0;
+
+  const emptyStateAction = error ? (
+    <RetryButton onRetry={retry} />
+  ) : view === "upcoming" && !hasActiveFilters ? (
+    <Button variant="outline" onClick={() => handleViewChange("previous")}>
+      See previous sessions
+    </Button>
+  ) : undefined;
 
   const emptyStateCopy = error
     ? {
@@ -135,6 +146,7 @@ export function OfficeHoursView() {
 
   return (
     <div className="min-h-screen">
+      <BackToEvents />
       <PageHero
         title={
           <>
@@ -145,6 +157,7 @@ export function OfficeHoursView() {
       />
 
       <Section className="pt-0 md:pt-0">
+        <h2 className="sr-only">Office Hour sessions</h2>
         <SearchAndFilter
           search={searchInput}
           onSearchChange={handleSearchChange}
@@ -152,9 +165,19 @@ export function OfficeHoursView() {
           onTagToggle={toggleTag}
           allTags={allTags}
           view={view}
+          filterNote={
+            (pagination.count ?? 0) > PER_PAGE
+              ? "Filtering this page only. Use the page buttons to check the others."
+              : undefined
+          }
         />
 
-        <Tabs value={view} onValueChange={(value) => handleViewChange(value as ViewType)}>
+        <Tabs
+          id={LIST_ID}
+          value={view}
+          onValueChange={(value) => handleViewChange(value as ViewType)}
+          className="scroll-mt-24"
+        >
           <div className="flex justify-center py-4">
             <TabsList>
               <TabButton icon={Clock} label="Upcoming" value="upcoming" />
@@ -176,7 +199,13 @@ export function OfficeHoursView() {
                 {isLoading && events.length === 0 ? (
                   <GenericEventCardSkeletonGrid />
                 ) : events.length > 0 ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  <div
+                    aria-busy={isLoading}
+                    className={cn(
+                      "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 transition-opacity",
+                      isLoading && "opacity-50",
+                    )}
+                  >
                     {events.map((event) => (
                       <GenericEventCard
                         key={event.id}
@@ -192,17 +221,18 @@ export function OfficeHoursView() {
                     title={emptyStateCopy.title}
                     description={emptyStateCopy.description}
                     size="md"
+                    action={emptyStateAction}
                   />
                 )}
 
-                {selectedTags.length === 0 && (
-                  <Pagination
-                    page={page}
-                    setPage={setPage}
-                    total={pagination.count ?? 0}
-                    perPage={6}
-                  />
-                )}
+                <PaginationControls
+                  page={page}
+                  setPage={setPage}
+                  total={pagination.count ?? 0}
+                  perPage={PER_PAGE}
+                  scrollToId={LIST_ID}
+                  itemLabel="sessions"
+                />
               </MotionDiv>
             </AnimatePresence>
           </TabsContent>

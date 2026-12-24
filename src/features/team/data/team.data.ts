@@ -1,11 +1,16 @@
+const boardDescription =
+  "The Board of Directors sets the direction for µLearn and guides the community as it grows.";
+
+const internsDescription =
+  "µLearn interns are students who work alongside the core team, support their peers and help the community thrive.";
+
 export const team = [
   {
     year: "2026",
     teams: [
       {
         type: "Board of Directors",
-        description:
-          "The Executive Members are those who serve as the community's skeleton and propel it forward from the rear.",
+        description: boardDescription,
         members: [
           {
             id: 1,
@@ -138,7 +143,7 @@ export const team = [
             muid: "muhammedziyanummalil@mulearn",
             linkedin: "https://linkedin.com/in/mziyan/",
             x: "",
-            github: "https://github.com/venommz7",
+            github: "https://github.com/muhammed-ziyan-ummalil",
             team: "Fellow - IG Strategist",
             lead: "",
           },
@@ -186,8 +191,7 @@ export const team = [
       },
       {
         type: "µLearn Interns Q1",
-        description:
-          "The Pillars of µLearn are the ones who support the µLearn Community. They are a group of students who assist the peers with their work and help the community thrive.",
+        description: internsDescription,
         members: [
           {
             name: "Parvathy V Nair",
@@ -426,7 +430,7 @@ export const team = [
             linkedin: "https://in.linkedin.com/in/malavika-pangavoor-b3b45a1b6",
             x: "",
             github: "",
-            team: "Content Writers",
+            team: "Content Writer",
             lead: "",
           },
           {
@@ -873,8 +877,7 @@ export const team = [
       },
       {
         type: "µLearn Interns Q2",
-        description:
-          "The Pillars of µLearn are the ones who support the µLearn Community. They are a group of students who assist the peers with their work and help the community thrive.",
+        description: internsDescription,
         members: [
           {
             name: "Ahla Ashraf",
@@ -963,7 +966,7 @@ export const team = [
             linkedin: "https://www.linkedin.com/in/afsana-shaji-58b213377",
             x: "",
             github: "https://github.com/afsanashaji828-collab",
-            team: "Content Writers",
+            team: "Content Writer",
             lead: "",
           },
           {
@@ -1104,7 +1107,7 @@ export const team = [
             muid: "muhammedziyanummalil@mulearn",
             linkedin: "https://linkedin.com/in/mziyan/",
             x: "",
-            github: "https://github.com/venommz7",
+            github: "https://github.com/muhammed-ziyan-ummalil",
             team: "IG Strategist",
             lead: "",
           },
@@ -1253,8 +1256,7 @@ export const team = [
       },
       {
         type: "µLearn Interns Q2",
-        description:
-          "The Pillars of µLearn are the ones who support the µLearn Community. They are a group of students who assist the peers with their work and help the community thrive.",
+        description: internsDescription,
         members: [
           {
             name: "Sadiya Suneer",
@@ -1379,8 +1381,7 @@ export const team = [
       },
       {
         type: "µLearn Interns Q1",
-        description:
-          "The Pillars of µLearn are the ones who support the µLearn Community. They are a group of students who assist the peers with their work and help the community thrive.",
+        description: internsDescription,
         members: [
           {
             name: "Niranj R",
@@ -1429,7 +1430,7 @@ export const team = [
             linkedin: "https://linkedin.com/in/manupriya-dhanush-vayalambron",
             x: " https://x.com/manupriya_d_v",
             github: "https://github.com/Manupriya-Vayalambron/",
-            team: "Content Writers",
+            team: "Content Writer",
             lead: "",
           },
           {
@@ -1439,7 +1440,7 @@ export const team = [
             linkedin: "",
             x: "",
             github: "https://github.com/maryammohamedyahya",
-            team: "Content Writers",
+            team: "Content Writer",
             lead: "",
           },
           {
@@ -1648,8 +1649,7 @@ export const team = [
       },
       {
         type: "µLearn Interns Q1",
-        description:
-          "The Pillars of µLearn are the ones who support the µLearn Community. They are a group of students who assist the peers with their work and help the community thrive.",
+        description: internsDescription,
         members: [
           {
             name: "Chethas L Pramod",
@@ -1758,7 +1758,7 @@ export const team = [
             linkedin: "https://linkedin.com/in/maryam-mohamed-yahya-568810294/",
             x: "",
             github: "https://github.com/MaryamMohamedYahya",
-            team: "Content Writers",
+            team: "Content Writer",
             lead: "",
           },
           {
@@ -1768,7 +1768,7 @@ export const team = [
             linkedin: "https://linkedin.com/in/manupriya-dhanush-vayalambron",
             x: "",
             github: "https://github.com/Manupriya-Vayalambron",
-            team: "Content Writers",
+            team: "Content Writer",
             lead: "",
           },
           {
@@ -1778,7 +1778,7 @@ export const team = [
             linkedin: "https://linkedin.com/in/tanmaya-remeyn-627370291/",
             x: "",
             github: "",
-            team: "Content Writers",
+            team: "Content Writer",
             lead: "",
           },
           {
@@ -1798,7 +1798,7 @@ export const team = [
             linkedin: "https://linkedin.com/in/shinana-uzhunnan-86837a250/",
             x: "",
             github: "https://github.com/Shinanauzhunnan",
-            team: "Content Writers",
+            team: "Content Writer",
             lead: "",
           },
           {
@@ -1808,7 +1808,7 @@ export const team = [
             linkedin: "https://linkedin.com/in/smrithi-t-s-300141292",
             x: "https://x.com/Smrithi_TS",
             github: "https://github.com/SmrithiIsTired",
-            team: "Content Writers",
+            team: "Content Writer",
             lead: "",
           },
           {
@@ -1848,7 +1848,7 @@ export const team = [
             linkedin: "https://linkedin.com/in/nayanika-b-gitanjali-041b992b3",
             x: "",
             github: "",
-            team: "Content Writers",
+            team: "Content Writer",
             lead: "",
           },
           {
@@ -1918,7 +1918,7 @@ export const team = [
             linkedin: "https://linkedin.com/in/nandhana-kp-662312251",
             x: "",
             github: "",
-            team: "Content Writers",
+            team: "Content Writer",
             lead: "",
           },
           {
@@ -2088,7 +2088,7 @@ export const team = [
             linkedin: "https://linkedin.com/in/arjuntk005",
             x: "",
             github: "https://github.com/Arjun941",
-            team: "Content Writers ",
+            team: "Content Writer ",
             lead: "",
           },
           {
@@ -2127,7 +2127,7 @@ export const team = [
             muid: "muhammedziyanummalil@mulearn",
             linkedin: "https://linkedin.com/in/mziyan/",
             x: "",
-            github: "https://github.com/venommz7",
+            github: "https://github.com/muhammed-ziyan-ummalil",
             team: "Operation Manager",
             lead: "",
           },
@@ -2448,7 +2448,7 @@ export const team = [
             linkedin: "https://linkedin.com/in/tomson-j-785063279",
             x: "",
             github: "",
-            team: "Digital Marketing,Social Media Marketer,Content Writers",
+            team: "Digital Marketing,Social Media Marketer,Content Writer",
             lead: "",
           },
           {
@@ -2751,8 +2751,7 @@ export const team = [
     teams: [
       {
         type: "Board of Directors",
-        description:
-          "The Executive Members are those who serve as the community's skeleton and propel it forward from the rear.",
+        description: boardDescription,
         members: [
           {
             id: 1,
@@ -4172,8 +4171,7 @@ export const team = [
     teams: [
       {
         type: "Board of Directors",
-        description:
-          "The Executive Members are those who serve as the community's skeleton and propel it forward from the rear.",
+        description: boardDescription,
         members: [
           {
             id: 1,

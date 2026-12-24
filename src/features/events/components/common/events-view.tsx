@@ -3,15 +3,15 @@
 import { CalendarClock, Radio, Repeat, Star } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PageHero, Section } from "@/components/sections";
+import { PaginationControls } from "@/shared";
 import { events } from "../../data/events.data";
 import { useFeaturedEvents, usePublicEvents } from "../../hooks/events.hooks";
 import type { Event } from "../../types/events.types";
 import { safeMapEvents, withNextSessionDate } from "../../utils/events.utils";
 import { type EventCategory, EventCategoryTabs } from "./event-category-tabs";
-import { EventsSkeleton } from "./events-skeleton";
-import { Pagination } from "./pagination";
 
 const PER_PAGE = 9;
+const LIST_ID = "events-list";
 
 export function EventsView() {
   return (
@@ -43,6 +43,7 @@ function EventsList() {
     pagination: featuredPagination,
     error: featuredError,
     isLoading: featuredLoading,
+    retry: retryFeatured,
   } = useFeaturedEvents({ pageIndex: featuredPage, perPage: PER_PAGE });
 
   const {
@@ -50,6 +51,7 @@ function EventsList() {
     pagination: ongoingPagination,
     error: ongoingError,
     isLoading: ongoingLoading,
+    retry: retryOngoing,
   } = usePublicEvents({ status: "ongoing", pageIndex: ongoingPage, perPage: PER_PAGE });
 
   const {
@@ -57,6 +59,7 @@ function EventsList() {
     pagination: upcomingPagination,
     error: upcomingError,
     isLoading: upcomingLoading,
+    retry: retryUpcoming,
   } = usePublicEvents({ status: "upcoming", pageIndex: upcomingPage, perPage: PER_PAGE });
 
   const [weeklyWithDates, setWeeklyWithDates] = useState<Event[]>(recurringEvents.weekly);
@@ -72,14 +75,6 @@ function EventsList() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  if (
-    (featuredLoading && featuredRaw.length === 0) ||
-    (ongoingLoading && ongoingRaw.length === 0) ||
-    (upcomingLoading && upcomingRaw.length === 0)
-  ) {
-    return <EventsSkeleton />;
-  }
-
   const featuredEvents = featuredError ? null : safeMapEvents(featuredRaw, "featured");
   const ongoingEvents = ongoingError ? null : safeMapEvents(ongoingRaw, "ongoing");
   const upcomingEvents = upcomingError ? null : safeMapEvents(upcomingRaw, "upcoming");
@@ -91,14 +86,17 @@ function EventsList() {
       title: "Featured Events",
       icon: <Star className="h-4 w-4" />,
       events: featuredEvents,
+      isLoading: featuredLoading,
+      onRetry: retryFeatured,
       emptyTitle: "No featured events right now",
       emptyDescription: "Check back soon — standout events get featured here.",
       footer: (
-        <Pagination
+        <PaginationControls
           page={featuredPage}
           setPage={setFeaturedPage}
           total={featuredPagination?.count ?? 0}
           perPage={PER_PAGE}
+          scrollToId={LIST_ID}
         />
       ),
     },
@@ -108,15 +106,18 @@ function EventsList() {
       title: "Ongoing Events",
       icon: <Radio className="h-4 w-4" />,
       events: ongoingEvents,
+      isLoading: ongoingLoading,
+      onRetry: retryOngoing,
       emptyTitle: "Nothing's live right now",
       emptyDescription:
         "μLearn's stage is quiet at the moment. Check back soon to catch something happening live.",
       footer: (
-        <Pagination
+        <PaginationControls
           page={ongoingPage}
           setPage={setOngoingPage}
           total={ongoingPagination?.count ?? 0}
           perPage={PER_PAGE}
+          scrollToId={LIST_ID}
         />
       ),
     },
@@ -126,15 +127,18 @@ function EventsList() {
       title: "Upcoming Events",
       icon: <CalendarClock className="h-4 w-4" />,
       events: upcomingEvents,
+      isLoading: upcomingLoading,
+      onRetry: retryUpcoming,
       emptyTitle: "No upcoming events yet",
       emptyDescription:
         "Nothing's on the calendar just yet. New events get added often, so check back soon.",
       footer: (
-        <Pagination
+        <PaginationControls
           page={upcomingPage}
           setPage={setUpcomingPage}
           total={upcomingPagination?.count ?? 0}
           perPage={PER_PAGE}
+          scrollToId={LIST_ID}
         />
       ),
     },
@@ -150,5 +154,5 @@ function EventsList() {
     },
   ];
 
-  return <EventCategoryTabs categories={categories} />;
+  return <EventCategoryTabs id={LIST_ID} categories={categories} fallbackId="weekly" />;
 }

@@ -1,7 +1,13 @@
 "use client";
 
 import { Section, SectionHeading, StatPanel, StatTile } from "@/components/sections";
-import { manualStats, StatsLoader, useLandingStats } from "@/shared";
+import {
+  getMemberCount,
+  getProofOfWorkCount,
+  manualStats,
+  StatsLoader,
+  useLandingStats,
+} from "@/shared";
 
 export const LearnersStatus = ({ interestGroupCount }: { interestGroupCount: number }) => {
   const { counts, hasError } = useLandingStats();
@@ -20,9 +26,9 @@ export const LearnersStatus = ({ interestGroupCount }: { interestGroupCount: num
       <StatPanel className="mt-12">
         {counts ? (
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <StatTile value={counts.members} label="Members" />
+            <StatTile value={getMemberCount(counts)} label="Members" />
             <StatTile value={interestGroupCount} label="Interest Groups" />
-            <StatTile value={counts.karma_pow_count.pow_count} label="Proofs of Work" />
+            <StatTile value={getProofOfWorkCount(counts)} label="Proofs of Work" />
             <StatTile value={manualStats.verifiedProjects.value} label="Verified Projects" />
           </div>
         ) : (

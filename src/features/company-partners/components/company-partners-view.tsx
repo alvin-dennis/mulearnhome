@@ -1,4 +1,6 @@
-import { PageHero, Section, SectionHeading } from "@/components/sections";
+import Link from "next/link";
+import { CtaBanner, PageHero, Section, SectionHeading } from "@/components/sections";
+import { Button } from "@/components/ui/button";
 import { cdnUrl } from "@/shared";
 import { CompanyPartner } from "../data/company-partners.data";
 import { CompanyCard } from "./company-card";
@@ -12,7 +14,12 @@ export function CompanyPartnersView() {
             <span className="text-brand-blue">µLearn Partnered</span> Companies
           </>
         }
-        description="There are multiple opportunities around you right now. All you have to do is look out for the best one that suits you as well as your passion and skills."
+        description="Meet the companies that work with µLearn to give learners mentorship, resources and real opportunities."
+        actions={
+          <Button asChild size="lg">
+            <Link href="/be-a-part/company">Become a Partner</Link>
+          </Button>
+        }
         image={{
           src: cdnUrl("/src/modules/Public/CompanyPartners/assets/Connecting teams.gif"),
           alt: "Connecting teams",
@@ -27,10 +34,10 @@ export function CompanyPartnersView() {
         <SectionHeading
           title={
             <>
-              Company <span className="text-brand-blue">Onboardings</span>
+              Our Company <span className="text-brand-blue">Partners</span>
             </>
           }
-          description="µLearn has partnered with multiple Companies to provide the student the best Resources and Opportunities possible"
+          description="Some of the companies that have partnered with µLearn to support our learners."
         />
 
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
@@ -39,6 +46,12 @@ export function CompanyPartnersView() {
           ))}
         </div>
       </Section>
+
+      <CtaBanner
+        title="Become a company partner"
+        description="Work with µLearn to meet, mentor and hire industry-ready learners."
+        action={{ label: "Become a Partner", href: "/be-a-part/company" }}
+      />
     </div>
   );
 }

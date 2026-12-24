@@ -18,10 +18,10 @@ export function GalleryGrid({ events }: GalleryGridProps) {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, delay: i * 0.1 }}
+          transition={{ duration: 0.5, delay: Math.min(i, 4) * 0.05 }}
           className="h-full"
         >
-          <GalleryEventCard event={event} variant="grid" />
+          <GalleryEventCard event={event} />
         </MotionDiv>
       ))}
     </div>

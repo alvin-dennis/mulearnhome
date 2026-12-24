@@ -9,9 +9,17 @@ interface FeatureCardProps {
   meta?: string;
   /** Position in its grid, used to stagger the entrance animation. */
   index?: number;
+  as?: "h2" | "h3";
 }
 
-export function FeatureCard({ icon: Icon, title, description, meta, index = 0 }: FeatureCardProps) {
+export function FeatureCard({
+  icon: Icon,
+  title,
+  description,
+  meta,
+  index = 0,
+  as: Heading = "h3",
+}: FeatureCardProps) {
   return (
     <MotionDiv
       initial={{ opacity: 0, y: 32 }}
@@ -28,7 +36,9 @@ export function FeatureCard({ icon: Icon, title, description, meta, index = 0 }:
               {meta}
             </p>
           )}
-          <h3 className="text-xl md:text-2xl font-bold leading-tight text-brand-blue">{title}</h3>
+          <Heading className="text-xl md:text-2xl font-bold leading-tight text-brand-blue">
+            {title}
+          </Heading>
         </div>
         {description && <p className="text-muted-foreground">{description}</p>}
       </article>

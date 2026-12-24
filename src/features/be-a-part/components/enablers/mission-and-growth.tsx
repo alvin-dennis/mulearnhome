@@ -6,7 +6,14 @@ import { MuImage } from "@/components/layouts";
 import { Section, SectionHeading, StatPanel, StatTile } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { clientEnv } from "@/config/env.client";
-import { cdnUrl, StatsLoader, useLandingStats } from "@/shared";
+import {
+  cdnUrl,
+  getCollegeCount,
+  getEnablerCount,
+  getMentorCount,
+  StatsLoader,
+  useLandingStats,
+} from "@/shared";
 import { enablerFaculties } from "../../data/enablers.data";
 
 const PAGE_SIZE = 16;
@@ -33,26 +40,9 @@ export function MissionAndGrowth() {
         {!hasError &&
           (counts ? (
             <div className="grid gap-4 sm:grid-cols-3">
-              {counts.org_type_counts
-                .filter((org) => org.org_type.toLowerCase() === "college")
-                .map((org) => (
-                  <StatTile
-                    key={org.org_type}
-                    value={org.org_count}
-                    label={
-                      org.org_type.endsWith("y")
-                        ? `${org.org_type.slice(0, -1)}ies`
-                        : `${org.org_type}s`
-                    }
-                  />
-                ))}
-              {counts.enablers_mentors_count.map((role) => (
-                <StatTile
-                  key={role.role__title}
-                  value={role.role_count}
-                  label={`${role.role__title}s`}
-                />
-              ))}
+              <StatTile value={getCollegeCount(counts)} label="Colleges" />
+              <StatTile value={getEnablerCount(counts)} label="Enablers" />
+              <StatTile value={getMentorCount(counts)} label="Mentors" />
             </div>
           ) : (
             <StatsLoader count={3} className="grid-cols-1 sm:grid-cols-3 gap-4" />

@@ -2,7 +2,7 @@
 
 import { Search, SearchX } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { Section, SectionHeading } from "@/components/sections";
+import { FilterPills, Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { InterestGroupDisplayItem } from "../../types";
@@ -11,31 +11,6 @@ import { InterestGroupCard } from "./interest-group-card";
 import { InterestGroupDetailDialog } from "./interest-group-detail-dialog";
 
 const ALL = "all";
-
-function FilterChip({
-  active,
-  onClick,
-  label,
-  count,
-}: {
-  active: boolean;
-  onClick: () => void;
-  label: string;
-  count: number;
-}) {
-  return (
-    <Button
-      type="button"
-      variant={active ? "default" : "outline"}
-      size="sm"
-      onClick={onClick}
-      aria-pressed={active}
-    >
-      {label}
-      <span className="text-xs">{count}</span>
-    </Button>
-  );
-}
 
 export function InterestGroupDirectory({ groups }: { groups: InterestGroupDisplayItem[] }) {
   const [searchTerm, setSearchTerm] = useState("");
@@ -88,24 +63,20 @@ export function InterestGroupDirectory({ groups }: { groups: InterestGroupDispla
         </div>
 
         {categories.length > 1 && (
-          <fieldset className="mt-4 flex flex-wrap justify-center gap-2">
-            <legend className="sr-only">Filter by category</legend>
-            <FilterChip
-              active={category === ALL}
-              onClick={() => setCategory(ALL)}
-              label="All"
-              count={groups.length}
-            />
-            {categories.map(({ key, count }) => (
-              <FilterChip
-                key={key}
-                active={category === key}
-                onClick={() => setCategory(key)}
-                label={CATEGORY_META[key].plural}
-                count={count}
-              />
-            ))}
-          </fieldset>
+          <FilterPills
+            label="Filter by category"
+            options={[
+              { value: ALL, label: "All", count: groups.length },
+              ...categories.map(({ key, count }) => ({
+                value: key,
+                label: CATEGORY_META[key].plural,
+                count,
+              })),
+            ]}
+            value={category}
+            onChange={setCategory}
+            className="mt-4"
+          />
         )}
 
         {/* Always rendered (empty when unfiltered) so screen readers announce filter results. */}
