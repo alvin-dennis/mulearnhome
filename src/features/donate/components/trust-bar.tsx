@@ -9,10 +9,10 @@ export function TrustBar({ interestGroupCount }: { interestGroupCount: number })
   const organisations = (type: string) =>
     counts?.org_type_counts?.find((o) => o.org_type === type)?.org_count ?? 0;
 
-  const stats = counts && [
-    { value: counts.members ?? 0, label: "Members" },
+  const stats = [
+    { value: counts?.members ?? 0, label: "Members" },
     { value: organisations("College"), label: "Colleges" },
-    { value: counts.learning_circle_count ?? 0, label: "Learning circles" },
+    { value: counts?.learning_circle_count ?? 0, label: "Learning circles" },
     { value: interestGroupCount, label: "Interest groups" },
     { value: organisations("Company"), label: "Companies" },
   ];
@@ -25,7 +25,11 @@ export function TrustBar({ interestGroupCount }: { interestGroupCount: number })
           description="We share our updates, finances, and impact openly with our community. Because trust builds everything we do."
         />
       </Section>
-      {!hasError && <StatsSection count={5} stats={stats} className="pb-16 md:pb-20" />}
+      <StatsSection
+        count={5}
+        stats={!counts && !hasError ? null : stats}
+        className="pb-16 md:pb-20"
+      />
     </>
   );
 }

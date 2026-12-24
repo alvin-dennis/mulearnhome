@@ -56,7 +56,7 @@ export function VideoPlayer({ item }: VideoPlayerProps) {
   return (
     <div>
       {youtubeId ? (
-        <VideoCard id={youtubeId} title={item.caption || "YouTube video"} />
+        <VideoCard id={youtubeId} title={item.caption || "YouTube video"} params="" />
       ) : (
         <div className="rounded-2xl overflow-hidden aspect-video bg-foreground">
           {vimeoId ? (

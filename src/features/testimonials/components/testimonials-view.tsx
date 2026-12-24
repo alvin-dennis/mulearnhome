@@ -36,11 +36,7 @@ export function TestimonialsView() {
       <CtaBanner
         title="Ready to write your story?"
         description="Join the movement that's redefining education. Whether you're a student, mentor, or industry partner, your impact starts here."
-        action={{
-          label: "Join the Community",
-          href: clientEnv.NEXT_PUBLIC_APP_URL,
-          external: true,
-        }}
+        action={{ label: "Join the Community", href: clientEnv.NEXT_PUBLIC_APP_URL }}
         secondaryAction={{
           label: "Share Your Journey",
           href: "https://airtable.com/appzJZWzMWidJ0KHo/pagqcMn08HSvFjj7R/form",

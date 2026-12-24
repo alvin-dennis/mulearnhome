@@ -36,7 +36,12 @@ export function VideoSection({ testimonials }: VideoSectionProps) {
   return (
     <div>
       <div className="relative">
-        <VideoCard key={activeVideo.videoUrl} id={activeVideo.videoUrl} title={activeVideo.name} />
+        <VideoCard
+          key={activeVideo.videoUrl}
+          id={activeVideo.videoUrl}
+          title={activeVideo.name}
+          params="rel=0&modestbranding=1&playsinline=1&autoplay=0"
+        />
 
         <Button
           onClick={handlePrev}

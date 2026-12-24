@@ -6,9 +6,16 @@ interface VideoCardProps {
   id: string;
   title: string;
   className?: string;
+  /** YouTube player parameters. */
+  params?: string;
 }
 
-export const VideoCard = ({ id, title, className }: VideoCardProps) => {
+export const VideoCard = ({
+  id,
+  title,
+  className,
+  params = "disablekb=1&enablejsapi=1&playsinline=1",
+}: VideoCardProps) => {
   return (
     <Card
       variant="hoverable"
@@ -18,7 +25,7 @@ export const VideoCard = ({ id, title, className }: VideoCardProps) => {
         videoid={id}
         style="width:100%;height:100%;max-width:none;"
         playlabel={`Play video: ${title}`}
-        params="disablekb=1&enablejsapi=1&playsinline=1"
+        params={params}
       />
     </Card>
   );
