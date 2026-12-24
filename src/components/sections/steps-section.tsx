@@ -4,7 +4,7 @@ import { Section, SectionHeading } from "./section";
 
 export interface Step {
   title: string;
-  description: string;
+  description: ReactNode;
 }
 
 interface StepsSectionProps {

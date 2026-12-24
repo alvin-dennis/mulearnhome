@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
 import { MuImage } from "@/components/layouts";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { cdnUrl } from "@/shared";
@@ -61,25 +63,26 @@ export function TeamCard({
               )}
             >
               {displayedRoles.map((role) => (
-                <li
-                  key={role}
-                  className="bg-muted text-muted-foreground text-xs px-2.5 py-1 rounded-xl whitespace-normal"
-                >
-                  {role}
+                <li key={role}>
+                  <Badge variant="secondary" className="font-medium whitespace-normal">
+                    {role}
+                  </Badge>
                 </li>
               ))}
               {!showAllRoles && hiddenCount > 0 && (
                 <li>
-                  <button
+                  <Button
                     type="button"
-                    className="bg-muted text-muted-foreground px-2.5 py-1 rounded-xl text-xs font-medium cursor-pointer hover:bg-border  transition-colors"
+                    variant="plain"
+                    size="sm"
+                    className="h-6 bg-muted px-2.5 text-xs"
                     onClick={(e) => {
                       e.stopPropagation();
                       setShowAllRoles(true);
                     }}
                   >
                     +{hiddenCount} more
-                  </button>
+                  </Button>
                 </li>
               )}
             </ul>
@@ -90,6 +93,7 @@ export function TeamCard({
               {linkedin && (
                 <Link
                   href={linkedin}
+                  aria-label={`${name} on LinkedIn`}
                   target="_blank"
                   rel="noreferrer"
                   className="text-foreground hover:text-brand-blue transition-colors"
@@ -100,6 +104,7 @@ export function TeamCard({
               {github && (
                 <Link
                   href={github}
+                  aria-label={`${name} on GitHub`}
                   target="_blank"
                   rel="noreferrer"
                   className="text-foreground hover:text-brand-blue transition-colors"
@@ -110,6 +115,7 @@ export function TeamCard({
               {x && (
                 <Link
                   href={x}
+                  aria-label={`${name} on X`}
                   target="_blank"
                   rel="noreferrer"
                   className="text-foreground hover:text-brand-blue transition-colors"

@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { MotionDiv } from "@/components/layouts";
+import { Section } from "@/components/sections";
 import {
   Select,
   SelectContent,
@@ -23,8 +24,8 @@ export function TeamYearSwitcher({ sections }: { sections: YearSection[] }) {
   const active = sections.find((s) => s.year === activeYear);
 
   return (
-    <div className="flex flex-col items-center mt-20 max-w-7xl mx-auto px-4">
-      <div className="mt-6 mb-12 flex justify-center">
+    <Section className="pt-0 md:pt-0">
+      <div className="mb-12 flex justify-center">
         <Select value={activeYear} onValueChange={setActiveYear}>
           <SelectTrigger className="w-[200px] border-brand-blue text-brand-blue">
             <SelectValue placeholder="Select year" />
@@ -52,6 +53,6 @@ export function TeamYearSwitcher({ sections }: { sections: YearSection[] }) {
           </MotionDiv>
         )}
       </div>
-    </div>
+    </Section>
   );
 }

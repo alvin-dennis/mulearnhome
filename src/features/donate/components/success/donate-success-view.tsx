@@ -6,7 +6,9 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { MuImage } from "@/components/layouts";
+import { Section } from "@/components/sections";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 interface DonationData {
   donationType: string;
@@ -102,10 +104,10 @@ export function DonateSuccessView() {
   }
 
   return (
-    <div className="min-h-screen bg-muted flex items-center justify-center p-4 sm:p-6 lg:p-8 font-sans">
-      <div className="w-full max-w-4xl perspective-1000">
+    <div className="min-h-screen bg-muted flex items-center font-sans">
+      <Section className="w-full">
         {/* Main Card - Split Layout */}
-        <div className="bg-card rounded-4xl shadow-2xl shadow-brand-blue/10 overflow-hidden flex flex-col md:flex-row min-h-[500px] animate-scale-in">
+        <Card className="gap-0 border-0 p-0 rounded-4xl shadow-2xl shadow-brand-blue/10 overflow-hidden flex flex-col md:flex-row min-h-[500px] animate-scale-in">
           {/* Left Side: Brand & Status */}
           <div className="w-full md:w-5/12 relative overflow-hidden flex flex-col items-center justify-center p-10 text-center text-primary-foreground bg-brand-blue">
             {/* Decorative Circles */}
@@ -178,22 +180,19 @@ export function DonateSuccessView() {
               </div>
               {/* Transaction ID for Razorpay */}
               {donationData.paymentId && (
-                <div
-                  role="button"
-                  tabIndex={0}
-                  className="flex items-center justify-between py-3 group cursor-pointer"
-                  onClick={() => copyToClipboard(donationData.paymentId || "")}
-                  onKeyDown={(e) =>
-                    e.key === "Enter" && copyToClipboard(donationData.paymentId || "")
-                  }
-                >
+                <div className="flex items-center justify-between py-3">
                   <span className="text-sm font-medium text-muted-foreground">Transaction ID</span>
-                  <div className="flex items-center gap-2 bg-muted px-2 py-1 rounded-md border border-border group-hover:border-brand-blue/30 transition-colors">
-                    <span className="text-xs font-mono text-muted-foreground group-hover:text-brand-blue">
-                      {donationData.paymentId.slice(0, 16)}...
-                    </span>
-                    <Copy className="w-3 h-3 text-muted-foreground group-hover:text-brand-blue" />
-                  </div>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    aria-label="Copy transaction ID"
+                    className="font-mono text-xs"
+                    onClick={() => copyToClipboard(donationData.paymentId || "")}
+                  >
+                    {donationData.paymentId.slice(0, 16)}...
+                    <Copy />
+                  </Button>
                 </div>
               )}
             </div>
@@ -217,7 +216,7 @@ export function DonateSuccessView() {
               Return to Home
             </Button>
           </div>
-        </div>
+        </Card>
 
         {/* Footer Text */}
         <p className="text-center mt-6 text-sm text-muted-foreground/60">
@@ -229,7 +228,7 @@ export function DonateSuccessView() {
             Contact Support
           </a>
         </p>
-      </div>
+      </Section>
     </div>
   );
 }

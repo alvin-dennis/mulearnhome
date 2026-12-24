@@ -1,7 +1,7 @@
 import type { Variants } from "framer-motion";
 import Link from "next/link";
 import { MotionDiv, MuImage } from "@/components/layouts";
-import { Section } from "@/components/sections";
+import { Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { clientEnv } from "@/config/env.client";
@@ -31,7 +31,7 @@ export function FoundersMessageView() {
       variants={containerVariants}
       className="min-h-screen bg-muted/70"
     >
-      <Section className="max-w-272 px-4 sm:px-6 md:py-24 lg:px-8">
+      <Section>
         <Card className="flex flex-col rounded-2xl border-border p-6 font-sans shadow-sm sm:p-10 md:p-16">
           {/* Hello Greeting */}
           <MotionDiv variants={fadeInUp}>
@@ -43,9 +43,12 @@ export function FoundersMessageView() {
             <p className="text-muted-foreground font-bold uppercase tracking-widest text-xs md:text-sm mb-2">
               Founder&apos;s Message
             </p>
-            <h1 className="font-sans text-3xl md:text-5xl lg:text-6xl font-black text-brand-blue leading-tight tracking-tight">
-              A Message to the World
-            </h1>
+            <SectionHeading
+              as="h1"
+              align="left"
+              title={<span className="text-brand-blue">A Message to the World</span>}
+              className="max-w-none"
+            />
           </MotionDiv>
 
           {/* Main Content */}

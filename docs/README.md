@@ -2,7 +2,7 @@
 
 One file per page, with issues grouped as High, Medium and Low and a fix for each. Checked on 23 December 2026 against the `dev` branch (`e93cc92`), using a production build on localhost. Pages were reviewed from full-length desktop (1440px) and phone (390px) screenshots and in the source code. The exceptions are under "Not tested".
 
-**Total: 236 issues** (34 High, 99 Medium, 103 Low). 138 come from the original audit and 98 are new. Finished issues are removed from these files.
+**Total: 209 issues** (29 High, 87 Medium, 93 Low). 121 come from the original audit and 88 are new. Finished issues are removed from these files.
 
 ## Fix these first
 
@@ -10,7 +10,7 @@ One file per page, with issues grouped as High, Medium and Low and a fix for eac
 2. **Contact:** long messages would probably fail to send, and the captcha can be bypassed. [17-contact.md](17-contact.md)
 3. **Company partners:** 8 of 11 logos are broken. The files are already in this repo. [34-partners-company.md](34-partners-company.md)
 4. **Events:** an API failure looks like "no events". [06-events.md](06-events.md)
-5. **Dead links:** [KKEM](21-kkem.md), [Art of Teaching](23-artofteaching.md) and [Community partners](33-partners-community.md).
+5. **Dead links:** [Community partners](33-partners-community.md).
 
 ## Pages
 
@@ -35,9 +35,9 @@ One file per page, with issues grouped as High, Medium and Low and a fix for eac
 | [Contact](17-contact.md) | `/contact` | 4 | 8 | 6 |
 | [Careers](18-careers.md) | `/careers` | 1 | 5 | 4 |
 | [Campus logo generator](19-campus-logo-generator.md) | `/campus-logo-generator` | 2 | 9 | 5 |
-| [KKEM](21-kkem.md) | `/kkem` | 1 | 6 | 3 |
-| [KKEM: Beyond Us](22-kkem-beyondus.md) | `/kkem/events/beyondus` | 1 | 4 | 3 |
-| [Art of Teaching](23-artofteaching.md) | `/artofteaching` | 3 | 3 | 5 |
+| [KKEM](21-kkem.md) | `/kkem` | 0 | 0 | 0 |
+| [KKEM: Beyond Us](22-kkem-beyondus.md) | `/kkem/events/beyondus` | 0 | 1 | 1 |
+| [Art of Teaching](23-artofteaching.md) | `/artofteaching` | 0 | 0 | 0 |
 | [Team](25-team.md) | `/team` | 1 | 4 | 7 |
 | [Self-Determination Theory](26-self-determination-theory.md) | `/self-determination-theory` | 0 | 0 | 0 |
 | [Level structure](27-level-structure.md) | `/level-structure` | 0 | 0 | 0 |

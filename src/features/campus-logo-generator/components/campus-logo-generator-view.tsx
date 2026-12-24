@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { HexColorPicker } from "react-colorful";
 import { toast } from "sonner";
 import { MuImage } from "@/components/layouts";
+import { SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -414,9 +415,7 @@ export function CampusLogoGeneratorView() {
 
         <div className="order-2 lg:order-1 w-full lg:w-110 bg-background p-4 lg:p-10 shadow overflow-y-auto}">
           <div className="space-y-6">
-            <div>
-              <h1 className="font-bold mb-2 text-3xl">Logo Generator</h1>
-            </div>
+            <SectionHeading as="h1" align="left" size="sm" title="Logo Generator" />
 
             <div>
               <Label className="block mb-2">Campus Code</Label>
@@ -437,9 +436,11 @@ export function CampusLogoGeneratorView() {
               <div className="flex gap-2 items-center">
                 {/* Swatch + popover */}
                 <div ref={colorPickerRef} className="relative flex-shrink-0">
-                  <button
+                  <Button
                     type="button"
-                    className="w-12 h-12 rounded border-2 border-border shadow-inner transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-brand-blue"
+                    variant="plain"
+                    size="icon"
+                    className="size-12 rounded border-2 border-border shadow-inner hover:scale-105"
                     style={{ backgroundColor: formData.campusCodeColor || "#ffffff" }}
                     onClick={() => setShowColorPicker((v) => !v)}
                     aria-label="Open color picker"
@@ -545,10 +546,13 @@ export function CampusLogoGeneratorView() {
                   <span className="block font-medium mb-3">Foreground Color</span>
                   <div className="flex gap-3">
                     {foregroundColors.map((color) => (
-                      <button
+                      <Button
                         type="button"
+                        variant="plain"
+                        size="icon"
                         key={color.value}
-                        className={`w-12 h-12 rounded border border-border transition-all ${
+                        aria-label={`Foreground: ${color.name}`}
+                        className={`size-12 rounded border border-border ${
                           formData.foregroundColor === color.value
                             ? "scale-110 ring-2 ring-brand-blue"
                             : "hover:opacity-80"
@@ -572,11 +576,14 @@ export function CampusLogoGeneratorView() {
                   </span>
                   <div className="flex gap-3">
                     {backgroundColors.map((color) => (
-                      <button
+                      <Button
                         type="button"
+                        variant="plain"
+                        size="icon"
                         key={color.value}
+                        aria-label={`Background: ${color.name}`}
                         disabled={formData.logoVariant === "Transparent Bg"}
-                        className={`w-12 h-12 rounded border border-border transition-all ${
+                        className={`size-12 rounded border border-border ${
                           formData.backgroundColor === color.value
                             ? "scale-110 ring-2 ring-brand-blue"
                             : "hover:opacity-80"

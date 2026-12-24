@@ -3,8 +3,8 @@
 import { AnimatePresence } from "framer-motion";
 import { Calendar, Clock, Radio } from "lucide-react";
 import { useState } from "react";
-import { MotionSection, MuImage } from "@/components/layouts";
-import { Badge } from "@/components/ui/badge";
+import { MotionDiv } from "@/components/layouts";
+import { PageHero, Section, SectionHeading } from "@/components/sections";
 import { StateDisplay } from "@/components/ui/state-display";
 import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
 import { useDebounce } from "@/hooks/use-debounce";
@@ -125,128 +125,96 @@ export function SaltMangoTreeView() {
 
   return (
     <div className="min-h-screen">
-      <section className="relative overflow-hidden py-12 md:py-20 lg:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
-            <div className="space-y-4 md:space-y-6 text-center lg:text-left">
-              <div className="flex justify-center lg:justify-start">
-                <Badge
-                  variant="outline"
-                  className="border-2 border-brand-blue text-brand-blue font-bold text-sm py-1 md:py-2 px-3 md:px-4 hover:bg-brand-blue/10 hover:border-brand-purple hover:text-brand-purple transition-all duration-300 shadow-sm"
-                >
-                  <Radio className="w-3 h-3 md:w-4 md:h-4 mr-2" />
-                  English Learning Platform
-                </Badge>
-              </div>
+      <PageHero
+        title={
+          <>
+            µLearn <span className="block text-brand-blue">Salt Mango Tree</span>
+          </>
+        }
+        description="English! English! English! I don't like it, I avoid it. But English likes me, I can't avoid it! Since avoiding English isn't an option, let's work together to improve our skills by practicing."
+        image={{
+          src: "/assets/smt/smt.svg",
+          alt: "Salt Mango Tree Illustration",
+          width: 750,
+          height: 500,
+        }}
+      />
 
-              <h1>
-                µLearn <span className="block text-brand-blue mt-2">Salt Mango Tree</span>
-              </h1>
+      <Section>
+        <SectionHeading
+          title="Salt Mango Tree Sessions"
+          description="Improve your English skills with our community"
+        />
 
-              <p className="text-base md:text-lg lg:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                English! English! English! I don&apos;t like it, I avoid it. But English likes me, I
-                can&apos;t avoid it! Since avoiding English isn&apos;t an option, let&apos;s work
-                together to improve our skills by practicing.
-              </p>
-            </div>
+        <SearchAndFilter
+          search={searchInput}
+          onSearchChange={handleSearchChange}
+          selectedTags={selectedTags}
+          onTagToggle={toggleTag}
+          allTags={ZONES}
+          view={view}
+        />
 
-            <div className="flex justify-center lg:justify-end order-first lg:order-last">
-              <div className="relative w-full max-w-sm sm:max-w-md lg:max-w-lg xl:max-w-xl">
-                <MuImage
-                  src="/assets/smt/smt.svg"
-                  alt="Salt Mango Tree Illustration"
-                  width={500}
-                  height={500}
-                  className="w-full h-auto rounded-2xl"
-                  priority
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-12 md:py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8 md:mb-12">
-            <h2 className="mb-3 md:mb-4">Salt Mango Tree Sessions</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg mb-6 md:mb-8">
-              Improve your English skills with our community
-            </p>
+        <Tabs value={view} onValueChange={(value) => handleViewChange(value as ViewType)}>
+          <div className="mt-6 mb-8 flex justify-center">
+            <TabsList>
+              <TabButton icon={Clock} label="Upcoming" value="upcoming" />
+              <TabButton icon={Calendar} label="Previous" value="previous" />
+            </TabsList>
           </div>
 
-          <SearchAndFilter
-            search={searchInput}
-            onSearchChange={handleSearchChange}
-            selectedTags={selectedTags}
-            onTagToggle={toggleTag}
-            allTags={ZONES}
-            view={view}
-          />
+          <TabsContent value={view} className="mt-0">
+            <AnimatePresence mode="wait">
+              <MotionDiv
+                key={view}
+                variants={motionVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                transition={{ duration: 0.35 }}
+              >
+                {view === "previous" && (
+                  <p className="mb-6 text-center text-muted-foreground md:mb-8">
+                    Listed below are the speakers who came to the Salt Mango Tree and inspired our
+                    listeners with their stories and experiences.
+                  </p>
+                )}
 
-          <Tabs value={view} onValueChange={(value) => handleViewChange(value as ViewType)}>
-            <div className="mt-6 mb-8 flex justify-center">
-              <TabsList>
-                <TabButton icon={Clock} label="Upcoming" value="upcoming" />
-                <TabButton icon={Calendar} label="Previous" value="previous" />
-              </TabsList>
-            </div>
+                {isLoading && events.length === 0 ? (
+                  <GenericEventCardSkeletonGrid />
+                ) : events.length > 0 ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                    {events.map((event) => (
+                      <GenericEventCard
+                        key={event.id}
+                        event={event}
+                        variant="episode"
+                        icon={Radio}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <StateDisplay
+                    variant="no-results"
+                    title={emptyStateCopy.title}
+                    description={emptyStateCopy.description}
+                    size="md"
+                  />
+                )}
 
-            <TabsContent value={view} className="mt-0">
-              <AnimatePresence mode="wait">
-                <MotionSection
-                  key={view}
-                  variants={motionVariants}
-                  initial="initial"
-                  animate="animate"
-                  exit="exit"
-                  transition={{ duration: 0.35 }}
-                >
-                  {view === "previous" && (
-                    <div className="text-center mb-6 md:mb-8">
-                      <p className="text-muted-foreground max-w-2xl mx-auto text-sm md:text-base">
-                        Listed below are the speakers who came to the Salt Mango Tree and inspired
-                        our listeners with their stories and experiences.
-                      </p>
-                    </div>
-                  )}
-
-                  {isLoading && events.length === 0 ? (
-                    <GenericEventCardSkeletonGrid />
-                  ) : events.length > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-                      {events.map((event) => (
-                        <GenericEventCard
-                          key={event.id}
-                          event={event}
-                          variant="episode"
-                          icon={Radio}
-                        />
-                      ))}
-                    </div>
-                  ) : (
-                    <StateDisplay
-                      variant="no-results"
-                      title={emptyStateCopy.title}
-                      description={emptyStateCopy.description}
-                      size="md"
-                    />
-                  )}
-
-                  {selectedTags.length === 0 && (
-                    <Pagination
-                      page={page}
-                      setPage={setPage}
-                      total={pagination.count ?? 0}
-                      perPage={6}
-                    />
-                  )}
-                </MotionSection>
-              </AnimatePresence>
-            </TabsContent>
-          </Tabs>
-        </div>
-      </section>
+                {selectedTags.length === 0 && (
+                  <Pagination
+                    page={page}
+                    setPage={setPage}
+                    total={pagination.count ?? 0}
+                    perPage={6}
+                  />
+                )}
+              </MotionDiv>
+            </AnimatePresence>
+          </TabsContent>
+        </Tabs>
+      </Section>
     </div>
   );
 }

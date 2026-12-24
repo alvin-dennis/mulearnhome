@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Section } from "@/components/sections";
 import { StateDisplay } from "@/components/ui/state-display";
 import { Pagination } from "@/features/events";
 import type { GalleryEvent } from "../types/gallery.types";
@@ -49,36 +50,34 @@ export function GalleryClient({ events }: GalleryClientProps) {
       };
 
   return (
-    <div className="px-6 py-8 md:px-12 min-h-screen">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row gap-4 md:items-center md:justify-between mb-8">
-          <GallerySearch search={search} onSearchChange={handleSearchChange} />
-          <GalleryViewToggle view={view} onViewChange={setView} />
-        </div>
-
-        {filteredEvents.length === 0 ? (
-          <StateDisplay
-            variant="no-results"
-            title={emptyStateCopy.title}
-            description={emptyStateCopy.description}
-            size="md"
-          />
-        ) : view === "grid" ? (
-          <GalleryGrid events={paginatedEvents} />
-        ) : (
-          <GalleryListView events={paginatedEvents} />
-        )}
-
-        {filteredEvents.length > 0 && (
-          <Pagination
-            page={page}
-            setPage={setPage}
-            total={filteredEvents.length}
-            perPage={perPage}
-            scrollToId="gallery-grid"
-          />
-        )}
+    <Section className="pt-0 md:pt-0">
+      <div className="flex flex-col md:flex-row gap-4 md:items-center md:justify-between mb-8">
+        <GallerySearch search={search} onSearchChange={handleSearchChange} />
+        <GalleryViewToggle view={view} onViewChange={setView} />
       </div>
-    </div>
+
+      {filteredEvents.length === 0 ? (
+        <StateDisplay
+          variant="no-results"
+          title={emptyStateCopy.title}
+          description={emptyStateCopy.description}
+          size="md"
+        />
+      ) : view === "grid" ? (
+        <GalleryGrid events={paginatedEvents} />
+      ) : (
+        <GalleryListView events={paginatedEvents} />
+      )}
+
+      {filteredEvents.length > 0 && (
+        <Pagination
+          page={page}
+          setPage={setPage}
+          total={filteredEvents.length}
+          perPage={perPage}
+          scrollToId="gallery-grid"
+        />
+      )}
+    </Section>
   );
 }

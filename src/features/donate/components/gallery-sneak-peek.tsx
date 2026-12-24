@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MuImage } from "@/components/layouts";
+import { Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { galleryEvents } from "@/features/gallery";
 
@@ -10,15 +11,17 @@ const sneakPeekImages = galleryEvents.slice(0, 6).map((event) => ({
 
 export function GallerySneakPeek() {
   return (
-    <section className="w-full px-4 py-20 sm:px-6 md:px-12 lg:px-24 xl:px-40">
-      <div className="mx-auto max-w-7xl text-center">
-        <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
-          A glimpse into our <span className="text-brand-blue">community</span>
-        </h2>
-        <p className="mt-2 text-muted-foreground">See the moments your support makes possible.</p>
-      </div>
+    <Section>
+      <SectionHeading
+        title={
+          <>
+            A glimpse into our <span className="text-brand-blue">community</span>
+          </>
+        }
+        description="See the moments your support makes possible."
+      />
 
-      <div className="mx-auto mt-10 grid max-w-7xl grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
         {sneakPeekImages.map((image) => (
           <Link
             key={image.src}
@@ -37,12 +40,10 @@ export function GallerySneakPeek() {
       </div>
 
       <div className="mt-10 text-center">
-        <Link href="/gallery">
-          <Button variant="outline" className="font-semibold">
-            View full gallery
-          </Button>
-        </Link>
+        <Button asChild variant="outline">
+          <Link href="/gallery">View full gallery</Link>
+        </Button>
       </div>
-    </section>
+    </Section>
   );
 }

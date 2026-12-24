@@ -8,6 +8,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { MotionDiv } from "@/components/layouts";
+import { Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -202,8 +203,8 @@ export function DonationForm() {
   };
 
   return (
-    <section id="donate-form" className="w-full px-4 py-20 sm:px-6 md:px-12 lg:px-24 xl:px-40">
-      <div className="mx-auto max-w-4xl">
+    <Section id="donate-form" className="scroll-mt-20">
+      <div>
         <div className="flex flex-col items-center gap-3">
           <Tabs value={donorType} onValueChange={handleDonorTypeChange}>
             <TabsList>
@@ -227,20 +228,21 @@ export function DonationForm() {
           </Tabs>
         </div>
 
-        <div className="mt-10 text-center">
-          <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
-            {mode === "one-time"
+        <SectionHeading
+          title={
+            mode === "one-time"
               ? "One-time Donation"
               : isOrganisation
                 ? "Annual Subscription"
-                : "Monthly Subscription"}
-          </h2>
-          <p className="mt-1 text-muted-foreground">
-            {mode === "one-time"
+                : "Monthly Subscription"
+          }
+          description={
+            mode === "one-time"
               ? "Choose a pre-defined amount or enter a custom amount."
-              : "Sustained support. Lasting impact."}
-          </p>
-        </div>
+              : "Sustained support. Lasting impact."
+          }
+          className="mt-10"
+        />
 
         <div
           className={
@@ -455,6 +457,6 @@ export function DonationForm() {
           </div>
         </form>
       </div>
-    </section>
+    </Section>
   );
 }

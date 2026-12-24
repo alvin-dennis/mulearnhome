@@ -1,7 +1,5 @@
-import Link from "next/link";
-import { MotionH1, MotionH2, MuImage } from "@/components/layouts";
-import { Section } from "@/components/sections";
-import { Button } from "@/components/ui/button";
+import { MotionH1, MuImage } from "@/components/layouts";
+import { CtaBanner, Section } from "@/components/sections";
 import { clientEnv } from "@/config/env.client";
 import { cdnUrl } from "@/shared";
 
@@ -44,7 +42,7 @@ export function ManifestoView() {
         />
       </div>
 
-      <Section className="max-w-none px-2 py-[1.2rem] sm:py-8 sm:px-4 md:px-20 md:py-16 text-center">
+      <Section className="pb-8 md:pb-10 text-center">
         <p className="text-[1.1rem] sm:text-[1.8rem] md:text-[2rem] tracking-wide">
           <span className="font-semibold">We, the Unbound, the Unbowed</span>, a tribe of relentless
           learners, rise from the ashes of a broken education system.{" "}
@@ -57,7 +55,7 @@ export function ManifestoView() {
         </p>
       </Section>
 
-      <Section className="max-w-none px-2 py-0 sm:px-4 md:px-24 md:py-0 text-center">
+      <Section className="py-0 md:py-0 text-center">
         <p className="text-[1.1rem] sm:text-[1.8rem] md:text-[2rem] tracking-wide">
           <span className="text-brand-blue font-medium">µLearn is our revolution.</span> Here,
           curiosity <span className="text-brand-blue">reigns</span>, and collaboration is our
@@ -67,24 +65,16 @@ export function ManifestoView() {
         </p>
       </Section>
 
-      <div className="bg-brand-blue flex flex-col justify-center items-center gap-4 md:gap-8 mt-8 mb-[1.2rem] mx-0 sm:mt-20 sm:mb-24 text-center py-6 px-4 rounded-b-2xl">
-        <MotionH2
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1 }}
-          className="text-[1rem] sm:text-[2rem] w-full text-primary-foreground"
-        >
-          Welcome to the <span className="font-semibold">µLearn.</span>
-          <br />
-          Welcome to the <span className="font-semibold">Revolution.</span>
-        </MotionH2>
-
-        <Button asChild variant="inverted" className="py-2 px-6 sm:px-8 sm:py-3">
-          <Link href={clientEnv.NEXT_PUBLIC_APP_URL} target="_blank" rel="noreferrer">
-            Join µLearn
-          </Link>
-        </Button>
-      </div>
+      <CtaBanner
+        title={
+          <>
+            Welcome to the µLearn.
+            <br />
+            Welcome to the Revolution.
+          </>
+        }
+        action={{ label: "Join µLearn", href: clientEnv.NEXT_PUBLIC_APP_URL, external: true }}
+      />
     </div>
   );
 }

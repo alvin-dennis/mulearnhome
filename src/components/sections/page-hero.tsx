@@ -1,24 +1,38 @@
 import type { ReactNode } from "react";
 import { MotionDiv, MuImage } from "@/components/layouts";
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { Sparkles } from "./sparkles";
 
 interface PageHeroProps {
   title: ReactNode;
-  description: ReactNode;
-  actions: ReactNode;
-  image: { src: string; alt: string; width: number; height: number };
+  description?: ReactNode;
+  badge?: ReactNode;
+  actions?: ReactNode;
+  /** Extra content under the actions, e.g. stats or partner logos. */
+  children?: ReactNode;
+  /** Without an image the copy is centered in a single column. */
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    /** Resize through Next — for large photos. Off by default so SVGs and GIFs are served as-is. */
+    optimize?: boolean;
+  };
   /** Width constraints for the illustration column — portrait art needs a narrower cap. */
   imageClassName?: string;
   /** Edge fades for art cropped flat at its borders (it always fades out at the bottom). */
   maskClassName?: string;
 }
 
-/** Two-column page hero: illustration left, copy right (stacked on mobile). */
+/** Page hero: illustration left, copy right (stacked on mobile), or centered copy without an image. */
 export function PageHero({
   title,
   description,
+  badge,
   actions,
+  children,
   image,
   imageClassName,
   maskClassName,
@@ -26,44 +40,80 @@ export function PageHero({
   return (
     <section className="relative overflow-hidden">
       <div className="mx-auto max-w-7xl px-6 py-12 md:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <div
+          className={cn(
+            "grid grid-cols-1 gap-10 items-center",
+            image && "lg:grid-cols-2 lg:gap-16",
+          )}
+        >
           <MotionDiv
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="relative max-w-2xl mx-auto text-center lg:max-w-none lg:mx-0 lg:text-left lg:order-2"
-          >
-            <Sparkles className="-top-14 right-4" />
-            <h1 className="lg:text-5xl xl:text-6xl text-balance">{title}</h1>
-            <div className="mt-5 text-lg md:text-xl font-medium text-foreground">{description}</div>
-            <div className="mt-8 flex flex-wrap gap-3 justify-center lg:justify-start">
-              {actions}
-            </div>
-          </MotionDiv>
-
-          <MotionDiv
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={image ? { opacity: 0, x: 30 } : { opacity: 0, y: 30 }}
+            animate={image ? { opacity: 1, x: 0 } : { opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             className={cn(
-              "relative w-full mx-auto lg:order-1",
-              imageClassName ?? "max-w-md sm:max-w-xl lg:max-w-none",
+              "relative mx-auto text-center",
+              image
+                ? "max-w-2xl lg:max-w-none lg:mx-0 lg:text-left lg:order-2"
+                : "w-full max-w-4xl",
             )}
           >
-            {/* Radial gradient rather than a blurred blob, so the glow fades out inside the
-                section instead of being clipped into a visible edge by overflow-hidden. */}
-            <div className="absolute -inset-8 bg-radial from-brand-blue/35 to-transparent to-70% hidden sm:block" />
-            <Sparkles className="-top-6 -left-2" />
-            <MuImage
-              src={image.src}
-              alt={image.alt}
-              className={cn("relative w-full h-auto object-contain mask-b-from-80%", maskClassName)}
-              width={image.width}
-              height={image.height}
-              priority
-              unoptimized
-            />
+            <Sparkles className="-top-14 right-4" />
+            {badge && (
+              <Badge
+                variant="outline"
+                className="mb-6 gap-2 rounded-full border-2 border-brand-blue px-4 py-2 text-sm font-bold text-brand-blue [&_svg]:size-4"
+              >
+                {badge}
+              </Badge>
+            )}
+            <h1 className="lg:text-5xl xl:text-6xl text-balance">{title}</h1>
+            {description && (
+              <div className="mt-5 text-lg md:text-xl font-medium text-foreground">
+                {description}
+              </div>
+            )}
+            {actions && (
+              <div
+                className={cn(
+                  "mt-8 flex flex-wrap gap-3 justify-center",
+                  image && "lg:justify-start",
+                )}
+              >
+                {actions}
+              </div>
+            )}
+            {children && <div className="mt-8">{children}</div>}
           </MotionDiv>
+
+          {image && (
+            <MotionDiv
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              className={cn(
+                "relative w-full mx-auto lg:order-1",
+                imageClassName ?? "max-w-md sm:max-w-xl lg:max-w-none",
+              )}
+            >
+              {/* Radial gradient rather than a blurred blob, so the glow fades out inside the
+                section instead of being clipped into a visible edge by overflow-hidden. */}
+              <div className="absolute -inset-8 bg-radial from-brand-blue/35 to-transparent to-70% hidden sm:block" />
+              <Sparkles className="-top-6 -left-2" />
+              <MuImage
+                src={image.src}
+                alt={image.alt}
+                className={cn(
+                  "relative w-full h-auto object-contain mask-b-from-80%",
+                  maskClassName,
+                )}
+                width={image.width}
+                height={image.height}
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                unoptimized={!image.optimize}
+              />
+            </MotionDiv>
+          )}
         </div>
       </div>
     </section>

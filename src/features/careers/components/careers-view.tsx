@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { MuImage } from "@/components/layouts";
+import { PageHero, Section } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import LogoLoop from "@/components/ui/logo-loop";
 import {
@@ -64,40 +64,28 @@ export function CareersView() {
 
   return (
     <div className="min-h-screen">
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16 lg:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12 items-center">
-          <div className="text-center lg:text-left">
-            <h1 className="text-5xl sm:text-5xl lg:text-7xl font-semibold mb-5 sm:mb-12 text-foreground">
-              µLearn <span className="text-brand-blue">Career Labs</span>
-            </h1>
-
-            <p className="text-base sm:text-lg lg:text-xl leading-relaxed text-muted-foreground mb-6 sm:mb-8">
-              In search of a job opportunity / internship? µLearn Career Labs helps you connect with
-              opportunities from the industry.
-            </p>
-
-            <CareersStats hiringCalls={hiringCalls} />
-            <div className="mt-8 flex justify-center lg:justify-start">
-              <Link href="/contact?intent=hiring#get-in-touch">
-                <Button size="lg" className="text-base font-semibold">
-                  Post your job openings
-                </Button>
-              </Link>
-            </div>
-          </div>
-
-          <div className="flex justify-center lg:justify-end mt-6 lg:mt-0">
-            <MuImage
-              src="/assets/career/career-hero.svg"
-              alt="μLearn Career Illustration"
-              width={400}
-              height={400}
-              className="w-49 sm:w-64 md:w-72 lg:w-80 h-auto rounded-2xl object-cover"
-              priority
-            />
-          </div>
-        </div>
-      </div>
+      <PageHero
+        title={
+          <>
+            µLearn <span className="text-brand-blue">Career Labs</span>
+          </>
+        }
+        description="In search of a job opportunity / internship? µLearn Career Labs helps you connect with opportunities from the industry."
+        actions={
+          <Button asChild size="lg" className="text-base font-semibold">
+            <Link href="/contact?intent=hiring#get-in-touch">Post your job openings</Link>
+          </Button>
+        }
+        image={{
+          src: "/assets/career/career-hero.svg",
+          alt: "μLearn Career Illustration",
+          width: 500,
+          height: 500,
+        }}
+        imageClassName="max-w-sm lg:max-w-lg"
+      >
+        <CareersStats hiringCalls={hiringCalls} />
+      </PageHero>
 
       <div className="mb-4 mt-12 flex flex-nowrap overflow-x-auto">
         <LogoLoop
@@ -117,10 +105,7 @@ export function CareersView() {
         />
       </div>
 
-      <div
-        id="careers-listing"
-        className="mx-auto mt-12 mb-12 sm:mb-16 max-w-[1300px] px-4 sm:px-6 lg:px-8"
-      >
+      <Section id="careers-listing" className="pt-12 md:pt-12">
         <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as TabValue)}>
           <div className="md:hidden flex justify-center mb-6">
             <Select value={activeTab} onValueChange={(value) => setActiveTab(value as TabValue)}>
@@ -286,7 +271,7 @@ export function CareersView() {
             )}
           </TabsContent>
         </Tabs>
-      </div>
+      </Section>
     </div>
   );
 }

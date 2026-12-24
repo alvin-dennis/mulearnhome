@@ -1,7 +1,7 @@
 import type { Variants } from "framer-motion";
 import Link from "next/link";
 import { MotionDiv } from "@/components/layouts";
-import { Section } from "@/components/sections";
+import { PageHero, Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -13,18 +13,6 @@ const container: Variants = {
   visible: {
     transition: {
       staggerChildren: 0.1,
-    },
-  },
-};
-
-const fadeInUp: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: "easeOut",
     },
   },
 };
@@ -97,25 +85,17 @@ function SocialCard({ social, className }: { social: SocialLinks; className?: st
 export function SocialsView() {
   return (
     <div className="min-h-screen">
-      <Section className="px-4 pt-12 pb-0 md:pt-20 md:pb-0">
-        <MotionDiv
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-col items-center text-center"
-        >
-          <h1>
+      <PageHero
+        title={
+          <>
             <span className="text-brand-blue">µLearn</span> Social Links
-          </h1>
-          <p className="text-muted-foreground leading-relaxed">
-            Explore the universe of creativity with us! Ideas flourish on this peer-group platform.
-            Together, let&apos;s construct! 🎐
-          </p>
-        </MotionDiv>
-      </Section>
-      <div className="space-y-16 pt-26 pb-24 md:pb-32">
+          </>
+        }
+        description="Explore the universe of creativity with us! Ideas flourish on this peer-group platform. Together, let's construct! 🎐"
+      />
+      <div className="space-y-16 pb-16 md:pb-20">
         {socialLinks.map(({ title, description, links }, groupIndex) => (
-          <Section key={title} className="px-8 py-0 sm:px-10 md:py-0 lg:px-12 2xl:px-8">
+          <Section key={title} className="py-0 md:py-0">
             <MotionDiv
               variants={container}
               initial="hidden"
@@ -123,10 +103,7 @@ export function SocialsView() {
               viewport={{ once: true }}
               className="space-y-8"
             >
-              <MotionDiv variants={fadeInUp} className="space-y-3">
-                <h2>{title}</h2>
-                <p className="text-sm text-muted-foreground">{description}</p>
-              </MotionDiv>
+              <SectionHeading align="left" size="sm" title={title} description={description} />
               <MotionDiv
                 variants={container}
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[220px]"

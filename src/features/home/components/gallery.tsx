@@ -152,11 +152,9 @@ export function Gallery() {
         </div>
 
         <div className="mt-12 text-center">
-          <Link href="/gallery">
-            <Button variant={"default"} className="font-semibold">
-              View All Moments
-            </Button>
-          </Link>
+          <Button asChild className="font-semibold">
+            <Link href="/gallery">View All Moments</Link>
+          </Button>
         </div>
       </MotionDiv>
     </Section>

@@ -1,51 +1,44 @@
 import Link from "next/link";
 import { FaLinkedin } from "react-icons/fa";
 import { MuImage } from "@/components/layouts";
-import { Card, CardContent } from "@/components/ui/card";
+import { Avatar } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription } from "@/components/ui/card";
 import { cdnUrl } from "@/shared";
+import type { ArtOfTeachingMentor } from "../data/artofteaching.data";
 
-interface MentorCardProps {
-  name: string;
-  designation: string;
-  image?: string;
-  linkedIn?: string;
-}
+const fallbackImage = cdnUrl("public/assets/team/default.webp");
 
-export const MentorCard = ({ name, designation, image, linkedIn }: MentorCardProps) => {
-  const fallbackImage = cdnUrl("public/assets/team/default.webp");
-  // const mentorImage = image ? image : fallbackImage;
-  const mentorImage = image ? fallbackImage : undefined;
-
+export const MentorCard = ({ name, designation, image, linkedIn }: ArtOfTeachingMentor) => {
   return (
-    <Card className="mx-auto mt-4 max-w-sm w-full h-full overflow-hidden border-brand-blue/10 hover:border-brand-blue/30 transition-all duration-300 hover:shadow-lg">
+    <Card variant="hoverable" className="mx-auto h-full w-full max-w-sm border-brand-blue/10">
       <CardContent className="flex flex-col items-center text-center pt-6 pb-6">
-        {mentorImage && (
-          <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden bg-gradient-to-br from-brand-blue/20 to-brand-blue/5 ring-2 ring-brand-blue/20 mb-4 transition-all">
-            <MuImage
-              src={mentorImage}
-              alt={`${name} profile`}
-              width={144}
-              height={144}
-              className="object-cover w-full h-full"
-              loading="lazy"
-            />
-          </div>
-        )}
+        <Avatar className="mb-4 h-32 w-32 ring-2 ring-brand-blue/20 sm:h-36 sm:w-36">
+          <MuImage
+            src={image ? cdnUrl(image) : fallbackImage}
+            alt={name}
+            fill
+            sizes="144px"
+            className="object-cover"
+          />
+        </Avatar>
 
         <h3 className="text-xl font-semibold text-foreground mb-3">{name}</h3>
 
-        {linkedIn && linkedIn !== "" && (
-          <Link
-            href={linkedIn}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mb-3 inline-block"
-          >
-            <FaLinkedin className="w-7 h-7 text-brand-blue hover:scale-110 transition-transform duration-300 hover:opacity-80" />
-          </Link>
+        {linkedIn && (
+          <Button asChild variant="plain" size="icon" className="mb-3">
+            <Link
+              href={linkedIn}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${name} on LinkedIn`}
+            >
+              <FaLinkedin className="size-7 text-brand-blue" aria-hidden="true" />
+            </Link>
+          </Button>
         )}
 
-        <p className="text-sm text-muted-foreground leading-relaxed px-4">{designation}</p>
+        <CardDescription className="px-4 leading-relaxed">{designation}</CardDescription>
       </CardContent>
     </Card>
   );

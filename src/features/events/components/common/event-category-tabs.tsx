@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode, useState } from "react";
+import { SectionHeading } from "@/components/sections";
 import {
   Select,
   SelectContent,
@@ -62,10 +63,12 @@ export function EventCategoryTabs({ categories }: { categories: EventCategory[] 
 
         return (
           <TabsContent key={category.id} value={category.id} className="mt-0">
-            <div className="mb-6 text-center md:text-left">
-              <h2 className="mb-1">{category.title}</h2>
-              <div className="mx-auto h-1 w-20 rounded-full bg-brand-blue md:mx-0" />
-            </div>
+            <SectionHeading
+              align="left"
+              size="sm"
+              title={category.title}
+              className="mx-auto mb-6 text-center md:mx-0 md:text-left"
+            />
 
             {hasEvents ? (
               <Grid events={evs} />

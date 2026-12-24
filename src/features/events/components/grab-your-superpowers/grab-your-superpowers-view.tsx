@@ -3,8 +3,8 @@
 import { AnimatePresence } from "framer-motion";
 import { Calendar, Clock, Sparkles } from "lucide-react";
 import { useState } from "react";
-import { MotionSection } from "@/components/layouts";
-import { Badge } from "@/components/ui/badge";
+import { MotionDiv } from "@/components/layouts";
+import { PageHero, Section } from "@/components/sections";
 import { StateDisplay } from "@/components/ui/state-display";
 import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
 import { useDebounce } from "@/hooks/use-debounce";
@@ -109,58 +109,44 @@ export function GrabYourSuperpowersView() {
 
   return (
     <div className="min-h-screen">
-      <section className="relative overflow-hidden py-4 md:py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-4xl mx-auto">
-            <Badge
-              variant="outline"
-              className="mb-6 border-2 border-brand-blue text-brand-blue font-bold text-sm py-2 px-4"
-            >
-              <Sparkles className="w-4 h-4 mr-2" />
-              Community Platform
-            </Badge>
-
-            <h1 className="mb-6">
-              µLearn <span className="text-brand-blue">Grab Your Superpowers</span>
-            </h1>
-
-            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8">
-              Weekly sessions to help you unlock new skills and superpowers, guided by mentors and
-              practitioners from across campuses.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <SearchAndFilter
-        search={searchInput}
-        onSearchChange={handleSearchChange}
-        selectedTags={[]}
-        onTagToggle={() => {}}
-        allTags={[]}
-        view={view}
+      <PageHero
+        title={
+          <>
+            µLearn <span className="text-brand-blue">Grab Your Superpowers</span>
+          </>
+        }
+        description="Weekly sessions to help you unlock new skills and superpowers, guided by mentors and practitioners from across campuses."
       />
 
-      <Tabs value={view} onValueChange={(value) => handleViewChange(value as ViewType)}>
-        <div className="flex justify-center py-4">
-          <TabsList>
-            <TabButton icon={Clock} label="Upcoming" value="upcoming" />
-            <TabButton icon={Calendar} label="Previous" value="previous" />
-          </TabsList>
-        </div>
+      <Section className="pt-0 md:pt-0">
+        <SearchAndFilter
+          search={searchInput}
+          onSearchChange={handleSearchChange}
+          selectedTags={[]}
+          onTagToggle={() => {}}
+          allTags={[]}
+          view={view}
+        />
 
-        <TabsContent value={view} className="mt-0">
-          <AnimatePresence mode="wait">
-            <MotionSection
-              key={view}
-              variants={motionVariants}
-              initial="initial"
-              animate="animate"
-              exit="exit"
-              transition={{ duration: 0.35 }}
-              className="py-12 pb-20"
-            >
-              <div className="max-w-7xl mx-auto px-4">
+        <Tabs value={view} onValueChange={(value) => handleViewChange(value as ViewType)}>
+          <div className="flex justify-center py-4">
+            <TabsList>
+              <TabButton icon={Clock} label="Upcoming" value="upcoming" />
+              <TabButton icon={Calendar} label="Previous" value="previous" />
+            </TabsList>
+          </div>
+
+          <TabsContent value={view} className="mt-0">
+            <AnimatePresence mode="wait">
+              <MotionDiv
+                key={view}
+                variants={motionVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                transition={{ duration: 0.35 }}
+                className="pt-8"
+              >
                 {isLoading && events.length === 0 ? (
                   <GenericEventCardSkeletonGrid />
                 ) : events.length > 0 ? (
@@ -189,11 +175,11 @@ export function GrabYourSuperpowersView() {
                   total={pagination.count ?? 0}
                   perPage={6}
                 />
-              </div>
-            </MotionSection>
-          </AnimatePresence>
-        </TabsContent>
-      </Tabs>
+              </MotionDiv>
+            </AnimatePresence>
+          </TabsContent>
+        </Tabs>
+      </Section>
     </div>
   );
 }

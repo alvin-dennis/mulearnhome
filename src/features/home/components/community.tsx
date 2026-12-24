@@ -39,15 +39,15 @@ export function Community() {
             className="text-center lg:text-left"
           />
 
-          <Link
-            href="https://discord.com/invite/gtech-mulearn-771670169691881483"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button variant={"default"} className="font-semibold px-6 py-3">
+          <Button asChild className="font-semibold px-6 py-3">
+            <Link
+              href="https://discord.com/invite/gtech-mulearn-771670169691881483"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Join our Discord
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </MotionDiv>
 
         <MotionDiv variants={fadeInUp} className="flex justify-center items-center">

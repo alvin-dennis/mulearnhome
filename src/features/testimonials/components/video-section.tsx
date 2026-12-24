@@ -1,9 +1,9 @@
 "use client";
 
-import { YouTubeEmbed } from "@next/third-parties/google";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { useRef, useState } from "react";
-import { MotionDiv, MuImage } from "@/components/layouts";
+import { MuImage } from "@/components/layouts";
+import { VideoCard } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { Carousel, type CarouselHandle, CarouselSlide } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
@@ -34,58 +34,33 @@ export function VideoSection({ testimonials }: VideoSectionProps) {
   if (!testimonials.length) return null;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 relative group">
-      {/* Main Player Container */}
+    <div>
       <div className="relative">
-        <MotionDiv
-          className="relative aspect-square md:aspect-video w-full rounded-[2rem] overflow-hidden shadow-2xl border-4 border-background/10"
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          {/* Force full expansion of the embed */}
-          <div className="absolute inset-0 w-full h-full bg-foreground">
-            <YouTubeEmbed
-              key={activeVideo.videoUrl}
-              videoid={activeVideo.videoUrl}
-              params="rel=0&modestbranding=1&playsinline=1&autoplay=0"
-              style="width: 100%; height: 100%; position: absolute; top: 0; left: 0; border: none; max-width: 100% !important; object-fit: contain;"
-            />
-          </div>
+        <VideoCard key={activeVideo.videoUrl} id={activeVideo.videoUrl} title={activeVideo.name} />
 
-          {/* Overlay Info - Adjusted for better visibility and design matching */}
-          <div className="hidden md:block absolute bottom-0 left-0 w-full p-8 sm:p-12 bg-gradient-to-t from-foreground/90 via-foreground/40 to-transparent pointer-events-none">
-            <div className="max-w-3xl">
-              <div className="flex items-center gap-4">
-                <div>
-                  <p className="text-primary-foreground font-bold text-base">{activeVideo.name}</p>
-                  <p className="text-primary-foreground text-sm">
-                    {activeVideo.role} {activeVideo.company && `• ${activeVideo.company}`}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </MotionDiv>
-
-        {/* Navigation Arrows */}
         <Button
           onClick={handlePrev}
-          variant="default"
           size="icon"
-          className="absolute left-6 top-1/2 -translate-y-1/2 opacity-100 -translate-x-4"
+          aria-label="Previous video"
+          className="absolute left-2 top-1/2 -translate-y-1/2"
         >
-          <ChevronLeft className="w-8 h-8" />
+          <ChevronLeft />
         </Button>
         <Button
           onClick={handleNext}
-          variant="default"
           size="icon"
-          className="absolute right-6 top-1/2 -translate-y-1/2 opacity-100 translate-x-4"
+          aria-label="Next video"
+          className="absolute right-2 top-1/2 -translate-y-1/2"
         >
-          <ChevronRight className="w-8 h-8" />
+          <ChevronRight />
         </Button>
+      </div>
+
+      <div className="mt-4 text-center">
+        <p className="font-bold text-foreground">{activeVideo.name}</p>
+        <p className="text-sm text-muted-foreground">
+          {activeVideo.role} {activeVideo.company && `• ${activeVideo.company}`}
+        </p>
       </div>
 
       <div className="mt-16">
@@ -101,12 +76,16 @@ export function VideoSection({ testimonials }: VideoSectionProps) {
               key={video.id}
               className="pl-6 flex-[0_0_83.333%] sm:flex-[0_0_50%] md:flex-[0_0_33.333%] lg:flex-[0_0_25%]"
             >
-              <button
+              <Button
                 type="button"
+                variant="plain"
                 onClick={() => goToIndex(index)}
+                aria-label={`Show video: ${video.name}`}
                 className={cn(
-                  "relative w-full rounded-3xl overflow-hidden aspect-video group transition-all duration-500 border-4",
-                  activeIndex === index ? "border-brand-blue scale-105 z-10" : "hover:scale-105",
+                  "group relative block h-auto w-full overflow-hidden rounded-3xl border-4 p-0 aspect-video duration-500",
+                  activeIndex === index
+                    ? "border-brand-blue scale-105 z-10"
+                    : "border-transparent hover:scale-105",
                 )}
               >
                 <MuImage
@@ -128,7 +107,7 @@ export function VideoSection({ testimonials }: VideoSectionProps) {
                     <Play className="w-5 h-5 fill-current" />
                   </div>
                 </div>
-              </button>
+              </Button>
               <div className="mt-4 px-2">
                 <p
                   className={cn(

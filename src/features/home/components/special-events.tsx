@@ -104,11 +104,9 @@ export function SpecialEvents() {
             )}
           </div>
           <div className="mt-12">
-            <Link href="/events">
-              <Button variant={"default"} className="px-8 py-3 font-semibold">
-                View All Events
-              </Button>
-            </Link>
+            <Button asChild className="px-8 py-3 font-semibold">
+              <Link href="/events">View All Events</Link>
+            </Button>
           </div>
         </MotionDiv>
       </MotionDiv>

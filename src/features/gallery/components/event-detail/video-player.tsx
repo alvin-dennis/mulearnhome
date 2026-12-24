@@ -1,5 +1,6 @@
 "use client";
 
+import { VideoCard } from "@/components/sections";
 import type { GalleryMediaItem } from "../../types/gallery.types";
 
 interface VideoPlayerProps {
@@ -54,30 +55,26 @@ export function VideoPlayer({ item }: VideoPlayerProps) {
 
   return (
     <div>
-      <div className="rounded-2xl overflow-hidden aspect-video bg-foreground">
-        {youtubeId ? (
-          <iframe
-            title={item.caption || "YouTube video"}
-            src={`https://www.youtube.com/embed/${youtubeId}`}
-            className="w-full h-full"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
-        ) : vimeoId ? (
-          <iframe
-            title={item.caption || "Vimeo video"}
-            src={`https://player.vimeo.com/video/${vimeoId}`}
-            className="w-full h-full"
-            allow="autoplay; fullscreen; picture-in-picture"
-            allowFullScreen
-          />
-        ) : (
-          <video controls poster={item.thumbnail} className="w-full h-full object-cover">
-            <source src={item.src} />
-            <track kind="captions" src={EMPTY_CAPTION_TRACK} srcLang="en" label="English" />
-          </video>
-        )}
-      </div>
+      {youtubeId ? (
+        <VideoCard id={youtubeId} title={item.caption || "YouTube video"} />
+      ) : (
+        <div className="rounded-2xl overflow-hidden aspect-video bg-foreground">
+          {vimeoId ? (
+            <iframe
+              title={item.caption || "Vimeo video"}
+              src={`https://player.vimeo.com/video/${vimeoId}`}
+              className="w-full h-full"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowFullScreen
+            />
+          ) : (
+            <video controls poster={item.thumbnail} className="w-full h-full object-cover">
+              <source src={item.src} />
+              <track kind="captions" src={EMPTY_CAPTION_TRACK} srcLang="en" label="English" />
+            </video>
+          )}
+        </div>
+      )}
 
       {item.caption && <p className="text-sm text-muted-foreground mt-2">{item.caption}</p>}
     </div>

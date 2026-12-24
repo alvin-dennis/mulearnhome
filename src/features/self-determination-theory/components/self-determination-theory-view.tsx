@@ -1,13 +1,13 @@
 import { Compass, Handshake, Info, type LucideIcon, Zap } from "lucide-react";
 import type { ReactNode } from "react";
-import { CtaBanner, FeatureCard, Section, SectionHeading } from "@/components/sections";
+import { CtaBanner, FeatureCard, PageHero, Section, SectionHeading } from "@/components/sections";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Badge, badgeVariants } from "@/components/ui/badge";
+import { badgeVariants } from "@/components/ui/badge";
 import { clientEnv } from "@/config/env.client";
 import { cn } from "@/lib/utils";
 
@@ -125,7 +125,7 @@ export function SelfDeterminationTheoryView() {
       />
 
       <Section className="py-6 sm:py-10 md:py-14">
-        <div className="relative flex min-h-80 flex-col justify-between overflow-hidden rounded-4xl bg-linear-to-br from-brand-blue/15 via-background to-brand-purple/15 p-7 sm:p-12 lg:min-h-112">
+        <div className="relative overflow-hidden rounded-4xl bg-linear-to-br from-brand-blue/15 via-background to-brand-purple/15">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-6 -top-6 h-80 w-80 sm:right-0"
@@ -135,33 +135,29 @@ export function SelfDeterminationTheoryView() {
             <div className="absolute right-10 top-2 h-28 w-28 rotate-45 rounded-3xl border border-background/50 bg-background/30 backdrop-blur-sm" />
           </div>
 
-          <Badge
-            variant="outline"
-            className="relative w-fit gap-2 rounded-full border-brand-blue/20 bg-background/60 px-3.5 py-1.5 uppercase tracking-[0.18em] text-brand-blue backdrop-blur"
-          >
-            <Info className="size-3.5 shrink-0" aria-hidden="true" />
-            <span>
-              The Science Behind <span className="normal-case">µ</span>Learn
-            </span>
-          </Badge>
-
-          <div className="relative mt-16 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
-            <h1 className="max-w-3xl text-3xl leading-[0.95] tracking-tight min-[375px]:text-4xl min-[420px]:text-5xl sm:text-7xl">
-              Self-Determination Theory <span className="text-brand-blue">(SDT)</span>
-            </h1>
-            <p className="max-w-xs text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Developed by{" "}
-              <strong className="font-semibold text-foreground">
-                Edward L. Deci &amp; Richard M. Ryan
-              </strong>
-              <br />
-              University of Rochester, 1985
-            </p>
-          </div>
+          <PageHero
+            badge={
+              <>
+                <Info aria-hidden="true" /> The Science Behind µLearn
+              </>
+            }
+            title={
+              <>
+                Self-Determination Theory <span className="text-brand-blue">(SDT)</span>
+              </>
+            }
+            description={
+              <>
+                Developed by <strong>Edward L. Deci &amp; Richard M. Ryan</strong>
+                <br />
+                University of Rochester, 1985
+              </>
+            }
+          />
         </div>
       </Section>
 
-      <Section className="max-w-4xl text-center">
+      <Section className="text-center">
         <p className="text-balance text-2xl font-medium leading-snug tracking-tight text-foreground sm:text-4xl sm:leading-snug">
           <span aria-hidden="true" className="text-brand-blue">
             →{" "}

@@ -8,13 +8,16 @@ import { Sparkles } from "./sparkles";
 
 interface CtaBannerProps {
   title: ReactNode;
-  description: ReactNode;
+  description?: ReactNode;
   action: { label: string; href: string; external?: boolean };
+  secondaryAction?: { label: string; href: string; external?: boolean };
   /** Optional art anchored to the bottom-right; without it the banner centers its copy. */
   image?: { src: string; alt: string; width: number; height: number };
 }
 
-export function CtaBanner({ title, description, action, image }: CtaBannerProps) {
+export function CtaBanner({ title, description, action, secondaryAction, image }: CtaBannerProps) {
+  const actions = secondaryAction ? [action, secondaryAction] : [action];
+
   return (
     <Section>
       <MotionDiv
@@ -43,17 +46,28 @@ export function CtaBanner({ title, description, action, image }: CtaBannerProps)
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-black leading-tight text-balance text-primary-foreground">
               {title}
             </h2>
-            <p className="mt-4 text-lg md:text-xl text-primary-foreground text-pretty">
-              {description}
-            </p>
-            <Button asChild variant="inverted" className="mt-8 h-11 px-7 text-base">
-              <Link
-                href={action.href}
-                {...(action.external && { target: "_blank", rel: "noopener noreferrer" })}
-              >
-                {action.label}
-              </Link>
-            </Button>
+            {description && (
+              <p className="mt-4 text-lg md:text-xl text-primary-foreground text-pretty">
+                {description}
+              </p>
+            )}
+            <div
+              className={cn(
+                "mt-8 flex flex-wrap justify-center gap-3",
+                image && "lg:justify-start",
+              )}
+            >
+              {actions.map(({ label, href, external }) => (
+                <Button key={label} asChild variant="inverted" className="h-11 px-7 text-base">
+                  <Link
+                    href={href}
+                    {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+                  >
+                    {label}
+                  </Link>
+                </Button>
+              ))}
+            </div>
           </div>
 
           {image && (

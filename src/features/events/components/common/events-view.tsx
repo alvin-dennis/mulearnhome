@@ -1,9 +1,8 @@
 "use client";
 
-import type { Variants } from "framer-motion";
 import { CalendarClock, Radio, Repeat, Star } from "lucide-react";
 import { useEffect, useState } from "react";
-import { MotionDiv } from "@/components/layouts";
+import { PageHero, Section } from "@/components/sections";
 import { events } from "../../data/events.data";
 import { useFeaturedEvents, usePublicEvents } from "../../hooks/events.hooks";
 import type { Event } from "../../types/events.types";
@@ -14,41 +13,21 @@ import { Pagination } from "./pagination";
 
 const PER_PAGE = 9;
 
-const fadeInUp: Variants = {
-  hidden: { opacity: 0, y: 50 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.42, 0, 0.58, 1] },
-  },
-};
-
 export function EventsView() {
   return (
-    <section className="px-6 py-8 md:px-12 min-h-screen">
-      <div className="max-w-7xl mx-auto mb-16">
-        <MotionDiv
-          initial="hidden"
-          animate="visible"
-          variants={fadeInUp}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="flex-1 w-full text-center px-2 sm:px-0"
-        >
-          <h1 className="text-[2.5rem] sm:text-[3rem] md:text-[3.75rem] lg:text-[4.5rem] text-foreground font-bold leading-tight mb-6">
+    <div className="min-h-screen">
+      <PageHero
+        title={
+          <>
             <span className="text-brand-blue">µLearn</span> Events
-          </h1>
-          <p className="text-base md:text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Several recurring activities are conducted at µLearn each week. There will be events
-            filled with stories, learning experiences, inspirations, and much more. Join in and
-            let&apos;s learn something new.
-          </p>
-        </MotionDiv>
-      </div>
-
-      <div className="mx-auto max-w-7xl">
+          </>
+        }
+        description="Several recurring activities are conducted at µLearn each week. There will be events filled with stories, learning experiences, inspirations, and much more. Join in and let's learn something new."
+      />
+      <Section className="pt-0 md:pt-0">
         <EventsList />
-      </div>
-    </section>
+      </Section>
+    </div>
   );
 }
 

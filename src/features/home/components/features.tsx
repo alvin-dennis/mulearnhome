@@ -131,16 +131,11 @@ export function Features() {
                 </CardContent>
 
                 <CardFooter className="flex-none justify-center">
-                  <Link
-                    href={feature.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full sm:w-auto"
-                  >
-                    <Button variant={"default"} className="px-4 py-2 font-semibold w-full">
+                  <Button asChild className="px-4 py-2 font-semibold w-full sm:w-auto">
+                    <Link href={feature.url} target="_blank" rel="noopener noreferrer">
                       {feature.cta}
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 </CardFooter>
               </Card>
             </MotionDiv>
