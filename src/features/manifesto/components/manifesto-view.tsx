@@ -10,14 +10,21 @@ export function ManifestoView() {
   return (
     <div className="overflow-x-hidden min-h-screen">
       <div className="relative min-h-[130px] flex flex-col md:flex-row bg-brand-blue mt-[6vw] md:h-[20vw] h-[50vw] pl-0 rounded-t-[1.2rem] md:rounded-none">
-        <MuImage src={bglogo} alt="" width={480} height={269} className="absolute w-2/3 md:w-120" />
+        <MuImage
+          src={bglogo}
+          alt=""
+          width={480}
+          height={269}
+          preload
+          className="absolute w-2/3 md:w-120"
+        />
         <div className="relative z-10 flex flex-col justify-center w-full md:w-4/5 pl-[1.2rem] md:pl-20 pt-[1.2rem] md:pt-12 h-full">
           <div className="bg-background/30 rounded-full pr-[6vw] md:pr-16 pl-[5vw] md:pl-8 py-[1vw] md:py-2 w-fit md:mb-4 uppercase text-primary-foreground text-xs md:text-[1.3vw] font-medium">
             Our Manifesto
           </div>
           <MotionH1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 30 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.8 }}
             style={{ fontFamily: "var(--font-blackopsone)" }}
             className="text-primary-foreground text-[9vw] drop-shadow-lg md:drop-shadow-none md:text-[6.5vw] leading-[1.5] md:leading-none"

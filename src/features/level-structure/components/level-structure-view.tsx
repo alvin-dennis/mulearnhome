@@ -38,6 +38,7 @@ export function LevelStructureView() {
           alt: "A µLearn astronaut leaping forward",
           width: 760,
           height: 903,
+          sizes: "(min-width: 1024px) 384px, (min-width: 640px) 320px, 240px",
         }}
         imageClassName="max-w-[15rem] sm:max-w-xs lg:max-w-sm"
       />

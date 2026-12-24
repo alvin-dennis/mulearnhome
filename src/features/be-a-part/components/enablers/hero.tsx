@@ -27,6 +27,7 @@ export function EnablersHero() {
         alt: "µLearn Campus Enabler",
         width: 830,
         height: 1100,
+        sizes: "(min-width: 1024px) 384px, (min-width: 640px) 320px, 240px",
       }}
       imageClassName="max-w-[15rem] sm:max-w-xs lg:max-w-sm"
     />

@@ -1,7 +1,6 @@
 import { MuLink } from "@/components/layouts";
 import { CtaBanner, PageHero, Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
-import { cdnUrl } from "@/shared";
 import { communityPartners } from "../data/community-partners.data";
 import type { Partner } from "../types";
 import { CommunityCard } from "./community-card";
@@ -22,7 +21,7 @@ export function CommunityPartnersView() {
           </Button>
         }
         image={{
-          src: cdnUrl("src/modules/Public/CommPartners/assets/Coding workshop.gif"),
+          src: "/assets/partners/coding-workshop.webp",
           alt: "Coding Workshop Animation",
           width: 500,
           height: 500,

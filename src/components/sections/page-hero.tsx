@@ -17,6 +17,7 @@ interface PageHeroProps {
     alt: string;
     width: number;
     height: number;
+    sizes?: string;
   };
   /** Width constraints for the illustration column — portrait art needs a narrower cap. */
   imageClassName?: string;
@@ -45,8 +46,8 @@ export function PageHero({
           )}
         >
           <MotionDiv
-            initial={image ? { opacity: 0, x: 30 } : { opacity: 0, y: 30 }}
-            animate={image ? { opacity: 1, x: 0 } : { opacity: 1, y: 0 }}
+            initial={{ y: 30 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             className={cn(
               "relative mx-auto text-center",
@@ -108,7 +109,10 @@ export function PageHero({
                 width={image.width}
                 height={image.height}
                 preload
-                sizes="(min-width: 1280px) 584px, (min-width: 1024px) 50vw, (min-width: 640px) 576px, 70vw"
+                sizes={
+                  image.sizes ??
+                  "(min-width: 1280px) 584px, (min-width: 1024px) 50vw, (min-width: 640px) 576px, 70vw"
+                }
               />
             </MotionDiv>
           )}

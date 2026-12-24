@@ -1,7 +1,6 @@
 import { MuLink } from "@/components/layouts";
 import { PageHero } from "@/components/sections";
 import { Button } from "@/components/ui/button";
-import { cdnUrl } from "@/shared";
 
 export const Hero = () => {
   return (
@@ -23,7 +22,7 @@ export const Hero = () => {
         </>
       }
       image={{
-        src: cdnUrl("/src/modules/Public/ArtOfTeaching/assets/Teaching.gif"),
+        src: "/assets/artofteaching/teaching.webp",
         alt: "Art of Teaching Illustration",
         width: 500,
         height: 500,

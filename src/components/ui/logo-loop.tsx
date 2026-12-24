@@ -269,6 +269,10 @@ export const LogoLoop = React.memo<LogoLoopProps>(
     const renderLogoItem = useCallback(
       (item: LogoItem, key: React.Key) => {
         const isNodeItem = "node" in item;
+        const { width: itemWidth, height: itemHeight } = item as any;
+        const imageHeight = scaleOnHover ? logoHeight * 1.2 : logoHeight;
+        const imageWidth =
+          itemWidth && itemHeight ? (imageHeight * itemWidth) / itemHeight : logoHeight * 3;
 
         const content = isNodeItem ? (
           <span
@@ -294,8 +298,8 @@ export const LogoLoop = React.memo<LogoLoopProps>(
             )}
             src={(item as any).src}
             sizes={(item as any).sizes}
-            width={(item as any).width ?? logoHeight * 3}
-            height={(item as any).height ?? logoHeight}
+            width={Math.ceil(imageWidth)}
+            height={Math.ceil(imageHeight)}
             alt={(item as any).alt ?? ""}
             title={(item as any).title}
             draggable={false}

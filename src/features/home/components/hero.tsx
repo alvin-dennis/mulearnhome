@@ -18,9 +18,8 @@ const fadeInUp: Variants = {
 };
 
 const textVariant: Variants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { y: 20 },
   visible: (custom: number) => ({
-    opacity: 1,
     y: 0,
     transition: { delay: custom * 0.05, duration: 0.3 },
   }),

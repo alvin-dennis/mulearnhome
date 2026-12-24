@@ -14,9 +14,11 @@ export const CompanyPartnersSection = () => {
       />
       <div className="mt-12 space-y-6 overflow-hidden">
         <LogoLoop
-          logos={CompanyPartnersData.map((company) => ({
-            src: company.image,
-            alt: company.title,
+          logos={CompanyPartnersData.map(({ image, title, width, height }) => ({
+            src: image,
+            alt: title,
+            width,
+            height,
           }))}
           speed={30}
           direction="left"
@@ -29,9 +31,11 @@ export const CompanyPartnersSection = () => {
           ariaLabel="Company partners row 1"
         />
         <LogoLoop
-          logos={CompanyPartners1.map((company) => ({
-            src: company.image,
-            alt: company.title,
+          logos={CompanyPartners1.map(({ image, title, width, height }) => ({
+            src: image,
+            alt: title,
+            width,
+            height,
           }))}
           speed={25}
           direction="right"

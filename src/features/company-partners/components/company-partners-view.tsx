@@ -1,7 +1,6 @@
 import { MuLink } from "@/components/layouts";
 import { CtaBanner, PageHero, Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
-import { cdnUrl } from "@/shared";
 import { CompanyPartner } from "../data/company-partners.data";
 import { CompanyCard } from "./company-card";
 
@@ -21,7 +20,7 @@ export function CompanyPartnersView() {
           </Button>
         }
         image={{
-          src: cdnUrl("/src/modules/Public/CompanyPartners/assets/Connecting teams.gif"),
+          src: "/assets/partners/connecting-teams.webp",
           alt: "Connecting teams",
           width: 500,
           height: 500,

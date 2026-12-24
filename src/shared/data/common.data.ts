@@ -24,6 +24,7 @@ export const navItems = [
         { label: "In50Hours", href: "/in50hours" },
         { label: "Trivial Ideas", href: "/trivial-ideas" },
         { label: "KKEM", href: "/kkem" },
+        { label: "YIP", href: "/yip" },
       ],
       Others: [
         {

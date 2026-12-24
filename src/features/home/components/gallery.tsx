@@ -103,7 +103,11 @@ const RotatingImage = ({
               alt={images[currentIndex].alt}
               fill
               className="object-cover"
-              sizes="(min-width: 1280px) 608px, (min-width: 768px) 50vw, 100vw"
+              sizes={
+                className.includes("col-span-1")
+                  ? "(min-width: 1024px) 450px, (min-width: 768px) 60vw, 100vw"
+                  : "(min-width: 1280px) 608px, (min-width: 768px) 50vw, 100vw"
+              }
             />
           )}
         </MotionDiv>

@@ -1,79 +1,26 @@
-import type { ReactNode } from "react";
 import { MuImage, MuLink } from "@/components/layouts";
 import { CtaBanner, PageHero, SplitSection, StepsSection } from "@/components/sections";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { cdnUrl } from "@/shared";
 import { yip } from "../data/yip.data";
 
 const YIP_URL = "https://yip.kerala.gov.in/";
 const asset = (name: string) => cdnUrl(`src/modules/Public/yip/assets/${name}`);
 
-function highlight(text: string, phrases: string[]) {
-  return phrases.reduce<ReactNode[]>(
-    (parts, phrase) =>
-      parts.flatMap<ReactNode>((part) => {
-        if (typeof part !== "string") return [part];
-        return part.split(phrase).flatMap<ReactNode>((piece, index) =>
-          index === 0
-            ? [piece]
-            : [
-                <strong key={`${phrase}-${piece}`} className="text-brand-blue">
-                  {phrase}
-                </strong>,
-                piece,
-              ],
-        );
-      }),
-    [text],
-  );
-}
-
-const steps = yip.map(({ title, description, link, highlights = [] }) => ({
-  title,
-  description: link ? (
-    <>
-      <MuLink href={link.href} className="font-bold text-brand-blue hover:underline">
-        {link.text}
-      </MuLink>
-      {highlight(description.slice(link.text.length), highlights)}
-    </>
-  ) : (
-    highlight(description, highlights)
-  ),
-}));
-
 export function YipView() {
   return (
     <div className="min-h-screen">
       <PageHero
-        badge="Young Innovators Programme 5.0"
+        badge="Held every year since 2018"
         title={
           <>
-            Kerala&apos;s Biggest{" "}
-            <span className="text-brand-blue">Innovation Celebration is here!</span>
+            Young <span className="text-brand-blue">Innovators</span> Programme
           </>
         }
-        description={
-          <>
-            <p>
-              YIP 5.0 is here and{" "}
-              <strong className="text-brand-blue">
-                it&apos;s bigger and more impactful than ever before!
-              </strong>{" "}
-              Backed by the Kerala government.
-            </p>
-            <p className="mt-4">
-              This year&apos;s initiative provides an incredible opportunity for{" "}
-              <strong className="text-brand-blue">college and university students</strong> to
-              showcase their innovation skills and create{" "}
-              <strong className="text-brand-blue">real-world impact</strong>.
-            </p>
-          </>
-        }
+        description="YIP is a yearly Government of Kerala initiative by K-DISC, where students solve real-world problems together. µLearn was part of YIP 5.0 in 2022."
         actions={
           <Button asChild size="lg">
-            <MuLink href={YIP_URL}>Apply Now</MuLink>
+            <MuLink href={YIP_URL}>Visit the YIP Website</MuLink>
           </Button>
         }
         image={{
@@ -85,26 +32,10 @@ export function YipView() {
         imageClassName="max-w-xs lg:max-w-md"
       />
 
-      <SplitSection title="Download the YIP App Now!">
-        <Card className="flex items-center justify-center gap-8 border-brand-blue/10 p-8 shadow-lg">
-          <MuImage
-            src={asset("cat.png")}
-            alt="Mascot"
-            width={243}
-            height={273}
-            className="hidden w-40 scale-x-[-1] sm:block"
-          />
-          <MuImage
-            src={asset("qrcode.png")}
-            alt="YIP App QR code"
-            width={317}
-            height={317}
-            className="w-48"
-          />
-        </Card>
-      </SplitSection>
-
-      <SplitSection reverse title="Brainstorm, Collaborate, And Create">
+      <SplitSection
+        title="Brainstorm, Collaborate, And Create"
+        description="School and college students showcase their innovation skills and create real-world impact."
+      >
         <MuImage
           src={asset("Starting%20a%20business%20project-amico.png")}
           alt="Students collaborating illustration"
@@ -115,12 +46,20 @@ export function YipView() {
         />
       </SplitSection>
 
-      <StepsSection title="YIP Idea Registration Procedure" steps={steps} />
+      <StepsSection
+        title={
+          <>
+            How <span className="text-brand-blue">YIP</span> Works
+          </>
+        }
+        description="Every edition takes teams from a real-world problem to a state level win."
+        steps={yip}
+      />
 
       <CtaBanner
-        title="Pitch your ideas and work alongside industry experts to solve real-life problems."
-        description="Get valuable feedback and mentorship to refine your solutions and make a meaningful impact."
-        action={{ label: "Apply Now", href: YIP_URL }}
+        title="YIP comes back every year"
+        description="Find the latest edition, themes and dates on the official YIP website."
+        action={{ label: "Visit the YIP Website", href: YIP_URL }}
         image={{
           src: asset("box_fourimg.png"),
           alt: "Team pitching illustration",

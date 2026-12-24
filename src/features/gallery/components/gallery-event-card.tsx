@@ -5,9 +5,10 @@ import type { GalleryEvent } from "../types/gallery.types";
 
 interface GalleryEventCardProps {
   event: GalleryEvent;
+  preload?: boolean;
 }
 
-export function GalleryEventCard({ event }: GalleryEventCardProps) {
+export function GalleryEventCard({ event, preload }: GalleryEventCardProps) {
   return (
     <MuLink href={`/gallery/${event.slug}`}>
       <Card className="flex flex-col overflow-hidden rounded-2xl border-border/50 shadow-sm transition-all duration-300 hover:border-brand-blue hover:shadow-xl">
@@ -17,6 +18,7 @@ export function GalleryEventCard({ event }: GalleryEventCardProps) {
             alt={event.name}
             width={600}
             height={400}
+            preload={preload}
             sizes="(min-width: 1024px) 395px, (min-width: 640px) 50vw, 100vw"
             className="w-full aspect-video object-cover"
           />

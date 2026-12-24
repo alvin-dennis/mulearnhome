@@ -5,6 +5,7 @@ import type { Event } from "@/features/events";
 
 interface Props {
   event: Event;
+  preload?: boolean;
 }
 
 function VenueIcon({ venueType, className }: { venueType?: string; className?: string }) {
@@ -36,7 +37,7 @@ function categorySlug(label: string) {
   return KNOWN_CATEGORY_SLUGS.has(slug) ? slug : "others";
 }
 
-export function EventCard({ event }: Props) {
+export function EventCard({ event, preload }: Props) {
   const href = event.link ?? "/events";
 
   return (
@@ -55,6 +56,7 @@ export function EventCard({ event }: Props) {
             src={event.image || "/assets/events/fallback.webp"}
             alt=""
             fill
+            preload={preload}
             sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
             className="object-cover group-hover:scale-105 transition-transform duration-500"
           />

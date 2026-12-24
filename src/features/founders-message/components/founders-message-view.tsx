@@ -163,8 +163,8 @@ export function FoundersMessageView() {
               <MuImage
                 src="/assets/founders-message/deepu-s-nath.webp"
                 alt="Deepu S Nath"
-                width={100}
-                height={100}
+                width={64}
+                height={64}
                 className="w-full h-full object-cover"
               />
             </div>
