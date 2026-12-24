@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { MuLink } from "@/components/layouts";
 import { PageHero } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 
@@ -15,9 +15,7 @@ export const CompanyHero = () => {
       description="A µLearn Company Partner is an organization that collaborates with µLearn to discover skilled learners, offer job or internship opportunities, and engage with our talent community."
       actions={
         <Button asChild className="font-semibold">
-          <Link href={COMPANY_PARTNER_URL} target="_blank" rel="noopener noreferrer">
-            Join as a Company Partner
-          </Link>
+          <MuLink href={COMPANY_PARTNER_URL}>Join as a Company Partner</MuLink>
         </Button>
       }
       image={{

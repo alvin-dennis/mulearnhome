@@ -1,17 +1,18 @@
 import type { LucideIcon } from "lucide-react";
-import { MotionLi } from "@/components/layouts";
+import { MotionLi, MuLink } from "@/components/layouts";
 
 export interface IconListItem {
   icon: LucideIcon;
   title: string;
   description?: string;
+  href?: string;
 }
 
 /** A single card of icon rows separated by hairlines — for short lists that don't need a card each. */
 export function IconList({ items }: { items: IconListItem[] }) {
   return (
     <ul className="divide-y divide-brand-blue/10 rounded-3xl border border-brand-blue/10 bg-card shadow-sm">
-      {items.map(({ icon: Icon, title, description }, index) => (
+      {items.map(({ icon: Icon, title, description, href }, index) => (
         <MotionLi
           key={title}
           initial={{ opacity: 0, y: 16 }}
@@ -25,7 +26,17 @@ export function IconList({ items }: { items: IconListItem[] }) {
           </span>
           <div className={description ? "" : "self-center"}>
             <p className="text-lg font-semibold leading-snug text-foreground">{title}</p>
-            {description && <p className="mt-1 text-muted-foreground">{description}</p>}
+            {description && (
+              <p className="mt-1 text-muted-foreground">
+                {href ? (
+                  <MuLink href={href} className="text-brand-blue underline underline-offset-4">
+                    {description}
+                  </MuLink>
+                ) : (
+                  description
+                )}
+              </p>
+            )}
           </div>
         </MotionLi>
       ))}

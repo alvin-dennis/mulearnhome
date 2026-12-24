@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { MuImage } from "@/components/layouts";
+import { MuImage, MuLink } from "@/components/layouts";
 import { cdnUrl } from "@/shared";
 import type { CommunityCardProps } from "../types";
 
@@ -13,7 +12,6 @@ export const CommunityCard: React.FC<CommunityCardProps> = ({ name, image, link,
         width={200}
         height={100}
         sizes="64px"
-        unoptimized
       />
       <span className="text-muted-foreground text-[0.9rem] text-right font-semibold w-[150px]">
         {name}
@@ -24,11 +22,11 @@ export const CommunityCard: React.FC<CommunityCardProps> = ({ name, image, link,
   return (
     <div className="my-4 max-w-xs shadow-[1px_1px_45px_-5px_rgba(0,0,0,0.08)] p-4 rounded-xl h-24 flex items-center justify-evenly bg-background">
       {link ? (
-        <a href={link} target="_blank" rel="noopener noreferrer">
+        <MuLink href={link} newTab>
           {content}
-        </a>
+        </MuLink>
       ) : customlink ? (
-        <Link href={customlink}>{content}</Link>
+        <MuLink href={customlink}>{content}</MuLink>
       ) : (
         content
       )}

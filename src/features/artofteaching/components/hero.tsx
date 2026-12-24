@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { MuLink } from "@/components/layouts";
 import { PageHero } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { cdnUrl } from "@/shared";
@@ -15,10 +15,10 @@ export const Hero = () => {
       actions={
         <>
           <Button asChild className="font-semibold">
-            <Link href="#what-is-art-of-teaching">Explore More</Link>
+            <MuLink href="#what-is-art-of-teaching">Explore More</MuLink>
           </Button>
           <Button asChild variant="outline">
-            <Link href="/be-a-part/enablers">Enablers</Link>
+            <MuLink href="/be-a-part/enablers">Enablers</MuLink>
           </Button>
         </>
       }

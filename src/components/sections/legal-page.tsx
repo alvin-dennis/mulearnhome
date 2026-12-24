@@ -1,4 +1,4 @@
-import { SanitizedHtml } from "@/components/ui/sanitized-html";
+import { RichText } from "@/components/ui/rich-text";
 import { cn } from "@/lib/utils";
 import { Section } from "./section";
 
@@ -12,7 +12,7 @@ type LegalPageProps = {
 
 const Paragraphs = ({ content = [] }: { content?: string | string[] }) =>
   (Array.isArray(content) ? content : content.split("\n\n").filter(Boolean)).map((paragraph) => (
-    <SanitizedHtml key={paragraph} as="p" className="leading-7" text={paragraph} />
+    <RichText key={paragraph} as="p" className="leading-7" text={paragraph} />
   ));
 
 export function LegalPage({
@@ -49,12 +49,7 @@ export function LegalPage({
               {subsections.length > 0 && (
                 <ol className="ml-6 list-[lower-roman] space-y-3">
                   {subsections.map((clause) => (
-                    <SanitizedHtml
-                      key={clause}
-                      as="li"
-                      className="pl-2 leading-relaxed"
-                      text={clause}
-                    />
+                    <RichText key={clause} as="li" className="pl-2 leading-relaxed" text={clause} />
                   ))}
                 </ol>
               )}

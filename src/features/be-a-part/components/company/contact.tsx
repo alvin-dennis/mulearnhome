@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { MuLink } from "@/components/layouts";
 import { Section } from "@/components/sections";
 
 export const Contact = () => {
@@ -6,12 +6,12 @@ export const Contact = () => {
     <Section className="pt-0 text-center md:pt-0">
       <p className="text-lg text-muted-foreground md:text-xl">
         Questions about partnering? Email{" "}
-        <Link
+        <MuLink
           href="mailto:info@mulearn.org"
           className="font-semibold text-brand-blue hover:underline"
         >
           info@mulearn.org
-        </Link>
+        </MuLink>
       </p>
     </Section>
   );

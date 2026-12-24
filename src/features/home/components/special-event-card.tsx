@@ -2,7 +2,7 @@
 
 import { Calendar, Clock, MapPin } from "lucide-react";
 import { useState } from "react";
-import { MuImage } from "@/components/layouts";
+import { MuImage, MuLink } from "@/components/layouts";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -88,12 +88,10 @@ export const SpecialEventCard: React.FC<{ specialevent: SpecialEvent }> = ({ spe
           </CardContent>
 
           <DialogFooter className="px-6 pb-6">
-            <Button
-              variant={"default"}
-              className="font-semibold py-3 px-6 w-full"
-              onClick={() => window.open(specialevent.link, "_blank")}
-            >
-              Explore More
+            <Button asChild variant={"default"} className="font-semibold py-3 px-6 w-full">
+              <MuLink href={specialevent.link} newTab>
+                Explore More
+              </MuLink>
             </Button>
           </DialogFooter>
         </DialogContent>

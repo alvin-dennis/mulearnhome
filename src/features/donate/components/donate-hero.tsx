@@ -1,3 +1,4 @@
+import { MuLink } from "@/components/layouts";
 import { PageHero } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { cdnUrl } from "@/shared";
@@ -15,16 +16,10 @@ export function DonateHero() {
       actions={
         <>
           <Button asChild size="lg">
-            <a href="#donate-form">Donate now</a>
+            <MuLink href="#donate-form">Donate now</MuLink>
           </Button>
           <Button asChild size="lg" variant="outline">
-            <a
-              target="_blank"
-              href="https://youtu.be/6vewFUcWk_A?si=F9nW2zL9tpIvejvl"
-              rel="noopener"
-            >
-              Watch Video
-            </a>
+            <MuLink href="https://youtu.be/6vewFUcWk_A">Watch Video</MuLink>
           </Button>
         </>
       }
@@ -33,7 +28,6 @@ export function DonateHero() {
         alt: "µLearn community members collaborating",
         width: 1200,
         height: 800,
-        optimize: true,
       }}
       maskClassName="mask-b-from-100% rounded-3xl shadow-xl"
     />

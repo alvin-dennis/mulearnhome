@@ -150,8 +150,8 @@ export function InspirationStationView() {
         image={{
           src: "/assets/isr/isr.svg",
           alt: "Inspiration Station Radio Illustration",
-          width: 500,
-          height: 500,
+          width: 600,
+          height: 600,
         }}
         imageClassName="max-w-sm lg:max-w-lg"
       />

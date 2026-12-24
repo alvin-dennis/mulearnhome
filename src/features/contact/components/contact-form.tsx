@@ -5,8 +5,11 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { toast } from "sonner";
+import { MuLink } from "@/components/layouts";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
+import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -17,10 +20,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { contactIntentSchema } from "../schemas";
 
 export function ContactForm() {
   const searchParams = useSearchParams();
-  const initialIntent = searchParams?.get("intent") || "";
+  const initialIntent = contactIntentSchema.safeParse(searchParams?.get("intent")).data ?? "";
 
   const [formData, setFormData] = useState({
     intent: initialIntent,
@@ -54,6 +58,7 @@ export function ContactForm() {
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [sentMessage, setSentMessage] = useState("");
   const { executeRecaptcha } = useGoogleReCaptcha();
 
   const intents = [
@@ -160,6 +165,7 @@ export function ContactForm() {
     if (!validateForm()) return;
 
     setIsSubmitting(true);
+    setSentMessage("");
 
     const isHuman = await verifyRecaptcha();
     if (!isHuman) {
@@ -180,7 +186,10 @@ export function ContactForm() {
       const data = await response.json();
 
       if (data.success) {
-        toast.success(data.message || "Thank you for your message! We'll get back to you soon.");
+        const successMessage =
+          data.message || "Thank you for your message! We'll get back to you soon.";
+        toast.success(successMessage);
+        setSentMessage(successMessage);
 
         // Reset form on success
         setFormData({
@@ -331,7 +340,7 @@ export function ContactForm() {
                     setFormData((prev) => ({ ...prev, campusChapter: value }))
                   }
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="campusChapter" className="w-full">
                     <SelectValue placeholder="Select status" />
                   </SelectTrigger>
                   <SelectContent>
@@ -367,6 +376,7 @@ export function ContactForm() {
                 <Input
                   id="organization"
                   name="organization"
+                  autoComplete="organization"
                   value={formData.organization}
                   onChange={handleChange}
                   placeholder="Your organization name"
@@ -381,7 +391,7 @@ export function ContactForm() {
                     if (errors.organizationType) setErrors((p) => ({ ...p, organizationType: "" }));
                   }}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="organizationType" className="w-full">
                     <SelectValue placeholder="Select organization type" />
                   </SelectTrigger>
                   <SelectContent>
@@ -404,7 +414,7 @@ export function ContactForm() {
                     if (errors.focusArea) setErrors((p) => ({ ...p, focusArea: "" }));
                   }}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="focusArea" className="w-full">
                     <SelectValue placeholder="Select focus area" />
                   </SelectTrigger>
                   <SelectContent>
@@ -449,7 +459,7 @@ export function ContactForm() {
                     if (errors.programType) setErrors((p) => ({ ...p, programType: "" }));
                   }}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="programType" className="w-full">
                     <SelectValue placeholder="Select program type" />
                   </SelectTrigger>
                   <SelectContent>
@@ -572,9 +582,9 @@ export function ContactForm() {
                 <Input
                   id="eventDate"
                   name="eventDate"
+                  type="date"
                   value={formData.eventDate}
                   onChange={handleChange}
-                  placeholder="Expected date"
                 />
               </div>
             </div>
@@ -604,9 +614,9 @@ export function ContactForm() {
                 <Input
                   id="deadline"
                   name="deadline"
+                  type="date"
                   value={formData.deadline}
                   onChange={handleChange}
-                  placeholder="Submission deadline"
                 />
               </div>
             </div>
@@ -629,7 +639,7 @@ export function ContactForm() {
                   if (errors.issueCategory) setErrors((p) => ({ ...p, issueCategory: "" }));
                 }}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger id="issueCategory" className="w-full">
                   <SelectValue placeholder="Select issue category" />
                 </SelectTrigger>
                 <SelectContent>
@@ -652,114 +662,96 @@ export function ContactForm() {
   };
 
   return (
-    <div className="bg-background rounded-xl shadow-lg p-6">
+    <Card className="p-6 shadow-lg">
       <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="space-y-2">
-          <Label htmlFor="intent" className="text-base font-semibold">
-            I am here to...
-          </Label>
-          <Select
-            value={formData.intent}
-            onValueChange={(value) => {
-              setFormData((prev) => ({ ...prev, intent: value }));
-              if (errors.intent) setErrors((p) => ({ ...p, intent: "" }));
-            }}
+        <Select
+          value={formData.intent}
+          onValueChange={(value) => {
+            setFormData((prev) => ({ ...prev, intent: value }));
+            if (errors.intent) setErrors((p) => ({ ...p, intent: "" }));
+          }}
+        >
+          <FormField
+            id="intent"
+            label="I am here to..."
+            labelClassName="text-base font-semibold"
+            required
+            error={errors.intent}
           >
-            <SelectTrigger className={`w-full ${errors.intent ? "border-destructive" : ""}`}>
+            <SelectTrigger className="w-full">
               <SelectValue placeholder="Select one" />
             </SelectTrigger>
-            <SelectContent>
-              {intents
-                .filter((option) => option.value !== "")
-                .map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
-                    {option.label}
-                  </SelectItem>
-                ))}
-            </SelectContent>
-          </Select>
-          {errors.intent && <p className="text-sm text-destructive">{errors.intent}</p>}
-        </div>
+          </FormField>
+          <SelectContent>
+            {intents
+              .filter((option) => option.value !== "")
+              .map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+          </SelectContent>
+        </Select>
 
         {formData.intent && renderConditionalFields()}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="name">Full Name *</Label>
+            <FormField id="name" label="Full Name" required error={errors.name}>
               <Input
-                id="name"
                 name="name"
+                autoComplete="name"
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="Enter your full name"
-                className={errors.name ? "border-destructive" : ""}
               />
-              {errors.name && <p className="text-sm text-destructive">{errors.name}</p>}
-            </div>
+            </FormField>
 
-            <div className="space-y-2">
-              <Label htmlFor="email">Email Address *</Label>
+            <FormField id="email" label="Email Address" required error={errors.email}>
               <Input
-                id="email"
                 name="email"
                 type="email"
+                autoComplete="email"
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="Enter your email address"
-                className={errors.email ? "border-destructive" : ""}
               />
-              {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
-            </div>
+            </FormField>
           </div>
 
           <div className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="phone">Phone Number</Label>
+            <FormField id="phone" label="Phone Number" error={errors.phone}>
               <Input
-                id="phone"
                 name="phone"
                 type="tel"
+                autoComplete="tel"
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="e.g. +91 9876543210 or +1 555 123 4567"
-                className={errors.phone ? "border-red-500" : ""}
-                aria-invalid={!!errors.phone}
-                aria-describedby={errors.phone ? "phone-error" : undefined}
+                placeholder="e.g. +91 9876543210"
               />
-              {errors.phone && (
-                <p id="phone-error" className="text-sm text-red-600">
-                  {errors.phone}
-                </p>
-              )}
-            </div>
+            </FormField>
 
-            <div className="space-y-2">
-              <Label htmlFor="region">Country/Region</Label>
+            <FormField id="region" label="Country/Region">
               <Input
-                id="region"
                 name="region"
+                autoComplete="country-name"
                 value={formData.region}
                 onChange={handleChange}
                 placeholder="Your country/region"
               />
-            </div>
+            </FormField>
           </div>
         </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="message">Message / Brief Description *</Label>
+        <FormField id="message" label="Message / Brief Description" required error={errors.message}>
           <Textarea
-            id="message"
             name="message"
             value={formData.message}
             onChange={handleChange}
             placeholder="Tell us about your query or provide a brief description..."
             rows={5}
-            className={`w-full ${errors.message ? "border-destructive" : ""}`}
           />
-          {errors.message && <p className="text-sm text-destructive">{errors.message}</p>}
-        </div>
+        </FormField>
 
         <div className="space-y-2">
           <div className="flex items-start space-x-3">
@@ -768,22 +760,24 @@ export function ContactForm() {
               name="consent"
               checked={formData.consent}
               onChange={handleChange}
+              aria-required
+              aria-invalid={errors.consent ? true : undefined}
+              aria-describedby={errors.consent ? "consent-error" : undefined}
               className="mt-1"
             />
             <Label htmlFor="consent" className="text-sm text-muted-foreground font-normal">
               I agree to the{" "}
-              <a
-                href="/privacy-policy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-brand-blue hover:underline"
-              >
+              <MuLink href="/privacy-policy" newTab className="text-brand-blue hover:underline">
                 privacy policy
-              </a>{" "}
+              </MuLink>{" "}
               and to be contacted about my query. <span className="text-red-500">*</span>
             </Label>
           </div>
-          {errors.consent && <p className="text-sm text-destructive">{errors.consent}</p>}
+          {errors.consent && (
+            <p id="consent-error" className="text-sm text-destructive">
+              {errors.consent}
+            </p>
+          )}
         </div>
 
         <Button
@@ -804,6 +798,14 @@ export function ContactForm() {
           )}
         </Button>
       </form>
-    </div>
+
+      <div role="status">
+        {sentMessage && (
+          <p className="mt-6 rounded-lg bg-brand-blue/10 p-4 text-center font-medium text-foreground">
+            {sentMessage}
+          </p>
+        )}
+      </div>
+    </Card>
   );
 }

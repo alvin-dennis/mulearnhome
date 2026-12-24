@@ -84,9 +84,7 @@ export function Roles() {
                         width={300}
                         height={200}
                         className="w-full max-sm:aspect-6/5 sm:min-h-[220px] object-cover rounded-t-lg"
-                        loading="lazy"
-                        quality={75}
-                        sizes="(max-width: 768px) 100vw, 250px"
+                        sizes="(min-width: 640px) 290px, 50vw"
                       />
                     </CardHeader>
                     <CardContent className="p-3 sm:p-5 text-center">

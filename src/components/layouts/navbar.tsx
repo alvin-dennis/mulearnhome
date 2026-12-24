@@ -1,7 +1,6 @@
 "use client";
 
 import { ExternalLink, Menu } from "lucide-react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -27,6 +26,7 @@ import { cn, isExternalUrl } from "@/lib/utils";
 import type { SubItem } from "@/shared";
 import { navItems } from "@/shared";
 import { Logo } from "./logo";
+import { MuLink } from "./mu-link";
 
 type NavItem = (typeof navItems)[number];
 
@@ -41,9 +41,9 @@ export function Navbar() {
     <div className="sticky top-0 z-40 w-full bg-background p-2 shadow-sm">
       {/* Desktop */}
       <nav className="hidden h-20 w-full items-center justify-between px-12 xl:flex">
-        <Link href="/" className="flex shrink-0 items-center">
-          <Logo width={170} height={170} priority className="h-auto" />
-        </Link>
+        <MuLink href="/" className="flex shrink-0 items-center">
+          <Logo width={256} height={69} />
+        </MuLink>
 
         <NavigationMenu>
           <NavigationMenuList className="gap-6 space-x-0 min-[1360px]:gap-8">
@@ -53,7 +53,9 @@ export function Navbar() {
 
         <div className="flex shrink-0 items-center gap-2">
           <Button asChild className="px-8 py-2 text-lg font-semibold">
-            <Link href={clientEnv.NEXT_PUBLIC_APP_URL}>Join µLearn</Link>
+            <MuLink href={clientEnv.NEXT_PUBLIC_APP_URL} newTab={false}>
+              Join µLearn
+            </MuLink>
           </Button>
         </div>
       </nav>
@@ -61,9 +63,9 @@ export function Navbar() {
       {/* Mobile */}
       <div className="xl:hidden">
         <div className="flex items-center justify-between p-4">
-          <Link href="/" className="flex shrink-0 items-center">
-            <Logo width={120} height={40} priority className="h-auto w-auto max-w-[120px]" />
-          </Link>
+          <MuLink href="/" className="flex shrink-0 items-center">
+            <Logo width={120} height={32} />
+          </MuLink>
           <Sheet
             open={open}
             onOpenChange={(next) => {
@@ -116,8 +118,9 @@ export function Navbar() {
                         </button>
                       ) : (
                         <SheetClose asChild>
-                          <Link
+                          <MuLink
                             href={item.href ?? "#"}
+                            newTab={false}
                             aria-current={item.href === pathname ? "page" : undefined}
                             className="block w-full py-4 text-left text-[1.1rem] font-medium text-muted-foreground transition-all duration-300 hover:rounded-lg hover:bg-background hover:pl-4 hover:text-brand-blue"
                           >
@@ -126,7 +129,7 @@ export function Navbar() {
                             >
                               <NavLabel label={item.label} href={item.href} />
                             </span>
-                          </Link>
+                          </MuLink>
                         </SheetClose>
                       )}
                     </li>
@@ -152,8 +155,9 @@ export function Navbar() {
                             {(items as SubItem[]).map((subItem) => (
                               <li key={subItem.label}>
                                 <SheetClose asChild>
-                                  <Link
+                                  <MuLink
                                     href={subItem.href}
+                                    newTab={false}
                                     prefetch
                                     aria-current={subItem.href === pathname ? "page" : undefined}
                                     className="block w-full py-2 text-left text-muted-foreground transition-all duration-300 hover:pl-2 hover:text-brand-blue"
@@ -166,7 +170,7 @@ export function Navbar() {
                                     >
                                       <NavLabel label={subItem.label} href={subItem.href} />
                                     </span>
-                                  </Link>
+                                  </MuLink>
                                 </SheetClose>
                               </li>
                             ))}
@@ -181,7 +185,9 @@ export function Navbar() {
               <SheetFooter className="mt-4 shrink-0">
                 <SheetClose asChild>
                   <Button asChild className="w-full p-4">
-                    <Link href={clientEnv.NEXT_PUBLIC_APP_URL}>Join µLearn</Link>
+                    <MuLink href={clientEnv.NEXT_PUBLIC_APP_URL} newTab={false}>
+                      Join µLearn
+                    </MuLink>
                   </Button>
                 </SheetClose>
               </SheetFooter>
@@ -225,14 +231,15 @@ const renderMenuItem = (item: NavItem, pathname: string) => {
                   {(items as SubItem[]).map((subItem) => (
                     <li key={subItem.label}>
                       <NavigationMenuLink asChild>
-                        <Link
+                        <MuLink
                           href={subItem.href}
+                          newTab={false}
                           prefetch
                           aria-current={subItem.href === pathname ? "page" : undefined}
                           className="relative block cursor-pointer rounded-lg text-muted-foreground text-sm font-bold leading-snug transition-all duration-300 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-brand-blue after:transition-all after:duration-500 hover:bg-brand-blue/10 hover:text-brand-blue hover:after:w-full aria-[current=page]:text-brand-blue aria-[current=page]:after:w-full lg:px-2 lg:py-1"
                         >
                           <NavLabel label={subItem.label} href={subItem.href} />
-                        </Link>
+                        </MuLink>
                       </NavigationMenuLink>
                     </li>
                   ))}
@@ -248,13 +255,14 @@ const renderMenuItem = (item: NavItem, pathname: string) => {
   return (
     <NavigationMenuItem key={item.label}>
       <NavigationMenuLink asChild>
-        <Link
+        <MuLink
           href={item.href ?? "#"}
+          newTab={false}
           aria-current={item.href === pathname ? "page" : undefined}
           className={cn(navTriggerClass, item.href === pathname && currentClass)}
         >
           <NavLabel label={item.label} href={item.href} />
-        </Link>
+        </MuLink>
       </NavigationMenuLink>
     </NavigationMenuItem>
   );

@@ -1,8 +1,8 @@
 "use client";
 
 import { Search } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
+import { MuLink } from "@/components/layouts";
 import { PageHero, Section } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -76,7 +76,7 @@ export function CareersView() {
         description="In search of a job opportunity / internship? µLearn Career Labs helps you connect with opportunities from the industry."
         actions={
           <Button asChild size="lg" className="text-base font-semibold">
-            <Link href="/contact?intent=hiring#get-in-touch">Post your job openings</Link>
+            <MuLink href="/contact?intent=hiring#get-in-touch">Post your job openings</MuLink>
           </Button>
         }
         image={{
@@ -164,7 +164,7 @@ export function CareersView() {
                   action={
                     <>
                       <Button asChild>
-                        <Link href="/interest-groups">Explore interest groups</Link>
+                        <MuLink href="/interest-groups">Explore interest groups</MuLink>
                       </Button>
                       <Button variant="outline" onClick={() => setActiveTab("previous")}>
                         View closed positions

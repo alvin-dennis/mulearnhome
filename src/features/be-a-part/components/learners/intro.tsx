@@ -51,6 +51,7 @@ export const LearnerIntro = () => {
             alt="A curious µLearn learner with a lightbulb idea"
             width={526}
             height={1100}
+            sizes="240px"
             className="relative w-full h-auto"
           />
         </MotionDiv>

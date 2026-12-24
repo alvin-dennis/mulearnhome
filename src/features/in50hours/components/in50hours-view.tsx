@@ -1,6 +1,5 @@
 import { Banknote, Hammer, Lightbulb } from "lucide-react";
-import Link from "next/link";
-import { MuImage } from "@/components/layouts";
+import { MuImage, MuLink } from "@/components/layouts";
 import { FeatureCard, PageHero, Section, StepsSection } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { cdnUrl } from "@/shared";
@@ -13,14 +12,9 @@ function LinkedText({ text, label, href }: { text: string; label: string; href: 
   return (
     <>
       {before}
-      <Link
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-brand-blue underline underline-offset-4"
-      >
+      <MuLink href={href} className="text-brand-blue underline underline-offset-4">
         {label}
-      </Link>
+      </MuLink>
       {after}
     </>
   );
@@ -38,7 +32,7 @@ export function In50HoursView() {
         description="In50Hours was a 50-hour hackathon: a whirlwind of innovation, collaboration, and caffeine-fueled brilliance!"
         actions={
           <Button asChild size="lg">
-            <Link href="/gallery/in50hr">See the Highlights</Link>
+            <MuLink href="/gallery/in50hr">See the Highlights</MuLink>
           </Button>
         }
         image={{

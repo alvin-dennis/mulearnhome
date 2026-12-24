@@ -67,7 +67,12 @@ export function ContactView() {
             />
             <IconList
               items={[
-                { icon: Mail, title: "Email", description: contactInfo.email },
+                {
+                  icon: Mail,
+                  title: "Email",
+                  description: contactInfo.email,
+                  href: `mailto:${contactInfo.email}`,
+                },
                 { icon: MapPin, title: "Location", description: contactInfo.address },
               ]}
             />

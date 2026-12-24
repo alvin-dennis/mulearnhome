@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { FaLinkedin } from "react-icons/fa";
-import { MuImage } from "@/components/layouts";
+import { MuImage, MuLink } from "@/components/layouts";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription } from "@/components/ui/card";
@@ -27,14 +26,9 @@ export const MentorCard = ({ name, designation, image, linkedIn }: ArtOfTeaching
 
         {linkedIn && (
           <Button asChild variant="plain" size="icon" className="mb-3">
-            <Link
-              href={linkedIn}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${name} on LinkedIn`}
-            >
+            <MuLink href={linkedIn} aria-label={`${name} on LinkedIn`}>
               <FaLinkedin className="size-7 text-brand-blue" aria-hidden="true" />
-            </Link>
+            </MuLink>
           </Button>
         )}
 

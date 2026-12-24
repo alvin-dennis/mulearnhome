@@ -1,6 +1,5 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
-import { MuImage } from "@/components/layouts";
+import { MuImage, MuLink } from "@/components/layouts";
 import { CtaBanner, PageHero, SplitSection, StepsSection } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -34,14 +33,9 @@ const steps = yip.map(({ title, description, link, highlights = [] }) => ({
   title,
   description: link ? (
     <>
-      <Link
-        href={link.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="font-bold text-brand-blue hover:underline"
-      >
+      <MuLink href={link.href} className="font-bold text-brand-blue hover:underline">
         {link.text}
-      </Link>
+      </MuLink>
       {highlight(description.slice(link.text.length), highlights)}
     </>
   ) : (
@@ -79,9 +73,7 @@ export function YipView() {
         }
         actions={
           <Button asChild size="lg">
-            <Link href={YIP_URL} target="_blank" rel="noopener noreferrer">
-              Apply Now
-            </Link>
+            <MuLink href={YIP_URL}>Apply Now</MuLink>
           </Button>
         }
         image={{
@@ -118,6 +110,7 @@ export function YipView() {
           alt="Students collaborating illustration"
           width={500}
           height={500}
+          sizes="448px"
           className="mx-auto w-full max-w-md"
         />
       </SplitSection>
@@ -127,7 +120,7 @@ export function YipView() {
       <CtaBanner
         title="Pitch your ideas and work alongside industry experts to solve real-life problems."
         description="Get valuable feedback and mentorship to refine your solutions and make a meaningful impact."
-        action={{ label: "Apply Now", href: YIP_URL, external: true }}
+        action={{ label: "Apply Now", href: YIP_URL }}
         image={{
           src: asset("box_fourimg.png"),
           alt: "Team pitching illustration",

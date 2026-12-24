@@ -1,6 +1,5 @@
-import type { ImageProps } from "next/image";
-import { MuImage } from "./mu-image";
+import { MuImage, type MuImageProps } from "./mu-image";
 
-export function Logo(props: Omit<ImageProps, "src" | "alt">) {
+export function Logo(props: Omit<MuImageProps, "src" | "alt">) {
   return <MuImage {...props} src="/assets/logo.webp" alt="µLearn" />;
 }

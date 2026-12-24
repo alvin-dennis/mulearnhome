@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { MotionDiv } from "@/components/layouts";
+import { MotionDiv, MuLink } from "@/components/layouts";
 import {
   CtaBanner,
   FeatureCard,
@@ -27,12 +26,10 @@ export function LevelStructureView() {
         actions={
           <>
             <Button asChild className="font-semibold">
-              <Link href="#levels">Begin the odyssey</Link>
+              <MuLink href="#levels">Begin the odyssey</MuLink>
             </Button>
             <Button asChild variant="outline" className="rounded-full">
-              <Link href={clientEnv.NEXT_PUBLIC_APP_URL} target="_blank" rel="noopener noreferrer">
-                Join µLearn
-              </Link>
+              <MuLink href={clientEnv.NEXT_PUBLIC_APP_URL}>Join µLearn</MuLink>
             </Button>
           </>
         }
@@ -111,7 +108,6 @@ export function LevelStructureView() {
         action={{
           label: "Start your odyssey",
           href: clientEnv.NEXT_PUBLIC_APP_URL,
-          external: true,
         }}
       />
     </div>

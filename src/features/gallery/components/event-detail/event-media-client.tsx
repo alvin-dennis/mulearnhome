@@ -1,9 +1,8 @@
 "use client";
 
 import { ArrowLeft, Calendar, MapPin } from "lucide-react";
-import Link from "next/link";
 import { useMemo, useState } from "react";
-import { MuImage } from "@/components/layouts";
+import { MuImage, MuLink } from "@/components/layouts";
 import { Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import type { GalleryEvent, GalleryMediaItem } from "../../types/gallery.types";
@@ -39,9 +38,9 @@ export function EventMediaClient({ event }: EventMediaClientProps) {
   return (
     <Section className="min-h-screen py-8 md:py-8">
       <Button variant="outline" asChild className="mb-6">
-        <Link href="/gallery">
+        <MuLink href="/gallery">
           <ArrowLeft /> Back to gallery
-        </Link>
+        </MuLink>
       </Button>
 
       <SectionHeading

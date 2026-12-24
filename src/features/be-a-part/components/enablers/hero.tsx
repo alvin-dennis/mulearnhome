@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { MuLink } from "@/components/layouts";
 import { PageHero } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { clientEnv } from "@/config/env.client";
@@ -15,12 +15,10 @@ export function EnablersHero() {
       actions={
         <>
           <Button asChild className="font-semibold">
-            <Link href={clientEnv.NEXT_PUBLIC_APP_URL} target="_blank" rel="noopener noreferrer">
-              Join as Enabler
-            </Link>
+            <MuLink href={clientEnv.NEXT_PUBLIC_APP_URL}>Join as Enabler</MuLink>
           </Button>
           <Button asChild variant="outline">
-            <Link href="#get-started">How to begin</Link>
+            <MuLink href="#get-started">How to begin</MuLink>
           </Button>
         </>
       }

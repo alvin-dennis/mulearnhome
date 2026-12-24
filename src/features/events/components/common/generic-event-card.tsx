@@ -12,7 +12,7 @@ import {
   Users,
 } from "lucide-react";
 import { useState } from "react";
-import { MotionDiv, MuImage } from "@/components/layouts";
+import { MotionDiv, MuImage, MuLink } from "@/components/layouts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -133,6 +133,7 @@ export function GenericEventCard({
               alt={title}
               width={800}
               height={400}
+              sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
               className="object-contain w-full h-full group-hover:scale-104 transition-transform duration-500"
             />
           ) : (
@@ -251,9 +252,9 @@ export function GenericEventCard({
           </span>
           {showAction && (
             <Button variant="default" className="gap-1 px-4 py-2 text-sm rounded-full" asChild>
-              <a href={eventLink} target="_blank" rel="noopener noreferrer">
+              <MuLink href={eventLink} newTab>
                 {isPast ? "Watch recording" : "Join"} <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+              </MuLink>
             </Button>
           )}
         </div>

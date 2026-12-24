@@ -10,13 +10,7 @@ export function ManifestoView() {
   return (
     <div className="overflow-x-hidden min-h-screen">
       <div className="relative min-h-[130px] flex flex-col md:flex-row bg-brand-blue mt-[6vw] md:h-[20vw] h-[50vw] pl-0 rounded-t-[1.2rem] md:rounded-none">
-        <MuImage
-          src={bglogo}
-          alt=""
-          width={400}
-          height={400}
-          className="absolute w-[55vw] md:w-[35vw] h-[200px] align-middle"
-        />
+        <MuImage src={bglogo} alt="" width={480} height={269} className="absolute w-2/3 md:w-120" />
         <div className="relative z-10 flex flex-col justify-center w-full md:w-4/5 pl-[1.2rem] md:pl-20 pt-[1.2rem] md:pt-12 h-full">
           <div className="bg-background/30 rounded-full pr-[6vw] md:pr-16 pl-[5vw] md:pl-8 py-[1vw] md:py-2 w-fit md:mb-4 uppercase text-primary-foreground text-xs md:text-[1.3vw] font-medium">
             Our Manifesto
@@ -37,8 +31,7 @@ export function ManifestoView() {
           alt=""
           width={400}
           height={400}
-          className="absolute my-0 mx-auto -right-[5vw] md:right-[4vw] bottom-0"
-          style={{ width: "auto", height: "auto", maxWidth: "30vw", maxHeight: "40vh" }}
+          className="absolute -right-[5vw] bottom-0 h-auto max-h-[40vh] w-auto max-w-[30vw] md:right-[4vw]"
         />
       </div>
 
@@ -73,7 +66,7 @@ export function ManifestoView() {
             Welcome to the Revolution.
           </>
         }
-        action={{ label: "Join µLearn", href: clientEnv.NEXT_PUBLIC_APP_URL, external: true }}
+        action={{ label: "Join µLearn", href: clientEnv.NEXT_PUBLIC_APP_URL }}
       />
     </div>
   );

@@ -1,4 +1,4 @@
-import { MotionLi } from "@/components/layouts";
+import { MotionLi, MuLink } from "@/components/layouts";
 import { Section, SectionHeading, StatPanel } from "@/components/sections";
 import { levels } from "../data/levels.data";
 
@@ -25,7 +25,7 @@ export function LevelsOverview() {
               transition={{ duration: 0.4, delay: index * 0.05, ease: "easeOut" }}
               className="last:col-span-2 sm:last:col-span-1"
             >
-              <a
+              <MuLink
                 href={`#level-${level.number}`}
                 className="flex h-full flex-col rounded-2xl bg-card p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
               >
@@ -35,7 +35,7 @@ export function LevelsOverview() {
                 <span className="mt-2 text-sm font-semibold leading-snug text-foreground">
                   {level.summary}
                 </span>
-              </a>
+              </MuLink>
             </MotionLi>
           ))}
         </ol>

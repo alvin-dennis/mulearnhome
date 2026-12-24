@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { MuLink } from "@/components/layouts";
 import { PageHero } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { MemberCount } from "./member-count";
@@ -23,12 +23,12 @@ export function CampusHero() {
       actions={
         <>
           <Button asChild className="font-semibold">
-            <Link href={CAMPUS_APPLY_URL} target="_blank" rel="noopener noreferrer">
+            <MuLink href={CAMPUS_APPLY_URL} newTab>
               Apply to Start a Chapter
-            </Link>
+            </MuLink>
           </Button>
           <Button asChild variant="outline" className="rounded-full">
-            <Link href="#journey">See how it works</Link>
+            <MuLink href="#journey">See how it works</MuLink>
           </Button>
         </>
       }

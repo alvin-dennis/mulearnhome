@@ -34,7 +34,7 @@ export const Success = () => {
                   alt=""
                   width={100}
                   height={100}
-                  className="rounded-full"
+                  className="size-25 rounded-full object-cover"
                 />
                 <h3 className="mt-4 text-xl font-bold">{story.name}</h3>
                 <p className="text-sm font-medium text-muted-foreground">

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { MuLink } from "@/components/layouts";
 import {
   CtaBanner,
   IconList,
@@ -27,10 +27,10 @@ export function BeyondusView() {
         actions={
           <>
             <Button asChild className="font-semibold">
-              <Link href="#winners">See the winners</Link>
+              <MuLink href="#winners">See the winners</MuLink>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/kkem">Back to KKEM</Link>
+              <MuLink href="/kkem">Back to KKEM</MuLink>
             </Button>
           </>
         }

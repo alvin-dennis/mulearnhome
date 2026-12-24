@@ -1,6 +1,5 @@
 import type { Variants } from "framer-motion";
-import Link from "next/link";
-import { MotionDiv, MuImage } from "@/components/layouts";
+import { MotionDiv, MuImage, MuLink } from "@/components/layouts";
 import { Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { cdnUrl } from "@/shared";
@@ -40,27 +39,20 @@ export function Community() {
           />
 
           <Button asChild className="font-semibold px-6 py-3">
-            <Link
-              href="https://discord.com/invite/gtech-mulearn-771670169691881483"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <MuLink href="https://discord.com/invite/gtech-mulearn-771670169691881483">
               Join our Discord
-            </Link>
+            </MuLink>
           </Button>
         </MotionDiv>
 
-        <MotionDiv variants={fadeInUp} className="flex justify-center items-center">
+        <MotionDiv variants={fadeInUp} className="flex justify-center">
           <MuImage
             src={community}
             alt="Join community"
-            height={640}
-            width={640}
-            className="object-contain max-w-full max-h-full"
-            style={{ width: "auto" }}
-            loading="lazy"
-            quality={75}
-            sizes="(max-width: 768px) 100vw, 50vw"
+            width={1513}
+            height={2869}
+            sizes="(min-width: 1024px) 384px, 288px"
+            className="h-auto w-full max-w-72 lg:max-w-sm"
           />
         </MotionDiv>
       </MotionDiv>

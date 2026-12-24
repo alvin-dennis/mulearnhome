@@ -2,8 +2,7 @@
 
 import type { Variants } from "framer-motion";
 import { ArrowRight, Info } from "lucide-react";
-import Link from "next/link";
-import { MotionDiv, MotionH1, MotionHeader, MotionP, MuImage } from "@/components/layouts";
+import { MotionDiv, MotionH1, MotionHeader, MotionP, MuImage, MuLink } from "@/components/layouts";
 import { Button } from "@/components/ui/button";
 import { clientEnv } from "@/config/env.client";
 import { useRedirectToApp } from "@/lib/utils";
@@ -74,7 +73,7 @@ export function Hero() {
             variants={textVariant}
           >
             {/* badge linking to the self-determination theory page */}
-            <Link
+            <MuLink
               href="/self-determination-theory"
               className="group inline-flex mb-4 items-center gap-2 rounded-full border border-brand-blue/20 bg-brand-blue/5 py-2 pl-2 pr-4 transition-colors hover:bg-brand-blue/10"
             >
@@ -85,7 +84,7 @@ export function Hero() {
                 Backed by Self-Determination Theory — Deci &amp; Ryan
               </span>
               <ArrowRight className="h-4 w-4 text-brand-blue transition-transform group-hover:translate-x-0.5" />
-            </Link>
+            </MuLink>
           </MotionDiv>
           <div className="flex flex-col md:flex-row gap-4">
             <MotionDiv
@@ -116,13 +115,9 @@ export function Hero() {
                 variant={"outline"}
                 className="px-5 py-2.5 sm:px-6 sm:py-3 text-sm sm:text-lg md:text-lg rounded-full"
               >
-                <Link
-                  href={`${clientEnv.NEXT_PUBLIC_APP_URL}dashboard/problem-statements`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <MuLink href={`${clientEnv.NEXT_PUBLIC_APP_URL}dashboard/problem-statements`}>
                   Problem Statements
-                </Link>
+                </MuLink>
               </Button>
             </MotionDiv>
           </div>
@@ -151,13 +146,11 @@ export function Hero() {
         <MuImage
           src="/assets/illustration.webp"
           alt="Community illustration showcasing µLearn peer learning platform"
-          className="object-cover object-bottom h-auto w-full max-w-screen md:max-w-[90vw] lg:max-w-[80vw]"
-          priority
-          fetchPriority="high"
-          quality={85}
-          width={1300}
-          height={900}
-          sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, (max-width: 1024px) 90vw, (max-width: 1280px) 80vw, 70vw"
+          className="object-cover object-bottom h-auto w-full max-w-screen md:max-w-[90vw] lg:max-w-[80vw] xl:max-w-[70vw]"
+          preload
+          width={3000}
+          height={1000}
+          sizes="(min-width: 1280px) 70vw, (min-width: 1024px) 80vw, (min-width: 768px) 90vw, 100vw"
         />
       </div>
     </MotionHeader>

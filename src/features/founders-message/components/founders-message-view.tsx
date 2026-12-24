@@ -1,6 +1,5 @@
 import type { Variants } from "framer-motion";
-import Link from "next/link";
-import { MotionDiv, MuImage } from "@/components/layouts";
+import { MotionDiv, MuImage, MuLink } from "@/components/layouts";
 import { Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -176,13 +175,12 @@ export function FoundersMessageView() {
               <p className="text-brand-blue font-semibold text-sm leading-tight mt-0.5">
                 Chief Volunteer
               </p>
-              <Link
+              <MuLink
                 href="https://deepusnath.com"
-                target="_blank"
                 className="text-muted-foreground hover:text-brand-blue transition-colors text-sm leading-tight mt-1 block"
               >
                 deepusnath.com
-              </Link>
+              </MuLink>
               <p className="text-muted-foreground text-sm leading-tight mt-0.5">
                 Mulearn Foundation
               </p>
@@ -192,9 +190,7 @@ export function FoundersMessageView() {
           {/* CTA - Join the Movement */}
           <MotionDiv variants={fadeInUp} className="mt-16 text-center">
             <Button asChild className="px-7 py-7 font-semibold">
-              <Link href={clientEnv.NEXT_PUBLIC_APP_URL} target="_blank" rel="noreferrer">
-                Join the Movement
-              </Link>
+              <MuLink href={clientEnv.NEXT_PUBLIC_APP_URL}>Join the Movement</MuLink>
             </Button>
           </MotionDiv>
         </Card>

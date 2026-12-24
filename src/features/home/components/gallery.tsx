@@ -2,10 +2,8 @@
 
 import type { Variants } from "framer-motion";
 import { AnimatePresence, useReducedMotion } from "framer-motion";
-import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useState } from "react";
-import { MotionDiv, MuImage } from "@/components/layouts";
+import { MotionDiv, MuImage, MuLink } from "@/components/layouts";
 import { Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { galleryEvents } from "@/features/gallery";
@@ -105,8 +103,7 @@ const RotatingImage = ({
               alt={images[currentIndex].alt}
               fill
               className="object-cover"
-              sizes="(max-width: 768px) 100vw, 50vw"
-              loading="lazy"
+              sizes="(min-width: 1280px) 608px, (min-width: 768px) 50vw, 100vw"
             />
           )}
         </MotionDiv>
@@ -153,7 +150,7 @@ export function Gallery() {
 
         <div className="mt-12 text-center">
           <Button asChild className="font-semibold">
-            <Link href="/gallery">View All Moments</Link>
+            <MuLink href="/gallery">View All Moments</MuLink>
           </Button>
         </div>
       </MotionDiv>

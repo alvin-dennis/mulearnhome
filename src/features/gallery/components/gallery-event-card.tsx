@@ -1,6 +1,5 @@
 import { Calendar, MapPin } from "lucide-react";
-import Link from "next/link";
-import { MuImage } from "@/components/layouts";
+import { MuImage, MuLink } from "@/components/layouts";
 import { Card } from "@/components/ui/card";
 import type { GalleryEvent } from "../types/gallery.types";
 
@@ -10,7 +9,7 @@ interface GalleryEventCardProps {
 
 export function GalleryEventCard({ event }: GalleryEventCardProps) {
   return (
-    <Link href={`/gallery/${event.slug}`}>
+    <MuLink href={`/gallery/${event.slug}`}>
       <Card className="flex flex-col overflow-hidden rounded-2xl border-border/50 shadow-sm transition-all duration-300 hover:border-brand-blue hover:shadow-xl">
         {event.coverImage ? (
           <MuImage
@@ -18,6 +17,7 @@ export function GalleryEventCard({ event }: GalleryEventCardProps) {
             alt={event.name}
             width={600}
             height={400}
+            sizes="(min-width: 1024px) 395px, (min-width: 640px) 50vw, 100vw"
             className="w-full aspect-video object-cover"
           />
         ) : (
@@ -38,6 +38,6 @@ export function GalleryEventCard({ event }: GalleryEventCardProps) {
           </div>
         </div>
       </Card>
-    </Link>
+    </MuLink>
   );
 }

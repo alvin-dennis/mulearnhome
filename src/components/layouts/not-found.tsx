@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { MuImage } from "@/components/layouts";
+import { MuImage, MuLink } from "@/components/layouts";
 import { cdnUrl } from "@/shared";
 import { Button } from "../ui/button";
 
@@ -60,16 +59,20 @@ export function NotFoundPage() {
         />
         <h1 className="mt-2 whitespace-nowrap text-2xl font-black md:text-3xl">Page not found</h1>
         <Button asChild className="mt-4">
-          <Link href="/">Back to Home</Link>
+          <MuLink href="/">Back to Home</MuLink>
         </Button>
         <nav
           aria-label="Other pages"
           className="mt-3 flex gap-5 whitespace-nowrap rounded-full bg-background/90 px-5 py-2 text-sm"
         >
           {links.map(({ label, href }) => (
-            <Link key={href} href={href} className="font-semibold text-brand-blue hover:underline">
+            <MuLink
+              key={href}
+              href={href}
+              className="font-semibold text-brand-blue hover:underline"
+            >
               {label}
-            </Link>
+            </MuLink>
           ))}
         </nav>
       </div>
@@ -78,6 +81,7 @@ export function NotFoundPage() {
         alt=""
         width={1920}
         height={600}
+        sizes="100vw"
         className="absolute w-full bottom-20 z-0 mu-float-rocks"
       />
       <div className="absolute w-full h-48 sm:h-56 md:h-75 bottom-0 z-0">

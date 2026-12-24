@@ -1,98 +1,62 @@
-import {
-  FaFacebook,
-  FaGithub,
-  FaInstagram,
-  FaLinkedin,
-  FaWhatsapp,
-  FaYoutube,
-} from "react-icons/fa";
+import { FaFacebookF, FaInstagram, FaLinkedinIn, FaWhatsapp, FaYoutube } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
-import type { SocialLinks } from "../types/socials.types";
+import type { InterestChannel, SocialChannel } from "../types/socials.types";
 
-export interface SocialLinksGroup {
-  title: string;
-  description: string;
-  links: SocialLinks[];
-}
+export const GITHUB_URL = "https://github.com/gtech-mulearn";
 
-const instagram = (handle: string, subtitle: string): SocialLinks => ({
-  icon: FaInstagram,
-  title: `@${handle}`,
-  subtitle,
-  href: `https://www.instagram.com/${handle}/`,
-  action: "Follow",
-  color: "bg-gradient-to-br from-brand-purple to-brand-purple",
-});
-
-export const socialLinks: SocialLinksGroup[] = [
+export const mainChannels: SocialChannel[] = [
   {
-    title: "Official Channels",
-    description: "Connect with us across all major social media platforms",
-    links: [
-      instagram("mulearn.official", "Official Instagram"),
-      {
-        icon: FaYoutube,
-        title: "µLearn",
-        subtitle: "YouTube Channel",
-        href: "https://www.youtube.com/@mulearn",
-        action: "Subscribe",
-        color: "bg-destructive",
-      },
-      {
-        icon: FaFacebook,
-        title: "Facebook",
-        subtitle: "facebook.com",
-        href: "https://www.facebook.com/gtechmulearn",
-        action: "Follow",
-        color: "bg-brand-blue",
-      },
-      {
-        icon: FaXTwitter,
-        title: "X",
-        subtitle: "@gtechmulearn",
-        href: "https://x.com/gtechmulearn",
-        action: "Follow",
-        color: "bg-foreground text-background",
-      },
-      {
-        icon: FaLinkedin,
-        title: "LinkedIn",
-        subtitle: "linkedin.com",
-        href: "https://www.linkedin.com/company/mulearn",
-        action: "Follow",
-        color: "bg-brand-blue",
-      },
-      instagram("mu.careers", "Jobs and internships"),
-      instagram("mu.campus", "Campus chapters"),
-      instagram("mu.tech_", "Technology"),
-      instagram("mu.designers", "Design"),
-      instagram("mu__tv", "Videos"),
-      instagram("muplay.gg", "Gaming"),
-      instagram("mu.comics", "Comics"),
-      instagram("mu.v_filmclub", "Film club"),
-      instagram("mument.mulearn", "instagram.com"),
-      {
-        icon: FaWhatsapp,
-        title: "µLearn Foundation",
-        subtitle: "WhatsApp Channel",
-        href: "https://www.whatsapp.com/channel/0029VaylbVgICVfsfN2SZc14",
-        action: "Join on WhatsApp",
-        color: "bg-chart-2 text-background",
-      },
-    ],
+    icon: FaInstagram,
+    name: "Instagram",
+    handle: "@mulearn.official",
+    href: "https://instagram.com/mulearn.official",
+    color: "bg-[#e4405f]",
   },
   {
-    title: "Build & Contribute",
-    description: "Join our community developers and creators",
-    links: [
-      {
-        icon: FaGithub,
-        title: "GitHub",
-        subtitle: "github.com",
-        href: "https://github.com/gtech-mulearn",
-        action: "View on GitHub",
-        color: "bg-foreground text-background",
-      },
-    ],
+    icon: FaWhatsapp,
+    name: "WhatsApp Channel",
+    handle: "µLearn Foundation",
+    href: "https://whatsapp.com/channel/0029VaylbVgICVfsfN2SZc14",
+    color: "bg-[#25d366]",
   },
+  {
+    icon: FaYoutube,
+    name: "YouTube",
+    handle: "µLearn",
+    href: "https://youtube.com/c/mulearn",
+    color: "bg-[#ff0000]",
+  },
+  {
+    icon: FaLinkedinIn,
+    name: "LinkedIn",
+    handle: "µLearn",
+    href: "https://linkedin.com/company/mulearn",
+    color: "bg-[#0a66c2]",
+  },
+  {
+    icon: FaXTwitter,
+    name: "X",
+    handle: "@mulearnofficial",
+    href: "https://x.com/mulearnofficial",
+    color: "bg-foreground",
+  },
+  {
+    icon: FaFacebookF,
+    name: "Facebook",
+    handle: "gtechmulearn",
+    href: "https://facebook.com/gtechmulearn",
+    color: "bg-[#1877f2]",
+  },
+];
+
+export const interestChannels: InterestChannel[] = [
+  { topic: "Jobs and internships", handle: "mu.careers" },
+  { topic: "Campus chapters", handle: "mu.campus" },
+  { topic: "Technology", handle: "mu.tech_" },
+  { topic: "Design", handle: "mu.designers" },
+  { topic: "Videos", handle: "mu__tv" },
+  { topic: "Gaming", handle: "muplay.gg" },
+  { topic: "Comics", handle: "mu.comics" },
+  { topic: "Film club", handle: "mu.v_filmclub" },
+  { topic: "Mument", handle: "mument.mulearn" },
 ];

@@ -17,8 +17,6 @@ interface PageHeroProps {
     alt: string;
     width: number;
     height: number;
-    /** Resize through Next — for large photos. Off by default so SVGs and GIFs are served as-is. */
-    optimize?: boolean;
   };
   /** Width constraints for the illustration column — portrait art needs a narrower cap. */
   imageClassName?: string;
@@ -103,14 +101,14 @@ export function PageHero({
                 src={image.src}
                 alt={image.alt}
                 className={cn(
-                  "relative w-full h-auto object-contain mask-b-from-80%",
+                  "relative mx-auto h-auto w-full object-contain mask-b-from-80%",
                   maskClassName,
                 )}
+                style={{ maxWidth: image.width }}
                 width={image.width}
                 height={image.height}
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                unoptimized={!image.optimize}
+                preload
+                sizes="(min-width: 1280px) 584px, (min-width: 1024px) 50vw, 100vw"
               />
             </MotionDiv>
           )}

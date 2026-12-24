@@ -1,6 +1,5 @@
 import { ArrowUpRight, Calendar, Globe, MapPin, Radio, School } from "lucide-react";
-import Link from "next/link";
-import { MotionDiv, MuImage } from "@/components/layouts";
+import { MotionDiv, MuImage, MuLink } from "@/components/layouts";
 import { Badge } from "@/components/ui/badge";
 import type { Event } from "@/features/events";
 
@@ -39,7 +38,6 @@ function categorySlug(label: string) {
 
 export function EventCard({ event }: Props) {
   const href = event.link ?? "/events";
-  const isInternal = href.startsWith("/");
 
   return (
     <MotionDiv
@@ -47,9 +45,9 @@ export function EventCard({ event }: Props) {
       transition={{ duration: 0.3, ease: [0.25, 0.8, 0.25, 1] }}
       className="w-full h-[460px]"
     >
-      <Link
+      <MuLink
         href={href}
-        {...(isInternal ? {} : { target: "_blank", rel: "noopener noreferrer", prefetch: false })}
+        newTab={!href.startsWith("/")}
         className="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 w-full h-full flex flex-col cursor-pointer select-none"
       >
         <div className="relative w-full h-full overflow-hidden">
@@ -126,7 +124,7 @@ export function EventCard({ event }: Props) {
             </div>
           </div>
         </div>
-      </Link>
+      </MuLink>
     </MotionDiv>
   );
 }

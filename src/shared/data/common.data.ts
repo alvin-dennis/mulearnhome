@@ -161,7 +161,7 @@ export const footer = [
 export const socials = [
   {
     icon: FaLinkedin,
-    url: "https://linkedin.com/company/gtechmulearn/",
+    url: "https://linkedin.com/company/mulearn",
     label: "LinkedIn",
   },
   {

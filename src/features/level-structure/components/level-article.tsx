@@ -1,6 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
-import { MotionDiv } from "@/components/layouts";
+import { MotionDiv, MuLink } from "@/components/layouts";
 import type { Level } from "../data/levels.data";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -76,12 +75,12 @@ export function LevelArticle({ level }: { level: Level }) {
                 </li>
               ))}
             </ul>
-            <Link
+            <MuLink
               href="/interest-groups"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-blue transition-[gap] hover:gap-2.5"
             >
               Explore all interest groups <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
+            </MuLink>
           </div>
         )}
 

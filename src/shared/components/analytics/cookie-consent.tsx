@@ -9,7 +9,7 @@
 
 import { AnimatePresence } from "framer-motion";
 import { Cookie, Settings } from "lucide-react";
-import { MotionDiv } from "@/components/layouts";
+import { MotionDiv, MuLink } from "@/components/layouts";
 import { Button } from "@/components/ui/button";
 import { useConsentManager } from "@/hooks/use-consent-manager";
 import { CookiePreferencesModal } from "./cookie-preferences-modal";
@@ -63,12 +63,12 @@ export function CookieConsent() {
                         className="mt-1 text-sm leading-relaxed text-muted-foreground"
                       >
                         We use cookies to analyze traffic and improve your experience.{" "}
-                        <a
+                        <MuLink
                           href="/privacy-policy"
                           className="text-foreground underline underline-offset-2 hover:no-underline"
                         >
                           Privacy Policy
-                        </a>
+                        </MuLink>
                       </p>
                     </div>
 

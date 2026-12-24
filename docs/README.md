@@ -2,11 +2,11 @@
 
 One file per page, with issues grouped as High, Medium and Low and a fix for each. Checked on 23 December 2026 against the `dev` branch (`e93cc92`), using a production build on localhost. Pages were reviewed from full-length desktop (1440px) and phone (390px) screenshots and in the source code. The exceptions are under "Not tested".
 
-**Total: 72 issues** (13 High, 33 Medium, 26 Low). 39 come from the original audit and 33 are new. Finished issues are removed from these files.
+**Total: 22 issues** (3 High, 13 Medium, 6 Low). 8 come from the original audit and 14 are new. Finished issues are removed from these files.
 
 ## Fix these first
 
-1. **Donate:** the form rejects its own example phone number and names like O'Brien, and can hang if Razorpay does not load. [15-donate.md](15-donate.md)
+1. **Donate:** for a new donor, an organisation name over 100 characters fails after they have paid. [15-donate.md](15-donate.md)
 2. **Contact:** long messages would probably fail to send, and the captcha can be bypassed. [17-contact.md](17-contact.md)
 
 ## Pages
@@ -27,11 +27,11 @@ One file per page, with issues grouped as High, Medium and Low and a fix for eac
 | [Gallery event detail](12-gallery-event.md) | `/gallery/[eventSlug]` | 0 | 0 | 0 |
 | [Impact Gallery](13-impact-gallery.md) | `/impact-gallery` | 0 | 0 | 0 |
 | [Testimonials](14-testimonials.md) | `/testimonials` | 0 | 0 | 0 |
-| [Donate](15-donate.md) | `/donate` | 6 | 8 | 6 |
-| [Donation success](16-donate-success.md) | `/donate/success` | 1 | 4 | 3 |
-| [Contact](17-contact.md) | `/contact` | 4 | 8 | 6 |
+| [Donate](15-donate.md) | `/donate` | 0 | 5 | 0 |
+| [Donation success](16-donate-success.md) | `/donate/success` | 0 | 0 | 0 |
+| [Contact](17-contact.md) | `/contact` | 3 | 4 | 1 |
 | [Careers](18-careers.md) | `/careers` | 0 | 0 | 0 |
-| [Campus logo generator](19-campus-logo-generator.md) | `/campus-logo-generator` | 2 | 9 | 5 |
+| [Campus logo generator](19-campus-logo-generator.md) | `/campus-logo-generator` | 0 | 0 | 0 |
 | [KKEM](21-kkem.md) | `/kkem` | 0 | 0 | 0 |
 | [KKEM: Beyond Us](22-kkem-beyondus.md) | `/kkem/events/beyondus` | 0 | 1 | 1 |
 | [Art of Teaching](23-artofteaching.md) | `/artofteaching` | 0 | 0 | 0 |
@@ -42,7 +42,7 @@ One file per page, with issues grouped as High, Medium and Low and a fix for eac
 | [Founder's message](29-founders-message.md) | `/founders-message` | 0 | 0 | 0 |
 | [Socials](30-socials.md) | `/socials` | 0 | 0 | 0 |
 | [In50Hours](31-in50hours.md) | `/in50hours` | 0 | 0 | 0 |
-| [Trivial Ideas](32-trivial-ideas.md) | `/trivial-ideas` | 0 | 2 | 2 |
+| [Trivial Ideas](32-trivial-ideas.md) | `/trivial-ideas` | 0 | 2 | 1 |
 | [Community partners](33-partners-community.md) | `/partners/community-partners` | 0 | 0 | 0 |
 | [Company partners](34-partners-company.md) | `/partners/company-partners` | 0 | 0 | 0 |
 | [Interest Groups](35-interest-groups.md) | `/interest-groups` | 0 | 0 | 0 |

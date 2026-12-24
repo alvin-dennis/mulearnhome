@@ -44,7 +44,6 @@ export function TestimonialsView() {
         secondaryAction={{
           label: "Share Your Journey",
           href: "https://airtable.com/appzJZWzMWidJ0KHo/pagqcMn08HSvFjj7R/form",
-          external: true,
         }}
       />
     </div>

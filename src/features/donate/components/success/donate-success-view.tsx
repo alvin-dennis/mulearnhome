@@ -1,14 +1,14 @@
 "use client";
 
 import confetti from "canvas-confetti";
-import { Check, Copy, Mail } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { Check, Copy, Download, Mail } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
-import { MuImage } from "@/components/layouts";
+import { MuImage, MuLink } from "@/components/layouts";
 import { Section } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { StateDisplay } from "@/components/ui/state-display";
 
 interface DonationData {
   donationType: string;
@@ -16,16 +16,14 @@ interface DonationData {
   name: string;
   email: string;
   paymentId?: string;
-  status?: string;
-  [key: string]: unknown;
+  invoiceNumber?: string;
+  invoicePdf?: string;
 }
 
 export function DonateSuccessView() {
-  const router = useRouter();
   const [donationData, setDonationData] = useState<DonationData | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Confetti celebration effect
   const triggerConfetti = useCallback(() => {
     const duration = 3000;
     const animationEnd = Date.now() + duration;
@@ -58,31 +56,48 @@ export function DonateSuccessView() {
         colors: ["#5bc0de", "#0275d8", "#5cb85c", "#f0ad4e", "#d9534f", "#6c5ce7", "#00b894"],
       });
     }, 250);
+
+    return interval;
   }, []);
 
   useEffect(() => {
-    const storedData = localStorage.getItem("donationData");
+    localStorage.removeItem("donationData");
+    const storedData = sessionStorage.getItem("donationData");
     if (storedData) {
       try {
-        const data = JSON.parse(storedData);
-        setDonationData(data);
+        setDonationData(JSON.parse(storedData));
         setLoading(false);
-
-        setTimeout(() => {
-          triggerConfetti();
-        }, 300);
+        return;
       } catch (error) {
         console.error("Failed to parse donation data:", error);
-        setTimeout(() => router.push("/donate"), 3000);
       }
-    } else {
-      setTimeout(() => router.push("/donate"), 3000);
     }
-  }, [router, triggerConfetti]);
+    const timeout = window.setTimeout(() => setLoading(false), 1500);
+    return () => window.clearTimeout(timeout);
+  }, []);
 
-  const copyToClipboard = (text: string) => {
-    navigator.clipboard.writeText(text);
-    toast.success("Copied to clipboard");
+  useEffect(() => {
+    if (!donationData || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let interval: number | undefined;
+    const timeout = window.setTimeout(() => {
+      interval = triggerConfetti();
+    }, 300);
+
+    return () => {
+      window.clearTimeout(timeout);
+      window.clearInterval(interval);
+      confetti.reset();
+    };
+  }, [donationData, triggerConfetti]);
+
+  const copyToClipboard = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success("Copied to clipboard");
+    } catch {
+      toast.error("Could not copy. Please select and copy the ID yourself.");
+    }
   };
 
   const formatDonationType = (type: string) => {
@@ -92,7 +107,24 @@ export function DonateSuccessView() {
       .join(" ");
   };
 
-  if (loading || !donationData) {
+  if (!loading && !donationData) {
+    return (
+      <Section>
+        <StateDisplay
+          variant="no-results"
+          title="No recent donation found"
+          description="If you have just donated, contact donation@mulearn.org and we'll help."
+          action={
+            <Button asChild>
+              <MuLink href="/donate">Go to Donate</MuLink>
+            </Button>
+          }
+        />
+      </Section>
+    );
+  }
+
+  if (!donationData) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
@@ -208,12 +240,28 @@ export function DonateSuccessView() {
               </p>
             </div>
 
+            {donationData.invoicePdf && donationData.invoiceNumber && (
+              <Button
+                asChild
+                variant="outline"
+                className="mb-3 h-12 w-full text-base font-semibold"
+              >
+                <MuLink
+                  href={`data:application/pdf;base64,${donationData.invoicePdf}`}
+                  newTab={false}
+                  download={`${donationData.invoiceNumber}.pdf`}
+                >
+                  <Download /> Download receipt
+                </MuLink>
+              </Button>
+            )}
+
             <Button
+              asChild
               variant="default"
-              onClick={() => router.push("/")}
               className="w-full h-12 text-base font-semibold shadow-lg shadow-brand-blue/20 hover:shadow-xl transition-all"
             >
-              Return to Home
+              <MuLink href="/">Return to Home</MuLink>
             </Button>
           </div>
         </Card>
@@ -221,12 +269,12 @@ export function DonateSuccessView() {
         {/* Footer Text */}
         <p className="text-center mt-6 text-sm text-muted-foreground/60">
           Need help?{" "}
-          <a
+          <MuLink
             href="mailto:donation@mulearn.org"
             className="text-brand-blue font-medium hover:underline"
           >
             Contact Support
-          </a>
+          </MuLink>
         </p>
       </Section>
     </div>

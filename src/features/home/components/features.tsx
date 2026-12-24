@@ -1,9 +1,8 @@
 "use client";
 
 import type { Variants } from "framer-motion";
-import Link from "next/link";
 import { useEffect, useState } from "react";
-import { MotionDiv, MuImage } from "@/components/layouts";
+import { MotionDiv, MuImage, MuLink } from "@/components/layouts";
 import { Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -122,9 +121,7 @@ export function Features() {
                           alt={feature.title}
                           width={imageWidth}
                           height={120}
-                          className="object-contain max-w-full max-h-full"
-                          quality={85}
-                          sizes={`${imageWidth}px`}
+                          className="h-30 object-contain"
                         />
                       );
                     })()}
@@ -133,9 +130,9 @@ export function Features() {
 
                 <CardFooter className="flex-none justify-center">
                   <Button asChild className="px-4 py-2 font-semibold w-full sm:w-auto">
-                    <Link href={feature.url} target="_blank" rel="noopener noreferrer">
+                    <MuLink href={feature.url} newTab>
                       {feature.cta}
-                    </Link>
+                    </MuLink>
                   </Button>
                 </CardFooter>
               </Card>

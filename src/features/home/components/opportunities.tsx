@@ -52,8 +52,6 @@ export function Opportunities() {
                       alt={opportunity.name}
                       fill
                       className="object-contain"
-                      loading="lazy"
-                      quality={75}
                       sizes="200px"
                     />
                   </span>

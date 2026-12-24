@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { MuLink } from "@/components/layouts";
 import { StepsSection } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { campusChapter } from "../../data/campus.data";
@@ -17,9 +17,9 @@ export function Journey() {
       steps={campusChapter.journey}
       action={
         <Button asChild className="font-semibold">
-          <Link href={CAMPUS_APPLY_URL} target="_blank" rel="noopener noreferrer">
+          <MuLink href={CAMPUS_APPLY_URL} newTab>
             Apply to Start a Chapter
-          </Link>
+          </MuLink>
         </Button>
       }
     />

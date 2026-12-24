@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { MotionDiv } from "@/components/layouts";
+import { MuLink } from "@/components/layouts";
 import {
   CtaBanner,
   FeatureCard,
@@ -30,12 +29,10 @@ export function TrivialIdeasView() {
         actions={
           <>
             <Button asChild className="font-semibold">
-              <Link href="#how-it-works">How it works</Link>
+              <MuLink href="#how-it-works">How it works</MuLink>
             </Button>
             <Button asChild variant="outline" className="rounded-full">
-              <Link href={JOIN_URL} target="_blank" rel="noopener noreferrer">
-                Join µLearn
-              </Link>
+              <MuLink href={JOIN_URL}>Join µLearn</MuLink>
             </Button>
           </>
         }
@@ -96,9 +93,7 @@ export function TrivialIdeasView() {
         steps={tiSteps}
         action={
           <Button asChild className="font-semibold">
-            <Link href={JOIN_URL} target="_blank" rel="noopener noreferrer">
-              Start building
-            </Link>
+            <MuLink href={JOIN_URL}>Start building</MuLink>
           </Button>
         }
       />
@@ -120,29 +115,13 @@ export function TrivialIdeasView() {
       </Section>
 
       <Section>
-        <MotionDiv
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-        >
-          <figure className="mx-auto max-w-4xl border-l-4 border-brand-blue pl-6 md:pl-8">
-            <blockquote className="text-2xl md:text-3xl font-medium leading-snug text-foreground text-pretty">
-              “Most members build for PoW, for Karma, for level progression. Trivial Ideas creates a
-              different kind of motivation: the joy of building something small and seeing it
-              recognised.”
-            </blockquote>
-          </figure>
-        </MotionDiv>
-
         <SectionHeading
-          className="mt-20"
           title={
             <>
               Why it <span className="text-brand-blue">matters</span>
             </>
           }
-          description="Small builds, every month, add up to something big."
+          description="Most members build for PoW, for Karma, for level progression. Trivial Ideas creates a different kind of motivation: the joy of building something small and seeing it recognised."
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {tiReasons.map((reason, index) => (
@@ -160,7 +139,7 @@ export function TrivialIdeasView() {
       <CtaBanner
         title="Got a trivial idea? Build it."
         description="A new cycle opens every month, year-round. However small, however unconventional, your idea belongs here."
-        action={{ label: "Join µLearn", href: JOIN_URL, external: true }}
+        action={{ label: "Join µLearn", href: JOIN_URL }}
       />
     </div>
   );

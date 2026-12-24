@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { MuLink } from "@/components/layouts";
 import { CtaBanner, PageHero, Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { cdnUrl } from "@/shared";
@@ -18,7 +18,7 @@ export function CommunityPartnersView() {
         description="When a group of like-minded people comes together, interesting things take place. When multiple communities join hands for a common aim, things get even more interesting!"
         actions={
           <Button asChild size="lg">
-            <Link href="/contact">Become a Partner</Link>
+            <MuLink href="/contact">Become a Partner</MuLink>
           </Button>
         }
         image={{

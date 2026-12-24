@@ -1,6 +1,5 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
-import { MotionDiv, MuImage } from "@/components/layouts";
+import { MotionDiv, MuImage, MuLink } from "@/components/layouts";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Section } from "./section";
@@ -9,8 +8,8 @@ import { Sparkles } from "./sparkles";
 interface CtaBannerProps {
   title: ReactNode;
   description?: ReactNode;
-  action: { label: string; href: string; external?: boolean };
-  secondaryAction?: { label: string; href: string; external?: boolean };
+  action: { label: string; href: string; newTab?: boolean };
+  secondaryAction?: { label: string; href: string; newTab?: boolean };
   /** Optional art anchored to the bottom-right; without it the banner centers its copy. */
   image?: { src: string; alt: string; width: number; height: number };
 }
@@ -57,14 +56,11 @@ export function CtaBanner({ title, description, action, secondaryAction, image }
                 image && "lg:justify-start",
               )}
             >
-              {actions.map(({ label, href, external }) => (
+              {actions.map(({ label, href, newTab }) => (
                 <Button key={label} asChild variant="inverted" className="h-11 px-7 text-base">
-                  <Link
-                    href={href}
-                    {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-                  >
+                  <MuLink href={href} newTab={newTab}>
                     {label}
-                  </Link>
+                  </MuLink>
                 </Button>
               ))}
             </div>
@@ -77,8 +73,9 @@ export function CtaBanner({ title, description, action, secondaryAction, image }
                 alt={image.alt}
                 width={image.width}
                 height={image.height}
-                className="w-full max-w-md h-auto object-contain mask-l-from-75%"
-                unoptimized
+                sizes="448px"
+                style={{ maxWidth: Math.min(image.width, 448) }}
+                className="h-auto w-full object-contain mask-l-from-75%"
               />
             </div>
           )}

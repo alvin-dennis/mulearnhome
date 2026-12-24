@@ -1,6 +1,5 @@
 import { ArrowUpRight, CalendarDays } from "lucide-react";
-import Link from "next/link";
-import { MotionDiv, MuImage } from "@/components/layouts";
+import { MotionDiv, MuImage, MuLink } from "@/components/layouts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription } from "@/components/ui/card";
@@ -29,8 +28,6 @@ function ImageCardItem({
   members,
   imageClassName,
 }: ImageCard & { imageClassName?: string }) {
-  const external = link?.startsWith("http");
-
   return (
     <Card
       variant="hoverable"
@@ -55,13 +52,12 @@ function ImageCardItem({
         )}
         <h3 className="text-xl font-bold leading-snug">
           {link ? (
-            <Link
+            <MuLink
               href={link}
-              {...(external && { target: "_blank", rel: "noopener noreferrer" })}
               className="outline-none after:absolute after:inset-0 after:content-['']"
             >
               {name}
-            </Link>
+            </MuLink>
           ) : (
             name
           )}

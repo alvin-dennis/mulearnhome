@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { MuLink } from "@/components/layouts";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -35,10 +35,8 @@ export function EnablersList() {
       >
         {enablers.map((enabler) => (
           <li key={enabler.muid}>
-            <Link
+            <MuLink
               href={`${clientEnv.NEXT_PUBLIC_APP_URL}profile/${enabler.muid}`}
-              target="_blank"
-              rel="noopener noreferrer"
               className="group flex flex-col items-center gap-2"
             >
               <Avatar className="size-16 bg-card ring-4 ring-background shadow-sm transition-transform group-hover:-translate-y-0.5">
@@ -57,7 +55,7 @@ export function EnablersList() {
               <span className="line-clamp-2 w-full text-center text-sm font-medium text-foreground group-hover:text-brand-blue">
                 {enabler.full_name}
               </span>
-            </Link>
+            </MuLink>
           </li>
         ))}
         {isLoading &&

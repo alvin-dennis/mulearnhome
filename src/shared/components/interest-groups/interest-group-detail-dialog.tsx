@@ -1,5 +1,6 @@
 import { BadgeCheck, ExternalLink, GraduationCap, Users, X } from "lucide-react";
 import type { ReactNode } from "react";
+import { MuLink } from "@/components/layouts";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -110,9 +111,9 @@ export function InterestGroupDetailDialog({
 
                 <div className="mt-7 flex flex-wrap gap-3">
                   <Button asChild className="font-semibold">
-                    <a href={group.link} target="_blank" rel="noopener noreferrer">
+                    <MuLink href={group.link} newTab>
                       Join &amp; explore group <ExternalLink className="size-4" />
-                    </a>
+                    </MuLink>
                   </Button>
                 </div>
               </div>

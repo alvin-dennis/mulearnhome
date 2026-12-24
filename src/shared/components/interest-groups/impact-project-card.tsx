@@ -2,7 +2,7 @@
 
 import { ChevronDown, ExternalLink, Github, Globe } from "lucide-react";
 import { useState } from "react";
-import { MuImage } from "@/components/layouts";
+import { MuImage, MuLink } from "@/components/layouts";
 import { Button } from "@/components/ui/button";
 import { clientEnv } from "@/config/env.client";
 import { cn } from "@/lib/utils";
@@ -46,7 +46,7 @@ export function ImpactProjectCard({
       >
         {project.image ? (
           <div className="relative size-9 shrink-0 overflow-hidden rounded-lg bg-brand-blue/10">
-            <MuImage src={project.image} alt="" fill className="object-cover" />
+            <MuImage src={project.image} alt="" fill sizes="36px" className="object-cover" />
           </div>
         ) : (
           <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-blue/10 text-sm font-bold text-brand-blue">
@@ -76,17 +76,15 @@ export function ImpactProjectCard({
                 .sort((a, b) => Number(b.is_lead) - Number(a.is_lead))
                 .map((member, index, sorted) => (
                   <span key={member.muid}>
-                    <a
+                    <MuLink
                       href={`${clientEnv.NEXT_PUBLIC_APP_URL}profile/${member.muid}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className={cn(
                         "font-semibold text-foreground hover:text-brand-blue hover:underline",
                         member.is_lead && "text-brand-blue",
                       )}
                     >
                       {member.name}
-                    </a>
+                    </MuLink>
                     {member.is_lead && " (Lead)"}
                     {index < sorted.length - 2 && ", "}
                     {index === sorted.length - 2 && " and "}
@@ -107,10 +105,10 @@ export function ImpactProjectCard({
                     size="sm"
                     className="rounded-full"
                   >
-                    <a href={link.url} target="_blank" rel="noopener noreferrer">
+                    <MuLink href={link.url} newTab>
                       <Icon className="size-3.5 shrink-0" aria-hidden="true" />
                       {text}
-                    </a>
+                    </MuLink>
                   </Button>
                 );
               })}

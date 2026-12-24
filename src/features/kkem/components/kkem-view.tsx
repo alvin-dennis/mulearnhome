@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { MuLink } from "@/components/layouts";
 import {
   CtaBanner,
   FeatureCard,
@@ -26,12 +26,10 @@ export function KkemView() {
         actions={
           <>
             <Button asChild className="font-semibold">
-              <Link href="#events">See our events</Link>
+              <MuLink href="#events">See our events</MuLink>
             </Button>
             <Button asChild variant="outline">
-              <Link href={kkem.websiteUrl} target="_blank" rel="noopener noreferrer">
-                Visit KKEM
-              </Link>
+              <MuLink href={kkem.websiteUrl}>Visit KKEM</MuLink>
             </Button>
           </>
         }
@@ -81,9 +79,7 @@ export function KkemView() {
         steps={kkem.steps}
         action={
           <Button asChild className="font-semibold">
-            <Link href={kkem.websiteUrl} target="_blank" rel="noopener noreferrer">
-              Open DWMS
-            </Link>
+            <MuLink href={kkem.websiteUrl}>Open DWMS</MuLink>
           </Button>
         }
       />

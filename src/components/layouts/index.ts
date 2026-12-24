@@ -19,6 +19,7 @@ export {
   MotionTR,
 } from "./mu-framer";
 export { MuImage } from "./mu-image";
+export { MuLink } from "./mu-link";
 export { MuLoader } from "./mu-loader";
 export { Navbar } from "./navbar";
 export { NotFoundPage } from "./not-found";

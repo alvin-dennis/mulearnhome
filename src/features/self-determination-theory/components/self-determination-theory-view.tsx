@@ -250,7 +250,7 @@ export function SelfDeterminationTheoryView() {
       <CtaBanner
         title="Start your own learning journey"
         description="Choose your own path, build real skills and grow with your peers at µLearn."
-        action={{ label: "Join µLearn", href: clientEnv.NEXT_PUBLIC_APP_URL, external: true }}
+        action={{ label: "Join µLearn", href: clientEnv.NEXT_PUBLIC_APP_URL }}
       />
     </div>
   );

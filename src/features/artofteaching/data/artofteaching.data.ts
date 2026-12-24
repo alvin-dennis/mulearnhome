@@ -11,17 +11,17 @@ export const artOfTeachingMentors: ArtOfTeachingMentor[] = [
   {
     name: "Dr T M George",
     designation: "Former Principal at Mar Baselios College of Engineering and Technology",
-    linkedIn: "https://www.linkedin.com/in/dr-t-m-george-87b86028/?originalSubdomain=in",
+    linkedIn: "https://linkedin.com/in/dr-t-m-george-87b86028",
   },
   {
     name: "Ann Andrews",
     designation: "Product | Technology & Data Strategy | NYU & Columbia Fellow",
-    linkedIn: "https://www.linkedin.com/in/annandrews/",
+    linkedIn: "https://linkedin.com/in/annandrews",
   },
   {
     name: "Rajeev J Sebastian",
     designation: "CEO Alokin Software Private Limited",
-    linkedIn: "https://www.linkedin.com/in/rajeevjs",
+    linkedIn: "https://linkedin.com/in/rajeevjs",
   },
 ];
 

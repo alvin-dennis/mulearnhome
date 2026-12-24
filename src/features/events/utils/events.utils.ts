@@ -1,4 +1,3 @@
-import { format, parse } from "date-fns";
 import { clientEnv } from "@/config/env.client";
 import {
   fetchGrabYourSuperpowers,
@@ -19,9 +18,10 @@ export function formatDate(dateStr: string): string {
 }
 
 export function formatTime(timeStr?: string | null): string | undefined {
-  return timeStr
-    ? `${format(parse(timeStr.slice(0, 5), "HH:mm", new Date()), "h:mm a")} IST`
-    : undefined;
+  if (!timeStr) return undefined;
+  const [hours, minutes] = timeStr.split(":");
+  const hour = Number(hours);
+  return `${hour % 12 || 12}:${minutes} ${hour < 12 ? "AM" : "PM"} IST`;
 }
 
 export const ZONE_LABELS: Record<WeeklyTwitchZone, string> = {

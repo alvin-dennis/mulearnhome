@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { MuLink } from "@/components/layouts";
 import {
   CtaBanner,
   FeatureCard,
@@ -43,9 +43,7 @@ export function LearningCircleView() {
         }
         actions={
           <Button asChild className="font-semibold">
-            <Link href={CIRCLES_URL} target="_blank" rel="noopener noreferrer">
-              Join a Learning Circle
-            </Link>
+            <MuLink href={CIRCLES_URL}>Join a Learning Circle</MuLink>
           </Button>
         }
         image={{
@@ -93,9 +91,9 @@ export function LearningCircleView() {
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {circleDomains.map((domain, index) => (
-            <Link key={domain.title} href="/interest-groups#groups" className="block rounded-2xl">
+            <MuLink key={domain.title} href="/interest-groups#groups" className="block rounded-2xl">
               <FeatureCard {...domain} index={index} />
-            </Link>
+            </MuLink>
           ))}
         </div>
       </Section>
@@ -129,7 +127,7 @@ export function LearningCircleView() {
       <CtaBanner
         title="Ready to Start Your Learning Journey?"
         description="Join a Learning Circle today and experience the power of peer learning at µLearn. Dive into a supportive community where you can collaborate on exciting projects, share your knowledge, and accelerate your growth."
-        action={{ label: "Join a Learning Circle", href: CIRCLES_URL, external: true }}
+        action={{ label: "Join a Learning Circle", href: CIRCLES_URL }}
       />
     </div>
   );

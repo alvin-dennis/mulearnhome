@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { MuLink } from "@/components/layouts";
 import { CtaBanner, PageHero, Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { cdnUrl } from "@/shared";
@@ -17,7 +17,7 @@ export function CompanyPartnersView() {
         description="Meet the companies that work with µLearn to give learners mentorship, resources and real opportunities."
         actions={
           <Button asChild size="lg">
-            <Link href="/be-a-part/company">Become a Partner</Link>
+            <MuLink href="/be-a-part/company">Become a Partner</MuLink>
           </Button>
         }
         image={{

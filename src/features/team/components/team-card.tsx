@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
-import { MuImage } from "@/components/layouts";
+import { MuImage, MuLink } from "@/components/layouts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -24,7 +23,6 @@ export function TeamCard({
   team,
 }: TeamCardProps) {
   const [showAllRoles, setShowAllRoles] = useState(false);
-  const [imageFailed, setImageFailed] = useState(false);
 
   const teamRoles: string[] = team
     ? team
@@ -41,12 +39,12 @@ export function TeamCard({
       <CardContent className="flex flex-1 min-w-0 flex-row items-stretch gap-2 p-0">
         <div className="relative w-28 sm:w-36 shrink-0 overflow-hidden">
           <MuImage
-            src={image && !imageFailed ? cdnUrl(image) : fallbackImage}
+            src={image ? cdnUrl(image) : fallbackImage}
+            fallbackSrc={fallbackImage}
             alt={name}
             fill
             sizes="(min-width: 640px) 144px, 112px"
             className="object-cover object-center"
-            onError={() => setImageFailed(true)}
           />
         </div>
 
@@ -85,37 +83,31 @@ export function TeamCard({
           {(linkedin || github || x) && (
             <div className="flex flex-wrap justify-start gap-2.5 mt-2">
               {linkedin && (
-                <Link
+                <MuLink
                   href={linkedin}
                   aria-label={`${name} on LinkedIn`}
-                  target="_blank"
-                  rel="noreferrer"
                   className="text-foreground hover:text-brand-blue transition-colors"
                 >
                   <FaLinkedin size={24} />
-                </Link>
+                </MuLink>
               )}
               {github && (
-                <Link
+                <MuLink
                   href={github}
                   aria-label={`${name} on GitHub`}
-                  target="_blank"
-                  rel="noreferrer"
                   className="text-foreground hover:text-brand-blue transition-colors"
                 >
                   <FaGithub size={24} />
-                </Link>
+                </MuLink>
               )}
               {x && (
-                <Link
+                <MuLink
                   href={x}
                   aria-label={`${name} on X`}
-                  target="_blank"
-                  rel="noreferrer"
                   className="text-foreground hover:text-brand-blue transition-colors"
                 >
                   <FaTwitter size={24} />
-                </Link>
+                </MuLink>
               )}
             </div>
           )}

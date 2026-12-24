@@ -2,7 +2,7 @@
 
 import { Search } from "lucide-react";
 import { useState } from "react";
-import { MotionDiv } from "@/components/layouts";
+import { MotionDiv, MuLink } from "@/components/layouts";
 import { Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -83,7 +83,7 @@ export function TeamYearSwitcher({ years }: { years: YearData[] }) {
         <nav aria-label="Team groups" className="mt-2 flex flex-wrap justify-center gap-2">
           {active.teams.map((group) => (
             <Button key={group.type} asChild variant="outline" size="sm">
-              <a href={`#${groupId(group.type)}`}>{group.type}</a>
+              <MuLink href={`#${groupId(group.type)}`}>{group.type}</MuLink>
             </Button>
           ))}
         </nav>

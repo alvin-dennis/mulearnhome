@@ -67,7 +67,7 @@ export function MediaLightbox({
   return (
     <Dialog open={open} onOpenChange={(nextOpen) => !nextOpen && onClose()}>
       <DialogContent
-        className="max-w-5xl w-[calc(100%-2rem)] p-4 md:p-6"
+        className="w-[calc(100%-2rem)] p-4 sm:max-w-5xl md:p-6"
         showCloseButton
         aria-describedby={undefined}
       >
@@ -78,7 +78,8 @@ export function MediaLightbox({
             alt={selected.alt || "Gallery image"}
             width={1600}
             height={1000}
-            className="w-full h-auto max-h-[70vh] object-contain rounded-xl"
+            sizes="(min-width: 1024px) 976px, 100vw"
+            className="mx-auto h-auto max-h-[70vh] w-auto object-contain rounded-xl"
           />
 
           {images.length > 1 && (

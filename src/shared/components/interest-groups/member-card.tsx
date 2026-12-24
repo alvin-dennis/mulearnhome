@@ -2,7 +2,7 @@
 
 import { Github, Instagram, Linkedin, type LucideIcon, Twitter } from "lucide-react";
 import { useState } from "react";
-import { MuImage } from "@/components/layouts";
+import { MuImage, MuLink } from "@/components/layouts";
 import { cn } from "@/lib/utils";
 import type { ApiMember } from "../../types";
 
@@ -17,7 +17,7 @@ const SOCIALS: {
     key: "linkedin",
     label: "LinkedIn",
     icon: Linkedin,
-    profileUrl: (h) => `https://www.linkedin.com/in/${h}`,
+    profileUrl: (h) => `https://linkedin.com/in/${h}`,
   },
   { key: "github", label: "GitHub", icon: Github, profileUrl: (h) => `https://github.com/${h}` },
   { key: "twitter", label: "X", icon: Twitter, profileUrl: (h) => `https://x.com/${h}` },
@@ -25,7 +25,7 @@ const SOCIALS: {
     key: "instagram",
     label: "Instagram",
     icon: Instagram,
-    profileUrl: (h) => `https://www.instagram.com/${h}`,
+    profileUrl: (h) => `https://instagram.com/${h}`,
   },
 ];
 
@@ -97,16 +97,15 @@ export function MemberCard({ member, isLead = false }: { member: ApiMember; isLe
       {socials.length > 0 && (
         <div className="flex shrink-0 items-center gap-0.5">
           {socials.map(({ key, label, icon: Icon, profileUrl }) => (
-            <a
+            <MuLink
               key={key}
               href={toSocialUrl(member.socials?.[key]?.trim() ?? "", profileUrl)}
-              target="_blank"
-              rel="noopener noreferrer"
+              newTab
               className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-brand-blue/10 hover:text-brand-blue"
               aria-label={`${member.full_name}'s ${label}`}
             >
               <Icon className="size-3.5" />
-            </a>
+            </MuLink>
           ))}
         </div>
       )}

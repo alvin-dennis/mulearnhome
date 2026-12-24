@@ -2,9 +2,8 @@
 
 import type { Variants } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import Link from "next/link";
 import { useRef } from "react";
-import { MotionDiv } from "@/components/layouts";
+import { MotionDiv, MuLink } from "@/components/layouts";
 import { Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { Carousel, type CarouselHandle, CarouselSlide } from "@/components/ui/carousel";
@@ -105,7 +104,7 @@ export function SpecialEvents() {
           </div>
           <div className="mt-12">
             <Button asChild className="px-8 py-3 font-semibold">
-              <Link href="/events">View All Events</Link>
+              <MuLink href="/events">View All Events</MuLink>
             </Button>
           </div>
         </MotionDiv>

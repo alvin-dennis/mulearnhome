@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { MuLink } from "@/components/layouts";
 import { PageHero } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { clientEnv } from "@/config/env.client";
@@ -25,12 +25,10 @@ export const LearnersHero = () => {
       actions={
         <>
           <Button asChild className="font-semibold">
-            <Link href={clientEnv.NEXT_PUBLIC_APP_URL} target="_blank" rel="noopener noreferrer">
-              Join µLearn
-            </Link>
+            <MuLink href={clientEnv.NEXT_PUBLIC_APP_URL}>Join µLearn</MuLink>
           </Button>
           <Button asChild variant="outline" className="rounded-full">
-            <Link href="#top-learners">Meet top learners</Link>
+            <MuLink href="#top-learners">Meet top learners</MuLink>
           </Button>
         </>
       }

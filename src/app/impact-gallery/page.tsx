@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { MuLink } from "@/components/layouts";
 import { PageHero, Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { clientEnv } from "@/config/env.client";
@@ -32,9 +32,7 @@ export default async function ImpactGallery() {
         }
         actions={
           <Button asChild size="lg">
-            <Link href={clientEnv.NEXT_PUBLIC_APP_URL} target="_blank" rel="noopener noreferrer">
-              Join µLearn
-            </Link>
+            <MuLink href={clientEnv.NEXT_PUBLIC_APP_URL}>Join µLearn</MuLink>
           </Button>
         }
         image={{

@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { MuImage } from "@/components/layouts";
+import { MuImage, MuLink } from "@/components/layouts";
 import { Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { galleryEvents } from "@/features/gallery";
@@ -23,7 +22,7 @@ export function GallerySneakPeek() {
 
       <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
         {sneakPeekImages.map((image) => (
-          <Link
+          <MuLink
             key={image.src}
             href="/gallery"
             className="group relative aspect-square overflow-hidden rounded-2xl"
@@ -35,13 +34,13 @@ export function GallerySneakPeek() {
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
               className="object-cover transition-transform duration-300 group-hover:scale-105"
             />
-          </Link>
+          </MuLink>
         ))}
       </div>
 
       <div className="mt-10 text-center">
         <Button asChild variant="outline">
-          <Link href="/gallery">View full gallery</Link>
+          <MuLink href="/gallery">View full gallery</MuLink>
         </Button>
       </div>
     </Section>
